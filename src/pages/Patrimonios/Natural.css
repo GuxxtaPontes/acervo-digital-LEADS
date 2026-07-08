@@ -1,0 +1,47 @@
+/* PAGE */
+.natural-page {
+  width: 100%;
+
+  min-height: 100vh;
+
+  background-color: #000;
+
+  color: white;
+
+  padding: 120px 60px;
+}
+
+/* CONTAINER */
+.natural-content {
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: 0 auto;
+}
+
+/* TÍTULO */
+.natural-content h1 {
+  font-size: clamp(42px, 5vw, 80px);
+
+  margin-bottom: 30px;
+}
+
+/* TEXTO */
+.natural-content p {
+  font-size: clamp(16px, 1.5vw, 22px);
+
+  line-height: 1.8;
+
+  color: #cfcfcf;
+
+  max-width: 900px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 700px) {
+
+  .natural-page {
+    padding: 80px 25px;
+  }
+}

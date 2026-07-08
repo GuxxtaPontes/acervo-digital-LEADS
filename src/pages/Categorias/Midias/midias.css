@@ -1,0 +1,170 @@
+/* ===================================================
+   FORÇAR FUNDO BRANCO GLOBAL NESTA PÁGINA
+   =================================================== */
+html, 
+body, 
+#root,
+.App,
+main {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #212529;
+}
+
+/* CONTAINER PRINCIPAL DA PÁGINA */
+.page-midias-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  padding: 130px 8% 40px 8%; /* Espaçamento superior para não sumir sob a Navbar fixa */
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+/* CABEÇALHO DA PÁGINA */
+.header-midias {
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+}
+
+.header-midias h1 {
+  color: #333 !important;
+  font-size: 2.2rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.filtros-midias {
+  margin-top: 10px;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+/* ===================================================
+   ESTILIZAÇÃO DOS CARDS E LINKS (GRID ESTILO MUSEU)
+   =================================================== */
+.grid-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px;
+  align-items: start;
+}
+
+/* Remove estilos padrões de links de internet para os cards */
+.card-foto-link {
+  text-decoration: none !important;
+  color: inherit !important;
+  display: block;
+}
+
+.card-foto {
+  background: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.card-foto-link:hover .card-foto {
+  transform: translateY(-5px);
+}
+
+.container-imagem-foto {
+  background-color: #f1f1f1; /* Fundo cinza suave simulando paspartu */
+  border: 1px solid #eee;
+  padding: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* Essencial para centralizar o botão de play */
+}
+
+.container-imagem-foto img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(20%); /* Remove levemente a saturação para efeito de acervo */
+  transition: filter 0.3s ease;
+}
+
+.card-foto-link:hover img {
+  filter: grayscale(0%); /* Restaura a cor original no hover */
+}
+
+.legenda-foto {
+  padding: 15px 5px;
+}
+
+.legenda-foto h3 {
+  font-size: 1.1rem;
+  color: #212529 !important;
+  margin: 0 0 5px 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.meta-foto {
+  font-size: 0.85rem;
+  color: #adb5bd;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ===================================================
+   ELEMENTOS EXCLUSIVOS PARA O FORMATO DE VÍDEO
+   =================================================== */
+.icone-play-sobreposto {
+  position: absolute;
+  font-size: 2.2rem;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.6);
+  width: 55px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  pointer-events: none; /* O clique passa direto para o link do card */
+  padding-left: 4px; /* Ajuste óptico para centralizar o triângulo */
+}
+
+/* Destaca o botão de play quando o usuário passa o mouse sobre o vídeo */
+.card-foto-link:hover .icone-play-sobreposto {
+  background-color: rgba(0, 0, 0, 0.85);
+  transform: scale(1.1);
+}
+
+/* ===================================================
+   RESPONSIVIDADE (TABLETS E CELULARES)
+   =================================================== */
+@media (max-width: 900px) {
+  .page-midias-wrapper {
+    padding: 110px 4% 40px 4%; /* Ajusta o espaçamento do topo em telas menores */
+  }
+
+  .grid-fotos {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-midias h1 {
+    font-size: 1.8rem;
+  }
+
+  .grid-fotos {
+    grid-template-columns: 1fr; /* Força uma única coluna em celulares */
+    gap: 25px;
+  }
+  
+  .icone-play-sobreposto {
+    width: 45px;
+    height: 45px;
+    font-size: 1.8rem;
+  }
+}

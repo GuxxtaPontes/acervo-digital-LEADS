@@ -1,0 +1,113 @@
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  height: 90px;
+  background-color: #111;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Centraliza verticalmente o Logo e a lista de Links */
+  padding: 0 80px;
+  border-bottom: 1px solid #222;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+}
+
+/* LOGO */
+.logo h1 {
+  color: white;
+  font-size: 42px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0;
+  line-height: 1; /* Garante que o texto da logo não empurre o container */
+}
+
+.logo p {
+  color: white;
+  font-size: 14px;
+  letter-spacing: 6px;
+  margin: 5px 0 0 0;
+}
+
+/* LINKS */
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  align-items: center; /* Centraliza os <li> verticalmente */
+  margin: 0;
+  padding: 0;
+}
+
+/* ESTILO UNIFICADO PARA LINKS E BOTÃO */
+.nav-links a,
+.nav-button {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  transition: 0.3s ease;
+  padding: 5px 0; /* Padding igual para todos */
+  border-bottom: 2px solid transparent;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  cursor: pointer;
+  font-family: inherit;
+  
+  /* Resolvendo o desalinhamento: */
+  display: inline-flex;
+  align-items: center;
+  line-height: normal; 
+  vertical-align: middle;
+}
+
+/* HOVER */
+.nav-links a:hover,
+.nav-button:hover {
+  color: #c1121f;
+  border-bottom: 2px solid #c1121f;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 30px;
+  }
+  .logo h1 {
+    font-size: 28px;
+  }
+  .nav-links {
+    gap: 20px;
+  }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+  .navbar {
+    height: auto;
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .logo {
+    text-align: center;
+  }
+  .logo h1 {
+    font-size: 24px;
+  }
+  .logo p {
+    letter-spacing: 3px;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .nav-links a, .nav-button {
+    font-size: 15px;
+  }
+}

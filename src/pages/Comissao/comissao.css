@@ -1,0 +1,85 @@
+.comissao-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 140px 20px 60px;
+}
+
+.comissao-titulo {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 60px;
+  color: #111;
+}
+
+.comissao-bloco {
+  margin-bottom: 50px;
+}
+
+.comissao-bloco h2 {
+  font-size: 2rem;
+  color: #c1121f;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #c1121f;
+  padding-bottom: 10px;
+}
+
+/* Lista */
+.comissao-bloco ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Cada integrante */
+.comissao-bloco li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 12px 0;
+
+  font-size: 1.1rem;
+  color: #333;
+
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* Nome da pessoa */
+.comissao-bloco li span {
+  flex: 1;
+}
+
+/* Link do Currículo Lattes */
+.comissao-bloco li a {
+  color: #111;
+  text-decoration: underline;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.comissao-bloco li a:hover {
+  color: #c1121f;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .comissao-titulo {
+    font-size: 2.2rem;
+  }
+
+  .comissao-bloco h2 {
+    font-size: 1.6rem;
+  }
+
+  .comissao-bloco li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .comissao-bloco li a {
+    font-size: 1rem;
+  }
+}

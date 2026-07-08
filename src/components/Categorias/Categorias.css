@@ -1,0 +1,155 @@
+/* SECTION */
+.categorias-section {
+  width: 100%;
+
+  background-color: #0f0f0f;
+
+  padding: 80px 40px;
+
+  color: white;
+}
+
+/* HEADER */
+.categorias-header {
+  margin-bottom: 50px;
+}
+
+.categorias-header h2 {
+  font-size: clamp(40px, 5vw, 70px);
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 15px;
+}
+
+.categorias-header p {
+  font-size: clamp(16px, 2vw, 24px);
+
+  color: #777;
+}
+
+/* GRID */
+.categorias-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 20px;
+}
+
+/* CARD */
+.categoria-card {
+  height: 240px;
+
+  border: 1px solid #222;
+
+  background-color: transparent;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  text-decoration: none;
+
+  color: white;
+
+  transition: 0.3s ease;
+}
+
+/* HOVER */
+.categoria-card:hover {
+  border-color: #c1121f;
+
+  background-color: rgba(255,255,255,0.02);
+
+  transform: translateY(-5px);
+}
+
+/* ÍCONE */
+.categoria-icon {
+  font-size: 42px;
+
+  color: #777;
+
+  margin-bottom: 25px;
+}
+
+/* TÍTULO */
+.categoria-card h3 {
+  font-size: clamp(22px, 2vw, 34px);
+
+  text-align: center;
+
+  letter-spacing: 2px;
+}
+
+/* FOOTER */
+.categorias-footer {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+
+  margin-top: 60px;
+}
+
+/* LINK */
+.categorias-link {
+  text-decoration: none;
+
+  color: #d6d6d6;
+
+  font-size: 22px;
+
+  letter-spacing: 2px;
+
+  border-bottom: 2px solid #c1121f;
+
+  padding-bottom: 6px;
+
+  transition: 0.3s ease;
+}
+
+.categorias-link:hover {
+  color: white;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+
+  .categorias-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+
+  .categorias-section {
+    padding: 60px 20px;
+  }
+
+  .categorias-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categoria-card {
+    height: 180px;
+  }
+
+  .categoria-card h3 {
+    font-size: 24px;
+  }
+
+  .categorias-link {
+    text-align: center;
+
+    font-size: 18px;
+  }
+}

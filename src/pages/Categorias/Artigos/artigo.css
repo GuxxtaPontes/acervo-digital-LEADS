@@ -1,0 +1,172 @@
+/* Container que envolve toda a página de Artigos */
+.page-artigos-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff !important; /* Força o fundo da página a ser branco */
+  margin: 0;
+  padding: 60px 10% 40px 10%; /* Ajusta o respiro lateral */
+  box-sizing: border-box;
+  display: block !important;
+  color: #333333 !important; /* Texto base agora é escuro */
+}
+
+/* Cabeçalho da Página */
+.header-artigos {
+  margin-bottom: 50px;
+  text-align: left;
+  border-bottom: 2px solid #1a5a6e; /* Linha sutil abaixo do título */
+  padding-bottom: 20px;
+}
+
+.header-artigos h1 {
+  font-size: 3.5rem;
+  margin: 0;
+  color: #1a5a6e !important; /* Azul escuro para o título */
+  font-weight: bold;
+}
+
+.header-artigos p {
+  font-size: 1.2rem;
+  color: #555555 !important;
+  margin-top: 10px;
+}
+
+/* LISTA DE CARDS */
+.lista-artigos-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+/* O CARD (Estilo Retângulo Cinza) */
+.card-artigo-container {
+  display: flex !important;
+  background-color: #ffffff !important; 
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  overflow: hidden;
+  width: 100%;
+  min-height: 220px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efeito de destaque ao passar o mouse */
+.card-artigo-container:hover {
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+/* Área da Imagem */
+.capa-artigo {
+  flex: 0 0 220px; 
+  background-color: #f9f9f9;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #d1d1d1;
+}
+
+.capa-artigo img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  object-fit: contain;
+  /* Sombra para simular profundidade de livro/papel */
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.15); 
+}
+
+/* Área do Conteúdo */
+.conteudo-artigo {
+  flex: 1;
+  padding: 25px 30px;
+  text-align: left;
+}
+
+.tag-item {
+  background-color: #00695c;
+  color: #ffffff;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 3px;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.titulo-artigo {
+  color: #1a5a6e !important; 
+  font-size: 1.6rem;
+  margin: 15px 0 8px 0;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.autor-artigo {
+  color: #666666;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+/* BOTÃO MOSTRAR MAIS */
+.btn-mostrar {
+  cursor: pointer;
+  color: #006064;
+  font-weight: bold;
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 1rem;
+}
+
+.btn-mostrar:hover {
+  text-decoration: underline;
+}
+
+/* CONTEÚDO EXPANSÍVEL */
+.resumo-completo {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px dashed #cccccc;
+  line-height: 1.7;
+  color: #444444;
+  font-size: 1.05rem;
+}
+
+/* BOTÃO ACESSAR PDF */
+.btn-pdf {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 24px;
+  background-color: #006064; /* Tom azulado para destacar */
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.btn-pdf:hover {
+  background-color: #004d40;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 850px) {
+  .card-artigo-container {
+    flex-direction: column;
+  }
+  .capa-artigo {
+    flex: none;
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #d1d1d1;
+  }
+  .page-artigos-wrapper {
+    padding: 40px 5%;
+  }
+}

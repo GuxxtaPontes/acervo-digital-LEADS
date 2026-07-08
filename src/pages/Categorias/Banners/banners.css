@@ -1,0 +1,114 @@
+.page-banners-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff !important; /* Fundo branco conforme pedido */
+  margin: 0;
+  padding: 60px 10% 40px 10%;
+  box-sizing: border-box;
+  display: block !important;
+  color: #333333 !important;
+}
+
+.header-banners {
+  margin-bottom: 50px;
+  text-align: left;
+  border-bottom: 2px solid #5a1a1a; /* Uma cor diferente para diferenciar de Artigos */
+  padding-bottom: 20px;
+}
+
+.header-banners h1 {
+  font-size: 3.5rem;
+  margin: 0;
+  color: #5a1a1a !important; 
+  font-weight: bold;
+}
+
+.header-banners p {
+  font-size: 1.2rem;
+  color: #555555 !important;
+}
+
+.lista-banners-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+.card-banner-container {
+  display: flex !important;
+  background-color: #ffffff !important; 
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  overflow: hidden;
+  width: 100%;
+  transition: box-shadow 0.2s ease;
+}
+
+.card-banner-container:hover {
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.capa-banner {
+  flex: 0 0 220px; 
+  background-color: #f9f9f9;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #d1d1d1;
+}
+
+.capa-banner img {
+  width: 100%;
+  height: auto;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+}
+
+.conteudo-banner {
+  flex: 1;
+  padding: 25px 30px;
+}
+
+.tag-banner {
+  background-color: #5a1a1a; /* Cor distintiva para banners */
+  color: #ffffff;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.titulo-banner {
+  color: #5a1a1a !important; 
+  font-size: 1.6rem;
+  margin: 15px 0 8px 0;
+  font-weight: 700;
+}
+
+.btn-mostrar-banner {
+  cursor: pointer;
+  color: #5a1a1a;
+  font-weight: bold;
+  list-style: none;
+  margin-top: 10px;
+}
+
+.detalhes-banner {
+  margin-top: 20px;
+  border-top: 1px dashed #cccccc;
+  padding-top: 15px;
+  color: #444;
+}
+
+.btn-acessar-banner {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background-color: #5a1a1a;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+}
