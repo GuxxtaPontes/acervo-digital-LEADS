@@ -13,6 +13,7 @@ import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import Patrimonios from './components/Patrimonios/Patrimonios'
 import Categorias from './components/Categorias/Categorias'
+import VisitorCount from './components/VisitorCount'
 
 /* PÁGINAS */
 import Sobre from './pages/Sobre'
@@ -30,18 +31,16 @@ import Jornais from './pages/Categorias/Jornais/jornais'
 import Banners from './pages/Categorias/Banners/banners'
 import Midias from './pages/Categorias/Midias/midias'
 
-/* COMPONENTE AUXILIAR PARA FORÇAR O SCROLL PARA O TOPO */
+/* SCROLL TO TOP */
 function ScrollToTop() {
   const { pathname } = useLocation();
-
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [pathname]); // Executa o scroll toda vez que o caminho da URL mudar
-
+  }, [pathname]);
   return null;
 }
 
-/* HOME - Apenas o conteúdo da página inicial */
+/* HOME */
 function Home() {
   return (
     <>
@@ -52,47 +51,33 @@ function Home() {
   )
 }
 
-/* APP - Estrutura Principal */
+/* APP */
 function App() {
   return (
     <BrowserRouter>
-      {/* O ScrollToTop monitora as rotas e redefine o scroll para o topo */}
       <ScrollToTop />
-
-      {/* Navbar fixa em todas as páginas */}
       <Navbar />
-      
-      {/* O main com classe garante que o conteúdo não fique sob a Navbar */}
       <main className="main-content">
         <Routes>
-          {/* HOME */}
           <Route path="/" element={<Home />} />
-
-          {/* SOBRE */}
           <Route path="/sobre" element={<Sobre />} />
           <Route path="/Comissao/comissao" element={<Comissao />} />
           <Route path="/Contato/contato" element={<Contato />} />
-
-          {/* ARTIGOS */}
           <Route path="/categorias/Artigos" element={<Artigos />} />
-
-          {/* JORNAIS */}
           <Route path="/categorias/jornais" element={<Jornais />} />
-
-          {/* BANNERS */}
           <Route path="/categorias/Banners" element={<Banners />} />
-
-          {/* MÍDIAS */}
           <Route path="/categorias/Midias" element={<Midias />} />
-
-          {/* PATRIMÔNIOS */}
           <Route path="/patrimonios/material" element={<Material />} />
           <Route path="/patrimonios/imaterial" element={<Imaterial />} />
           <Route path="/patrimonios/natural" element={<Natural />} />
         </Routes>
       </main>
+
+      <footer>
+        <VisitorCount />
+      </footer>
     </BrowserRouter>
   )
 }
 
-export default App
+export default App   

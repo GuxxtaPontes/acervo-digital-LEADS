@@ -53,7 +53,7 @@ function Patrimonios() {
 >
 
       <h2>
-        Categorias do Acervo
+        Patrimônios
       </h2>
 
       <div className="patrimonios-grid">
