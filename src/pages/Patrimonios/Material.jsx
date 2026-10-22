@@ -113,7 +113,7 @@ const listaFotos = [
         ano: "2024", 
         imagem: img33, 
         credito: "Bruno Matos Fernandes" 
-    },
+    }
   ];
 
 export default function Material() {
