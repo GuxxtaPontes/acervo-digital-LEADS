@@ -1,5 +1,6 @@
-import React from 'react';
-import './natural.css'; // Mantenha o seu ficheiro CSS
+import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
+import './natural.css'; 
 
 import img1 from '../../assets/images/mídias/Imagem1.jpg';
 import img2 from '../../assets/images/mídias/Imagem2.jpg';
@@ -92,91 +93,6 @@ import img104 from '../../assets/images/mídias/Imagem104.jpg';
 import img105 from '../../assets/images/mídias/Imagem105.jpg';
 import img106 from '../../assets/images/mídias/Imagem106.jpg';
 
-const mapaImagens = {
-    1: img1,
-    2: img2,
-    3: img3,
-    5: img5,
-    6: img6,
-    21: img21,
-    22: img22,
-    23: img23,
-    24: img24,
-    25: img25,
-    26: img26,
-    27: img27,
-    29: img29,
-    32: img32,
-    34: img34,
-    35: img35,
-    36: img36,
-    37: img37,
-    38: img38,
-    39: img39,
-    40: img40,
-    41: img41,
-    42: img42,
-    43: img43,
-    44: img44,
-    45: img45,
-    46: img46,
-    47: img47,
-    48: img48,
-    49: img49,
-    50: img50,
-    51: img51,
-    52: img52,
-    53: img53,
-    54: img54,
-    55: img55,
-    56: img56,
-    57: img57,
-    58: img58,
-    59: img59,
-    60: img60,
-    61: img61,
-    62: img62,
-    63: img63,
-    64: img64,
-    65: img65,
-    66: img66,
-    67: img67,
-    68: img68,
-    71: img71,
-    72: img72,
-    74: img74,
-    75: img75,
-    77: img77,
-    78: img78,
-    79: img79,
-    80: img80,
-    81: img81,
-    83: img83,
-    84: img84,
-    85: img85,
-    86: img86,
-    87: img87,
-    88: img88,
-    89: img89,
-    90: img90,
-    91: img91,
-    92: img92,
-    93: img93,
-    94: img94,
-    95: img95,
-    96: img96,
-    97: img97,
-    98: img98,
-    99: img99,
-    100: img100,
-    101: img101,
-    102: img102,
-    103: img103,
-    104: img104,
-    105: img105,
-    106: img106
-};
-
 const listaFotos = [
     { id: 1, titulo: "Serra do Corpo Seco vista pela Serra do Estande", ano: "2024", imagem: img1, credito: "Bruno Matos Fernandes" },
     { id: 2, titulo: "Vista no topo da Serra do Corpo Seco", ano: "2024", imagem: img2, credito: "Bruno Matos Fernandes" },
@@ -263,42 +179,55 @@ const listaFotos = [
 ];
 
 export default function Natural() {
-    
-    console.log(listaFotos);
+  const [fotoAmpliada, setFotoAmpliada] = useState(null);
   
   return (
-    <div className="page-midias-wrapper">
-      <header className="header-midias">
-        <h1>PATRIMÔNIO NATURAL</h1>
-        <p>Página destinada aos conteúdos relacionados ao patrimônio natural.</p>
-        <div className="filtros-midias">
-          <span>{listaFotos.length} itens encontrados</span>
-        </div>
-      </header>
+    <div className="natural-page">
+      <div className="natural-content">
+        
+        <header className="header-midias">
+          <h1>PATRIMÔNIO NATURAL</h1>
+          <p>Página destinada aos conteúdos relacionados ao patrimônio natural.</p>
+          <div className="filtros-midias">
+            <span>{listaFotos.length} itens encontrados</span>
+          </div>
+        </header>
 
-      <div className="grid-fotos">
-        {listaFotos.map((item) => (
-          <a 
-            key={item.id} 
-            href={item.imagem} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="card-foto-link"
-          >
-            <div className="card-foto">
-              <div className="container-imagem-foto">
-                <img src={item.imagem} alt={item.titulo} />
-              </div>
-              <div className="legenda-foto">
-                <h3>{item.titulo}</h3>
-                <p className="meta-foto">
-                  {item.ano} • {item.credito}
-                </p>
+        <div className="grid-fotos">
+          {listaFotos.map((item) => (
+            <div 
+              key={item.id} 
+              className="card-foto-link"
+              onClick={() => setFotoAmpliada(item)}
+              style={{ cursor: 'pointer' }}
+            >
+              <div className="card-foto">
+                <div className="container-imagem-foto">
+                  <img src={item.imagem} alt={item.titulo} />
+                </div>
+                <div className="legenda-foto">
+                  <h3>{item.titulo}</h3>
+                  <p className="meta-foto">{item.ano} • {item.credito}</p>
+                </div>
               </div>
             </div>
-          </a>
-        ))}
+          ))}
+        </div>
       </div>
+
+      {fotoAmpliada && createPortal(
+        <div className="modal-overlay" onClick={() => setFotoAmpliada(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="fechar-modal" onClick={() => setFotoAmpliada(null)}>&times;</button>
+            <img src={fotoAmpliada.imagem} alt={fotoAmpliada.titulo} />
+            <div className="modal-legenda">
+              <h3>{fotoAmpliada.titulo}</h3>
+              <p>{fotoAmpliada.ano} • {fotoAmpliada.credito}</p>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }

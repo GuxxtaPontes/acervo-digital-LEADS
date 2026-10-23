@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import './material.css';
 
 import img4 from '../../assets/images/mídias/Imagem4.jpg';
@@ -13,21 +14,6 @@ import img14 from '../../assets/images/mídias/Imagem14.jpg';
 import img19 from '../../assets/images/mídias/Imagem19.jpg';
 import img20 from '../../assets/images/mídias/Imagem20.jpg';
 import img33 from '../../assets/images/mídias/Imagem33.jpg';
-
-const mapaImagens = {
-    4: img4,
-    7: img7,
-    8: img8,
-    9: img9,
-    10: img10,
-    11: img11,
-    12: img12,
-    13: img13,
-    14: img14,
-    19: img19,
-    20: img20,
-    33: img33    
-};
 
 const listaFotos = [
     { 
@@ -114,45 +100,57 @@ const listaFotos = [
         imagem: img33, 
         credito: "Bruno Matos Fernandes" 
     }
-  ];
+];
 
 export default function Material() {
-    
-    console.log(listaFotos);
+  const [fotoAmpliada, setFotoAmpliada] = useState(null);
   
   return (
-    <div className="page-midias-wrapper">
-      <header className="header-midias">
-        <h1>PATRIMÔNIO Material</h1>
-        <p>Página destinada aos conteúdos relacionados ao patrimônio material.</p>
-        <div className="filtros-midias">  
-          <span>{listaFotos.length} itens encontrados</span>
-        </div>
-      </header>
+    <div className="material-page">
+      <div className="material-content">
+        <header className="header-midias">
+          <h1>PATRIMÔNIO MATERIAL</h1>
+          <p>Página destinada aos conteúdos relacionados ao patrimônio material.</p>
+          <div className="filtros-midias">  
+            <span>{listaFotos.length} itens encontrados</span>
+          </div>
+        </header>
 
-      <div className="grid-fotos">
-        {listaFotos.map((item) => (
-          <a 
-            key={item.id} 
-            href={item.imagem} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="card-foto-link"
-          >
-            <div className="card-foto">
-              <div className="container-imagem-foto">
-                <img src={item.imagem} alt={item.titulo} />
-              </div>
-              <div className="legenda-foto">
-                <h3>{item.titulo}</h3>
-                <p className="meta-foto">
-                  {item.ano} • {item.credito}
-                </p>
+        <div className="grid-fotos">
+          {listaFotos.map((item) => (
+            <div 
+              key={item.id} 
+              className="card-foto-link"
+              onClick={() => setFotoAmpliada(item)}
+              style={{ cursor: 'pointer' }}
+            >
+              <div className="card-foto">
+                <div className="container-imagem-foto">
+                  <img src={item.imagem} alt={item.titulo} />
+                </div>
+                <div className="legenda-foto">
+                  <h3>{item.titulo}</h3>
+                  <p className="meta-foto">{item.ano} • {item.credito}</p>
+                </div>
               </div>
             </div>
-          </a>
-        ))}
+          ))}
+        </div>
       </div>
+
+      {fotoAmpliada && createPortal(
+        <div className="modal-overlay" onClick={() => setFotoAmpliada(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="fechar-modal" onClick={() => setFotoAmpliada(null)}>&times;</button>
+            <img src={fotoAmpliada.imagem} alt={fotoAmpliada.titulo} />
+            <div className="modal-legenda">
+              <h3>{fotoAmpliada.titulo}</h3>
+              <p>{fotoAmpliada.ano} • {fotoAmpliada.credito}</p>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }

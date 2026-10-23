@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import './midias.css';
 
 import capavid1 from '../../../assets/images/CapaVideo/capavid1.png';
@@ -123,65 +124,20 @@ import img105 from '../../../assets/images/mídias/imagem105.jpg';
 import img106 from '../../../assets/images/mídias/imagem106.jpg';
 
 export default function Midias() {
+  // Estado para controlar a mídia ampliada (foto ou vídeo)
+  const [midiaAmpliada, setMidiaAmpliada] = useState(null);
+
   const listaVideos = [
-    {
-      id: 1,
-      titulo: "A vida na roça",
-      ano: "2024",
-      imagem: capavid1,
-      arquivoVideo: vid1, 
-      tipo: "video",
-      credito: "Acervo Municipal"
-    },
-    {
-      id: 2,
-      titulo: "Arte transformando jovens",
-      ano: "2024",
-      imagem: capavid2,
-      arquivoVideo: vid2,
-      tipo: "video",
-      credito: "Acervo Municipal"
-    },
-    {
-      id: 3,
-      titulo: "Benzimento de plantas medicinais",
-      ano: "2024",
-      imagem: capavid3,
-      arquivoVideo: vid3,
-      tipo: "video",
-      credito: "Acervo Municipal"
-    },
-    {
-      id: 4,
-      titulo: "Caminhos da fé",
-      ano: "2024",
-      imagem: capavid4,
-      arquivoVideo: vid4,
-      tipo: "video",
-      credito: "Acervo Municipal"
-    },
-    {
-      id: 5,
-      titulo: "Cannabis",
-      ano: "2024",
-      imagem: capavid5,
-      arquivoVideo: vid5,
-      tipo: "video",
-      credito: "Acervo Municipal"
-    },
-    {
-      id: 6,
-      titulo: "Folia de reis",
-      ano: "2024",
-      imagem: capavid6,
-      arquivoVideo: vid6,
-      tipo: "video",
-      credito: "Acervo Municipal"
-    }
+    { id: 1, titulo: "A vida na roça", ano: "2024", imagem: capavid1, arquivoVideo: vid1, tipo: "video", credito: "Acervo Municipal" },
+    { id: 2, titulo: "Arte transformando jovens", ano: "2024", imagem: capavid2, arquivoVideo: vid2, tipo: "video", credito: "Acervo Municipal" },
+    { id: 3, titulo: "Benzimento de plantas medicinais", ano: "2024", imagem: capavid3, arquivoVideo: vid3, tipo: "video", credito: "Acervo Municipal" },
+    { id: 4, titulo: "Caminhos da fé", ano: "2024", imagem: capavid4, arquivoVideo: vid4, tipo: "video", credito: "Acervo Municipal" },
+    { id: 5, titulo: "Cannabis", ano: "2024", imagem: capavid5, arquivoVideo: vid5, tipo: "video", credito: "Acervo Municipal" },
+    { id: 6, titulo: "Folia de reis", ano: "2024", imagem: capavid6, arquivoVideo: vid6, tipo: "video", credito: "Acervo Municipal" }
   ];
 
   const listaFotos = [
-    { id: 1, titulo: "Serra do Corpo Seco vista pela Serra do Estande", ano: "2024", imagem: img1, credito: "Bruno Matos Fernandes" },
+       { id: 1, titulo: "Serra do Corpo Seco vista pela Serra do Estande", ano: "2024", imagem: img1, credito: "Bruno Matos Fernandes" },
        { id: 2, titulo: "Vista no topo da Serra do Corpo Seco", ano: "2024", imagem: img2, credito: "Bruno Matos Fernandes" },
        { id: 3, titulo: "Serra do Corpo Seco vista pela Serra do Estande", ano: "2024", imagem: img3, credito: "Bruno Matos Fernandes" },
        { id: 4, titulo: "Cruz na Serra do Cachorro Deitado", ano: "2024", imagem: img4, credito: "Bruno Matos Fernandes"},
@@ -289,47 +245,77 @@ export default function Midias() {
        { id: 106, titulo: "Prática de rapel na Cachoeira do Rio Bonito", ano: "2024", imagem: img106, credito: "Bruno Matos Fernandes" }
   ];
 
-  // MÁGICA VISUAL: Junta os arrays para colocar os vídeos no começo da galeria
   const acervoCompleto = [...listaVideos, ...listaFotos];
 
   return (
     <div className="page-midias-wrapper">
-      <header className="header-midias">
-        <h1>FOTOGRAFIAS E VÍDEOS</h1>
-        <div className="filtros-midias">
-          {/* Mostra a soma real de arquivos (106 fotos + 6 vídeos = 112 itens) */}
-          <span>{acervoCompleto.length} itens encontrados</span>
-        </div>
-      </header>
+      <div className="midias-content">
+        <header className="header-midias">
+          <h1>FOTOGRAFIAS E VÍDEOS</h1>
+          <div className="filtros-midias">
+            <span>{acervoCompleto.length} itens encontrados</span>
+          </div>
+        </header>
 
-      <div className="grid-fotos">
-        {acervoCompleto.map((item) => (
-          <a 
-            key={item.id} 
-            href={item.tipo === 'video' ? item.arquivoVideo : item.imagem} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="card-foto-link"
-          >
-            <div className="card-foto">
-              <div className="container-imagem-foto">
-                <img src={item.imagem} alt={item.titulo} />
-                
-                {/* Renderiza o play apenas se o objeto for um vídeo */}
-                {item.tipo === 'video' && (
-                  <div className="icone-play-sobreposto">▶</div>
-                )}
-              </div>
-              <div className="legenda-foto">
-                <h3>{item.titulo}</h3>
-                <p className="meta-foto">
-                  {item.tipo === 'video' ? 'VÍDEO • ' : ''}{item.ano} • {item.credito}
-                </p>
+        <div className="grid-fotos">
+          {acervoCompleto.map((item) => (
+            <div 
+              key={item.id + (item.tipo || 'foto')} // Garante chave única caso haja IDs repetidos entre listas
+              className="card-foto-link"
+              onClick={() => setMidiaAmpliada(item)}
+              style={{ cursor: 'pointer' }}
+            >
+              <div className="card-foto">
+                <div className="container-imagem-foto" style={{ position: 'relative' }}>
+                  <img src={item.imagem} alt={item.titulo} />
+                  
+                  {item.tipo === 'video' && (
+                    <div className="icone-play-sobreposto">▶</div>
+                  )}
+                </div>
+                <div className="legenda-foto">
+                  <h3>{item.titulo}</h3>
+                  <p className="meta-foto">
+                    {item.tipo === 'video' ? 'VÍDEO • ' : ''}{item.ano} • {item.credito}
+                  </p>
+                </div>
               </div>
             </div>
-          </a>
-        ))}
+          ))}
+        </div>
       </div>
+
+      {/* MODAL: Verifica o tipo para decidir entre tag <video> e <img> */}
+      {midiaAmpliada && createPortal(
+        <div className="modal-overlay" onClick={() => setMidiaAmpliada(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="fechar-modal" onClick={() => setMidiaAmpliada(null)}>&times;</button>
+            
+            {midiaAmpliada.tipo === 'video' ? (
+              <video 
+                src={midiaAmpliada.arquivoVideo} 
+                controls 
+                autoPlay 
+                className="modal-media"
+              />
+            ) : (
+              <img 
+                src={midiaAmpliada.imagem} 
+                alt={midiaAmpliada.titulo} 
+                className="modal-media"
+              />
+            )}
+            
+            <div className="modal-legenda">
+              <h3>{midiaAmpliada.titulo}</h3>
+              <p>
+                {midiaAmpliada.tipo === 'video' ? 'VÍDEO • ' : ''}{midiaAmpliada.ano} • {midiaAmpliada.credito}
+              </p>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }

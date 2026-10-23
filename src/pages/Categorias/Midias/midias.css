@@ -139,6 +139,81 @@ main {
   transform: scale(1.1);
 }
 
+/* ==================================================== */
+/* ESTILOS DO MODAL (MÍDIA AMPLIADA EM DESTAQUE)        */
+/* ==================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.9); /* Fundo muito escuro para destacar a mídia */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  background-color: #111;
+  padding: 15px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+}
+
+/* Controla tanto a tag <img> quanto a <video> no Modal */
+.modal-media {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  outline: none; /* Tira a borda azul padrão do navegador ao clicar no vídeo */
+}
+
+.fechar-modal {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fechar-modal:hover {
+  background-color: #c0392b;
+}
+
+.modal-legenda {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.modal-legenda h3 {
+  margin: 0 0 5px 0;
+  color: #fff;
+  font-size: 20px;
+}
+
+.modal-legenda p {
+  margin: 0;
+  color: #aaa;
+  font-size: 14px;
+}
+
 /* ===================================================
    RESPONSIVIDADE (TABLETS E CELULARES)
    =================================================== */
