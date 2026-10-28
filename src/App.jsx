@@ -14,6 +14,8 @@ import Hero from './components/Hero/Hero'
 import Patrimonios from './components/Patrimonios/Patrimonios'
 import Categorias from './components/Categorias/Categorias'
 import VisitorCount from './components/VisitorCount'
+import Parceiros from './components/Parceiros/Parceiros'
+import Footer from './components/Footer/Footer'
 
 /* PÁGINAS */
 import Sobre from './pages/Sobre'
@@ -47,6 +49,8 @@ function Home() {
       <Hero />
       <Patrimonios />
       <Categorias />
+      <Parceiros />
+      <Footer />
     </>
   )
 }
