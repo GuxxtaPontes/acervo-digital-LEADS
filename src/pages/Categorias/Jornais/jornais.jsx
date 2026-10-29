@@ -429,7 +429,7 @@ export default function Jornais() {
               <img src={jornal.imagem} alt={`Jornal ${jornal.data}`} />
             </div>
             <div className="info-jornal">
-              <p className="data-jornal">{jornal.data},</p>
+              <p className="data-jornal">{jornal.data}</p>
               <p className="pagina-jornal">{jornal.pagina}</p>
             </div>
           </a>
