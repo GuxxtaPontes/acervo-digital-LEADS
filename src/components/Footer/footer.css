@@ -1,7 +1,87 @@
 .footer {
-  margin-top: 40px;
-  padding: 20px;
-  text-align: center;
-  background: #0f172a;
-  color: white;
+  width: 100%;
+  min-height: 64px;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: #f5f6fa;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Ícones das redes sociais */
+.footer-redes {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-redes a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #14283b;
+  font-size: 23px;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.footer-redes a:hover {
+  color: #e53935;
+}
+
+/* Links institucionais */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.footer-links a {
+  color: #293746;
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #e53935;
+}
+
+/* Tablets e celulares */
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px 16px;
+  }
+
+  .footer-redes {
+    gap: 28px;
+  }
+
+  .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+
+  .footer-links a {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .footer-links {
+    flex-direction: column;
+    gap: 14px;
+  }
 }

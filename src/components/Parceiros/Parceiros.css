@@ -1,0 +1,201 @@
+
+/* =====================================
+   PÁGINA DE PARCEIROS
+===================================== */
+
+.parceiros-page {
+  width: 100%;
+  min-height: calc(100vh - 90px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 50px 5%;
+
+  background: #ffffff;
+}
+
+/* =====================================
+   ÁREA CENTRAL
+===================================== */
+
+.parceiros-container {
+  width: 100%;
+  max-width: 1400px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =====================================
+   PAINÉIS ARREDONDADOS
+===================================== */
+
+.parceiros-painel {
+  width: 100%;
+  min-height: 340px;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+
+  position: relative;
+
+  background: #f5f6fa;
+
+  border-radius: 30px;
+
+  padding: 28px;
+
+  box-sizing: border-box;
+}
+
+/* =====================================
+   CADA RETÂNGULO
+===================================== */
+
+.parceiro-card {
+  flex: 1;
+  min-width: 0;
+  min-height: 260px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px;
+
+  box-sizing: border-box;
+
+  background: #f5f6fa;
+
+  border: 1px solid #ffffff;
+  border-radius: 30px;
+
+  text-decoration: none;
+
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+
+  position: relative;
+}
+
+/* SOBREPOSIÇÃO NO CENTRO */
+
+.parceiro-card + .parceiro-card {
+  margin-left: -12px;
+}
+
+/* LOGOS */
+
+.parceiro-logo {
+  display: block;
+
+  width: 100%;
+  max-width: 250px;
+  max-height: 110px;
+
+  object-fit: contain;
+
+  transition: transform 0.3s ease;
+}
+
+/* HOVER */
+
+.parceiro-card:hover {
+  background: #ffffff;
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  z-index: 2;
+}
+
+.parceiro-card:hover .parceiro-logo {
+  transform: scale(1.04);
+}
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media (max-width: 800px) {
+  .parceiros-page {
+    padding: 35px 4%;
+  }
+
+  .parceiros-painel {
+    min-height: 280px;
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .parceiro-card {
+    min-height: 220px;
+    padding: 24px;
+    border-radius: 24px;
+  }
+
+  .parceiro-logo {
+    max-width: 200px;
+    max-height: 90px;
+  }
+}
+
+/* =====================================
+   CELULARES
+===================================== */
+
+@media (max-width: 550px) {
+  .parceiros-page {
+    min-height: calc(100vh - 90px);
+    padding: 30px 16px;
+  }
+
+  .parceiros-painel {
+    min-height: auto;
+
+    flex-direction: column;
+
+    padding: 14px;
+
+    border-radius: 22px;
+  }
+
+  .parceiro-card {
+    flex: none;
+
+    width: 100%;
+    min-height: 170px;
+
+    padding: 25px;
+
+    border-radius: 22px;
+  }
+
+  .parceiro-card + .parceiro-card {
+    margin-left: 0;
+    margin-top: -10px;
+  }
+
+  .parceiro-logo {
+    max-width: 210px;
+    max-height: 80px;
+  }
+}
+
+/* =====================================
+   ACESSIBILIDADE
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .parceiro-card,
+  .parceiro-logo {
+    transition: none;
+  }
+}
