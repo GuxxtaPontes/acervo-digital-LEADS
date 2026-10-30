@@ -88,38 +88,6 @@
   letter-spacing: 2px;
 }
 
-/* FOOTER */
-.categorias-footer {
-  width: 100%;
-
-  display: flex;
-
-  justify-content: center;
-
-  margin-top: 60px;
-}
-
-/* LINK */
-.categorias-link {
-  text-decoration: none;
-
-  color: #d6d6d6;
-
-  font-size: 22px;
-
-  letter-spacing: 2px;
-
-  border-bottom: 2px solid #c1121f;
-
-  padding-bottom: 6px;
-
-  transition: 0.3s ease;
-}
-
-.categorias-link:hover {
-  color: white;
-}
-
 /* TABLET */
 @media (max-width: 1000px) {
 

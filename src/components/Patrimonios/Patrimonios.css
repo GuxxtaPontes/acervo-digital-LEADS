@@ -1,20 +1,21 @@
-/* SECTION */
 .patrimonios-section {
   width: 100%;
-
-  padding: 80px 40px;
-
-  background-color: #f5f5f5;
+  background-color: #eae7df; /* Cor exata do Hero */
+  border-top: none;
+  
+  /* Puxa a seção 1 pixel para cima para esconder qualquer fresta */
+  margin-top: -1px; 
+  
+  /* Adicione +1px ao seu padding-top atual para compensar */
+  padding: 61px 40px 80px 40px; 
 }
 
 /* TÍTULO */
 .patrimonios-section h2 {
   font-size: clamp(30px, 4vw, 46px);
-
   color: #1f1f1f;
-
+  margin-top: 0; /* Impede que a margem do título empurre a seção */
   margin-bottom: 50px;
-
   text-align: center;
 }
 
