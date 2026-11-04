@@ -15,7 +15,7 @@
   margin-bottom: 50px;
   text-align: left;
   border-bottom: 2px solid #1a5a6e; /* Linha sutil abaixo do título */
-  padding-bottom: 20px;
+  padding: 60px 60px 60px 60px;
 }
 
 .header-artigos h1 {

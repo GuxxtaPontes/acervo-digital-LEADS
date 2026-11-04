@@ -12,8 +12,8 @@
 .header-banners {
   margin-bottom: 50px;
   text-align: left;
-  border-bottom: 2px solid #5a1a1a; /* Uma cor diferente para diferenciar de Artigos */
-  padding-bottom: 20px;
+  border-bottom: 2px solid #5a1a1a;
+  padding: 60px 10px 10px 10px;
 }
 
 .header-banners h1 {
