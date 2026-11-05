@@ -8,6 +8,7 @@ import './hero.css'
 import slide1 from '../../assets/images/hero/slide1.jpg'
 import slide2 from '../../assets/images/hero/slide2.jpg'
 import slide3 from '../../assets/images/hero/slide3.jpg'
+import leadsLogo from '../../assets/images/Parceiros/logo1_recortada.png'
 
 function Hero() {
   const slides = [
@@ -65,7 +66,7 @@ function Hero() {
       {/* FUNDO DA ÁREA ESQUERDA */}
       <div className="hero-background" />
 
-      {/* DEFINIÇÃO DO RECORTE DA IMAGEM */}
+{/* DEFINIÇÃO DO RECORTE DA IMAGEM */}
       <svg
         className="hero-svg-definitions"
         aria-hidden="true"
@@ -78,13 +79,8 @@ function Hero() {
           >
             <path
               d="
-                M 0.54 0
-                C 0.51 0.06, 0.48 0.15, 0.47 0.22
-                C 0.46 0.27, 0.49 0.30, 0.49 0.36
-                C 0.50 0.43, 0.49 0.47, 0.46 0.53
-                C 0.43 0.60, 0.40 0.66, 0.38 0.73
-                C 0.36 0.78, 0.38 0.83, 0.38 0.89
-                C 0.38 0.94, 0.39 0.98, 0.42 1
+                M 0.48 0
+                C 0.38 0, 0.38 1, 0.48 1
                 L 1 1
                 L 1 0
                 Z
@@ -105,12 +101,24 @@ function Hero() {
       {/* SOMBREAMENTO DA IMAGEM */}
       <div className="hero-image-overlay" />
 
-      {/* CONTEÚDO À ESQUERDA */}
+{/* CONTEÚDO À ESQUERDA */}
       <div className="hero-left">
 
-        <span className="hero-eyebrow">
-          ACERVO DIGITAL · UEMG
-        </span>
+        {/* NOVA ESTRUTURA: LOGO + TEXTO LATERAL */}
+        <div className="hero-leads-container">
+          <img 
+            src={leadsLogo} 
+            alt="Logo LEADS" 
+            className="hero-leads-icon" 
+          />
+          <div className="hero-leads-text">
+            Laboratório de Estudos em<br />
+            Agricultura, Desenvolvimento<br />
+            e Sustentabilidade
+          </div>
+        </div>
+
+        {/* O 'span' hero-eyebrow foi removido daqui */}
 
         <h1>
           BEM-VINDO
@@ -156,7 +164,7 @@ function Hero() {
 
       </div>
 
-      {/* LINHA PRETA COM O NOVO CONTORNO */}
+{/* LINHA PRETA COM O NOVO CONTORNO */}
       <svg
         className="hero-curve"
         viewBox="0 0 1000 700"
@@ -165,37 +173,11 @@ function Hero() {
       >
         <path
           d="
-            M 540 0
-            C 510 42, 480 105, 470 154
-            C 460 189, 490 210, 490 252
-            C 500 301, 490 329, 460 371
-            C 430 420, 400 462, 380 511
-            C 360 546, 380 581, 380 623
-            C 380 658, 390 686, 420 700
+            M 480 0
+            C 380 0, 380 700, 480 700
           "
         />
       </svg>
-
-      {/* CANTOS DECORATIVOS */}
-      <div
-        className="hero-corner hero-corner-top-left"
-        aria-hidden="true"
-      />
-
-      <div
-        className="hero-corner hero-corner-top-right"
-        aria-hidden="true"
-      />
-
-      <div
-        className="hero-corner hero-corner-bottom-left"
-        aria-hidden="true"
-      />
-
-      <div
-        className="hero-corner hero-corner-bottom-right"
-        aria-hidden="true"
-      />
 
       {/* SETA ESQUERDA */}
       <button

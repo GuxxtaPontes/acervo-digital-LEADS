@@ -70,17 +70,6 @@ function Categorias() {
 
       </div>
 
-      <div className="categorias-footer">
-
-        <Link
-          to="/categorias"
-          className="categorias-link"
-        >
-          VER ÁRVORE COMPLETA DO ACERVO
-        </Link>
-
-      </div>
-
     </section>
 
   )

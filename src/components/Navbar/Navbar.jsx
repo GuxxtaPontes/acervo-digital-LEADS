@@ -148,10 +148,7 @@ function Navbar() {
             href="https://tally.so/r/5BpVb6"
             target="_blank"
             rel="noopener noreferrer"
-            className={`nav-button nav-form ${
-              formularioAtivo ? 'active' : ''
-            }`}
-            onClick={() => setFormularioAtivo(true)}
+            className="nav-button nav-form"
           >
             FORMULÁRIO
           </a>

@@ -2,12 +2,18 @@
 .navbar {
   width: 100%;
   height: 90px;
-  background-color: #111;
+
+  /* Altera o fundo da área superior para o bege do site */
+  background-color: #eae7df; 
+
   display: flex;
   justify-content: space-between;
-  align-items: center; /* Centraliza verticalmente o Logo e a lista de Links */
+  align-items: center;
   padding: 0 80px;
-  border-bottom: 1px solid #222;
+
+  /* Remove a linha que divide as duas áreas */
+  border-bottom: none; 
+
   position: fixed;
   top: 0;
   left: 0;
@@ -67,8 +73,8 @@
 /* HOVER */
 .nav-links a:hover,
 .nav-button:hover {
-  color: #c1121f;
-  border-bottom: 2px solid #c1121f;
+  color: #98d9e7;
+  border-bottom: 2px solid #98d9e7;
 }
 
 /* TABLET */

@@ -43,7 +43,7 @@ export default function Banners() {
     {
       id: 1,
       titulo: "MEMÓRIA, TURISMO RURAL E DESENVOLVIMENTO TERRITORIAL: MAPEAMENTO CULTURAL EM ITUIUTABA (MG) E REGIÃO.",
-      autor: "Cecilia, Ana Guedes.",
+      autor: "Guedes, Ana Cecilia.",
       imagem: CapaAna,
       descricao: "O projeto, tem como objetivo mapear e sistematizar práticas culturais, patrimônios naturais e potenciais turísticos em Ituiutaba e região, articulando memória, turismo rural e desenvolvimento territorial.",
       // DICA: Comece com / e evite espaços se puder, mas o navegador costuma converter espaços em %20
@@ -52,7 +52,7 @@ export default function Banners() {
     {
       id: 2,
       titulo: "Mapeamento de potenciais empreendimentos rurais: Uma estratégia de empoderamento para as mulheres e incentivo de permanência de jovens do campo.",
-      autor: "Matos, Bruno Fernandes; Cecilia, Ana Guedes.",
+      autor: "Fernades, Bruno Matos; Guedes, Ana Cecilia.",
       imagem: CapaJulia, 
       descricao: "O projeto tem objetivo de mapear alternativas para a criação de um modelo econômico alternativo, fundamentado na valorização dos recursos naturais e culturais locais...",
       linkPdf: "/banners/PDF/Banner Julia patrimônio cultural 17.11.pdf"
@@ -60,7 +60,7 @@ export default function Banners() {
     {
       id: 3,
       titulo: "Turismo rural e patrimônio cultural: Mapeamento de práticas e memórias em Ituiutaba-MG e região.",
-      autor: "Oliveira, Julia Medeiros; Cecília, Ana Guedes.",
+      autor: "Medeiros, Julia Oliveira; Guedes, Ana Cecilia.",
       imagem: CapaBruno,
       descricao: "Turismo rural como alternativa de desenvolvimento rural.",
       linkPdf: "/banners/PDF/banner bruno.pdf"
