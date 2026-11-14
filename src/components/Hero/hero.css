@@ -4,97 +4,67 @@
 .hero-container {
   position: relative;
   width: 100%;
-  height: 100vh; /* Preenche exatamente a altura que sobra do ecrã */
+  height: 100vh;
   min-height: 580px;
   overflow: hidden;
   isolation: isolate;
   box-sizing: border-box;
-  background-color: #eae7df;
-  border: none; /* Elimina a borda preta para fundir visualmente com a Navbar */
+  background-color: #590907;
+  border: none;
   border-bottom: none !important;
   box-shadow: none !important;
   outline: none;
 }
 
 /* =========================================
-   FUNDO DA ÁREA ESQUERDA
+   FUNDO
 ========================================= */
-
 .hero-background {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    115deg,
-    #f0eee7 0%,
-    #e9e5dc 55%,
-    #dcd8ce 100%
-  );
+  background: #e9e5dc;
   z-index: -3;
-}
+} 
 
 /* =========================================
-   DEFINIÇÃO SVG INVISÍVEL
+   ENVOLTÓRIO DA IMAGEM (Segura o recorte)
 ========================================= */
-
-.hero-svg-definitions {
+.hero-image-wrapper {
   position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-/* =========================================
-   IMAGEM À DIREITA
-========================================= */
-
-.hero-image {
-  position: absolute;
-  
-  /* Faz a imagem começar exatamente abaixo da barra */
   top: 90px;
   left: 0;
   width: 100%;
-  height: calc(100% - 90px); /* "Espreme" a imagem para caber na nova altura */
-  
-  object-fit: cover;
-  object-position: 22vw center;
-  clip-path: url(#heroImageClip);
+  height: calc(100% - 90px);
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 25% 100%);
   z-index: -2;
-  animation: heroImageEnter 0.7s ease both;
 }
 
-@keyframes heroImageEnter {
-  from {
-    opacity: 0.65;
-    transform: scale(1.025);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+/* =========================================
+   A IMAGEM EM SI (Livre para se mover)
+========================================= */
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: heroImageEnter 0.7s ease both;
 }
 
 /* =========================================
    SOMBREAMENTO DA IMAGEM
 ========================================= */
-
 .hero-image-overlay {
   position: absolute;
-  
-  /* Acompanha a imagem */
   top: 90px;
   left: 0;
   width: 100%;
   height: calc(100% - 90px);
-  
   background: linear-gradient(
     90deg,
     transparent 45%,
     rgba(0, 0, 0, 0.03) 70%,
     rgba(0, 0, 0, 0.18) 100%
   );
-  clip-path: url(#heroImageClip);
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, 25% 100%);
   z-index: -1;
   pointer-events: none;
 }
@@ -104,18 +74,16 @@
 ========================================= */
 .hero-left {
   position: absolute;
-  
-  /* Reduza este valor (de 54% para 48%) para o bloco subir em direção à Navbar */
   top: 48%; 
   left: 5%;
-  
   transform: translateY(-50%);
   width: 39%;
   max-width: 520px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  color: #202020;
+  color: #590907;
+;
   text-align: left;
   z-index: 2;
 }
@@ -127,28 +95,20 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  
-  /* Espaçamento até ao título grande "BEM-VINDO" */
   margin-bottom: 28px; 
 }
 
 .hero-leads-icon {
-  /* Como a imagem agora não tem o texto inferior, pode aumentar o valor */
   width: 160px; 
   height: auto;
   object-fit: contain;
 }
 
 .hero-leads-text {
-  color: #55544e; 
-  
-  /* Aumentamos o tamanho da letra para preencher mais espaço */
+  color: #000000; 
   font-size: 16px; 
   font-weight: 500;
-  
-  /* Aumentamos o espaçamento entre as linhas para esticar o bloco de texto */
   line-height: 1.55; 
-  
   padding-left: 18px;
   border-left: 1px solid #c9c7bf; 
 }
@@ -166,7 +126,7 @@
 .hero-left p {
   max-width: 350px;
   margin: 0 0 28px;
-  color: #56544f;
+  color: #000000;
   font-size: clamp(14px, 1.2vw, 17px);
   line-height: 1.7;
 }
@@ -174,7 +134,6 @@
 /* =========================================
    BOTÃO EXPLORAR CATEGORIAS
 ========================================= */
-
 .hero-buttons {
   display: flex;
   align-items: center;
@@ -189,7 +148,7 @@
   padding: 13px 20px;
   border: 1px solid #222;
   border-radius: 3px;
-  background: #222;
+  background: #590907;
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -205,131 +164,56 @@
 .explore-button:hover {
   background: #98d9e7;
   border-color: #98d9e7;
-  color: #172a2e;
+  color: #000000;
 }
 
 /* =========================================
-   INDICADORES DO CARROSSEL
+   MINIATURAS VERTICAIS (CANTO INFERIOR DIREITO)
 ========================================= */
-
-.hero-pagination {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 34px;
-}
-
-.pagination-dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: #b7b5ad;
-  cursor: pointer;
-  transition:
-    background-color 0.3s ease,
-    transform 0.3s ease;
-}
-
-.pagination-dot.active {
-  background: #222;
-  transform: scale(1.2);
-}
-
-.pagination-dot:hover {
-  background: #77766f;
-}
-
-/* =========================================
-   CURVA PRETA
-========================================= */
-
-.hero-curve {
+.hero-thumbnails-container {
   position: absolute;
-  
-  /* Acompanha a imagem perfeitamente */
-  top: 90px;
-  left: 0;
+  bottom: 40px;
+  right: 5%; 
+  display: flex;
+  flex-direction: column; 
+  gap: 24px; 
+  z-index: 10;
+}
+
+.hero-thumbnail-btn {
+  width: 125px;
+  height: 200px;
+  padding: 0;
+  border: 3px solid rgba(255, 255, 255, 0.4); 
+  background: none;
+  cursor: pointer;
+  overflow: hidden; 
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.hero-thumbnail-btn img {
   width: 100%;
-  height: calc(100% - 90px);
-  
-  fill: none;
-  stroke: #171717;
-  stroke-width: 2.5;
-  vector-effect: non-scaling-stroke;
-  z-index: 1;
-  pointer-events: none;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-thumbnail-btn.active {
+  border: 3px solid #590907; 
+  transform: scale(1.15) ; 
+}
+
+.hero-thumbnail-btn:hover {
+  border-color: #98d9e7;
+  transform: translateX(-4px); 
 }
 
 /* =========================================
-   CANTOS PRETOS
+   BOTÃO DA IMAGEM ATUAL
 ========================================= */
-
-.hero-corner {
-  position: absolute;
-  width: 10%;
-  height: 10%;
-  background-color: #050505;
-  z-index: 5;
-  pointer-events: none;
-}
-
-/* =========================================
-   SETAS DO CARROSSEL
-========================================= */
-
-.slider-button {
-  position: absolute;
-  top: 46%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 56px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: #111111;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1;
-  cursor: pointer;
-  z-index: 6;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
-}
-
-.slider-button:hover {
-  background: #98d9e7;
-  color: #111111;
-}
-
-.slider-button-left {
-  /* Alinhado elegantemente ao lado da sua nova curva */
-  left: 45%; 
-}
-
-.slider-button-right {
-  right: 3%; 
-}
-
-.slider-button-left:hover,
-.slider-button-right:hover {
-  transform: scale(1.08);
-}
-
-/* =========================================
-   BOTÃO DA IMAGEM
-========================================= */
-
 .image-link {
   position: absolute;
-  right: 16%; 
+  right: 30%; 
   bottom: 6%;
   display: flex;
   align-items: center;
@@ -341,27 +225,27 @@
   box-sizing: border-box;
   border: none;
   border-radius: 12px;
-  background: #000000;
+  background: #590907;
   color: #ffffff;
   font-size: clamp(13px, 1.2vw, 17px);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
-  z-index: 6;
+  z-index: 6; 
   transition:
     background-color 0.3s ease,
     transform 0.3s ease;
 }
 
 .image-link:hover {
-  background: #65bed1;
+  color: #000000;
+  background: #98d9e7;
   transform: translateY(-3px);
 }
 
 /* =========================================
    TABLETS
 ========================================= */
-
 @media (max-width: 1000px) {
   .hero-container {
     height: calc(100vh - 75px);
@@ -378,21 +262,6 @@
   .hero-left p {
     max-width: 300px;
   }
-  .hero-eyebrow {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-  .hero-corner {
-    width: 12%;
-    height: 8%;
-  }
-  .slider-button {
-    width: 42px;
-    height: 50px;
-  }
-  .slider-button-left {
-    left: 44%; /* Ajuste para tablets */
-  }
   .image-link {
     right: 10%;
     width: 27%;
@@ -403,7 +272,6 @@
 /* =========================================
    CELULARES
 ========================================= */
-
 @media (max-width: 600px) {
   .hero-container {
     height: calc(100svh - 70px);
@@ -411,13 +279,10 @@
     max-height: 850px;
   }
   .hero-image {
-    /* Mantém a centralização correta nos telemóveis */
     object-position: 57% center;
   }
-
-@media (max-width: 600px) {
+  
   .hero-left {
-    /* Sobe o bloco no celular também */
     top: 48%; 
     left: 6%;
     width: 75%;
@@ -435,7 +300,6 @@
   }
 
   .hero-leads-text {
-    /* Aumentado de 11px para 13px no celular */
     font-size: 13px; 
     line-height: 1.5;
     padding-left: 14px;
@@ -459,35 +323,18 @@
     font-size: 10px;
     letter-spacing: 0.5px;
   }
-  .hero-pagination {
+  
+  .hero-thumbnails-container {
+    bottom: 25px;
+    right: 6%;
     gap: 8px;
-    margin-top: 24px;
   }
-  .pagination-dot {
-    width: 7px;
-    height: 7px;
+
+  .hero-thumbnail-btn {
+    width: 40px;
+    height: 40px;
   }
-  .hero-curve {
-    stroke-width: 2;
-  }
-  .hero-corner {
-    width: 13%;
-    height: 7%;
-  }
-  .slider-button {
-    top: auto;
-    bottom: 18%;
-    width: 36px;
-    height: 44px;
-    font-size: 27px;
-  }
-  .slider-button-left {
-    left: auto;
-    right: 19%;
-  }
-  .slider-button-right {
-    right: 4%;
-  }
+
   .image-link {
     right: 8%;
     bottom: 5%;
@@ -502,7 +349,6 @@
 /* =========================================
    CELULARES PEQUENOS
 ========================================= */
-
 @media (max-width: 380px) {
   .hero-container {
     min-height: 560px;
@@ -518,12 +364,6 @@
     max-width: 230px;
     font-size: 12px;
   }
-  .hero-eyebrow {
-    font-size: 8px;
-  }
-  .slider-button-left {
-    right: 22%;
-  }
   .image-link {
     width: 58%;
   }
@@ -532,16 +372,13 @@
 /* =========================================
    ACESSIBILIDADE
 ========================================= */
-
 @media (prefers-reduced-motion: reduce) {
   .hero-image {
     animation: none;
   }
   .explore-button,
-  .pagination-dot,
-  .slider-button,
+  .hero-thumbnail-btn,
   .image-link {
     transition: none;
   }
-}
 }

@@ -1,7 +1,7 @@
 import './parceiros.css'
 
-import logo1 from '../../assets/images/parceiros/logo1.png'
-import logo2 from '../../assets/images/parceiros/logo2.png'
+import logo1 from '../../assets/images/parceiros/leads.png'
+import logo2 from '../../assets/images/parceiros/uemg.png'
 
 function Parceiros() {
   const parceiros = [

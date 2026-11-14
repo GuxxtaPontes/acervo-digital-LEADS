@@ -1,8 +1,8 @@
-
 import { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import './navbar.css'
+import logoAcervo from '../../assets/images/Parceiros/acervo.png'
 
 function Navbar() {
   const location = useLocation()
@@ -26,15 +26,14 @@ function Navbar() {
     rotasSobre.some((rota) => caminhoAtual.startsWith(rota)) ||
     (caminhoAtual === '/' && location.hash === '#sobre')
 
-  const inicioAtivo =
-    caminhoAtual === '/' && !sobreAtivo
+  const inicioAtivo = caminhoAtual === '/' && !sobreAtivo
 
   // Atualiza o destaque quando a rota mudar
   useEffect(() => {
     setFormularioAtivo(false)
   }, [location.pathname])
 
-  // INÍCIO: volta ao topo ou retorna à página principal
+  // INÍCIO / LOGO: volta ao topo ou retorna à página principal
   const handleInicio = () => {
     setFormularioAtivo(false)
 
@@ -57,24 +56,28 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-
-      {/* LOGO */}
-      <div className="logo">
-        <h1>ACERVO DIGITAL</h1>
-        <p>UEMG</p>
-      </div>
+{/* LOGO CLICÁVEL (IMAGEM À ESQUERDA + TEXTO À DIREITA) */}
+      <button
+        type="button"
+        onClick={handleInicio}
+        className="logo"
+        aria-label="Voltar para a página inicial do Acervo Digital UEMG"
+      >
+        <img
+          src={logoAcervo}
+          alt="Logo Acervo Digital UEMG"
+          className="logo-img"
+        />
+      </button>
 
       {/* LINKS PRINCIPAIS */}
       <ul className="nav-links">
-
         {/* INÍCIO */}
         <li>
           <button
             type="button"
             onClick={handleInicio}
-            className={`nav-button ${
-              inicioAtivo ? 'active' : ''
-            }`}
+            className={`nav-button ${inicioAtivo ? 'active' : ''}`}
             aria-current={inicioAtivo ? 'page' : undefined}
           >
             INÍCIO
@@ -85,9 +88,7 @@ function Navbar() {
         <li className="dropdown">
           <button
             type="button"
-            className={`nav-button dropdown-btn ${
-              sobreAtivo ? 'active' : ''
-            }`}
+            className={`nav-button dropdown-btn ${sobreAtivo ? 'active' : ''}`}
             aria-haspopup="true"
             aria-expanded="false"
             aria-current={sobreAtivo ? 'page' : undefined}
@@ -97,48 +98,34 @@ function Navbar() {
           </button>
 
           <ul className="dropdown-menu">
-
             <li>
               <Link
                 to="/sobre"
-                className={
-                  caminhoAtual === '/sobre' ? 'dropdown-active' : ''
-                }
+                className={caminhoAtual === '/sobre' ? 'dropdown-active' : ''}
               >
                 Sobre
               </Link>
             </li>
 
             <li>
-              <Link to="/categorias/Artigos">
-                Artigos
-              </Link>
+              <Link to="/categorias/Artigos">Artigos</Link>
             </li>
 
             <li>
-              <Link to="/categorias/Jornais">
-                Jornais
-              </Link>
+              <Link to="/categorias/Jornais">Jornais</Link>
             </li>
 
             <li>
-              <Link to="/categorias/Banners">
-                Banners
-              </Link>
+              <Link to="/categorias/Banners">Banners</Link>
             </li>
 
             <li>
-              <Link to="/Comissao/comissao">
-                Comissão
-              </Link>
+              <Link to="/Comissao/comissao">Comissão</Link>
             </li>
 
             <li>
-              <Link to="/Contato/contato">
-                Contato
-              </Link>
+              <Link to="/Contato/contato">Contato</Link>
             </li>
-
           </ul>
         </li>
 
@@ -153,7 +140,6 @@ function Navbar() {
             FORMULÁRIO
           </a>
         </li>
-
       </ul>
     </nav>
   )
