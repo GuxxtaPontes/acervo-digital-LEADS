@@ -1,0 +1,109 @@
+
+.politica-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 45px auto;
+  padding: 40px 50px;
+  background: #ffffff;
+  color: #333333;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+  box-sizing: border-box;
+}
+
+.politica-header {
+  margin-bottom: 35px;
+}
+
+.politica-header h1 {
+  text-align: center;
+  color: #173b54;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.politica-header h3 {
+  text-align: center;
+  color: #244d65;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.politica-container section {
+  margin-bottom: 30px;
+}
+
+.politica-container h2 {
+  color: #000000;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.politica-container p {
+  font-size: 16px;
+  text-align: justify;
+  margin-bottom: 12px;
+}
+
+.politica-container ul {
+  padding-left: 30px;
+  margin: 15px 0;
+}
+
+.politica-container li {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.politica-container a {
+  color: #244d65;
+  font-weight: 600;
+}
+
+.politica-data {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #dddddd;
+  color: #777777;
+  font-size: 14px;
+}
+
+.politica-final {
+  text-align: center;
+  color: #244d65;
+  margin-top: 30px;
+  padding: 25px 0;
+  border-top: 1px solid #dddddd;
+}
+
+.politica-final p {
+  text-align: center;
+  color: #777777;
+}
+
+@media (max-width: 768px) {
+  .politica-container {
+    width: 95%;
+    padding: 25px 18px;
+    margin: 20px auto;
+  }
+
+  .politica-header h1 {
+    font-size: 25px;
+  }
+
+ .politica-header h3 {
+  color: #000000;
+}
+  .politica-container h2 {
+    font-size: 18px;
+  }
+
+  .politica-container p,
+  .politica-container li {
+    font-size: 15px;
+  }
+}
+
+
