@@ -21,6 +21,7 @@ import Footer from './components/Footer/Footer'
 import Sobre from './pages/Sobre'
 import Comissao from './pages/Comissao/comissao'
 import Contato from './pages/Contato/contato'
+import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
 
 /* PATRIMÔNIOS */
 import Material from './pages/Patrimonios/Material'
@@ -67,6 +68,11 @@ function App() {
           <Route path="/sobre" element={<Sobre />} />
           <Route path="/Comissao/comissao" element={<Comissao />} />
           <Route path="/Contato/contato" element={<Contato />} />
+           {/* POLÍTICA DE PRIVACIDADE */}
+  <Route
+    path="/politica-de-privacidade"
+    element={<PoliticaPrivacidade />}
+  />
           <Route path="/categorias/Artigos" element={<Artigos />} />
           <Route path="/categorias/jornais" element={<Jornais />} />
           <Route path="/categorias/Banners" element={<Banners />} />
