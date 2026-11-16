@@ -18,10 +18,10 @@ import Parceiros from './components/Parceiros/Parceiros'
 import Footer from './components/Footer/Footer'
 
 /* PÁGINAS */
-import Sobre from './pages/Sobre'
-import Comissao from './pages/Comissao/comissao'
-import Contato from './pages/Contato/contato'
-import PoliticaPrivacidade from "./pages/PoliticaPrivacidade";
+import QuemSomos from './pages/QuemSomos/QuemSomos'
+import Comissao from './pages/Comissao/Comissao'
+import Contato from './pages/Contato/Contato'
+import PoliticaPrivacidade from './pages/PoliticaPrivacidade'
 
 /* PATRIMÔNIOS */
 import Material from './pages/Patrimonios/Material'
@@ -29,18 +29,18 @@ import Imaterial from './pages/Patrimonios/Imaterial'
 import Natural from './pages/Patrimonios/Natural'
 
 /* CATEGORIAS */
-import Artigos from './pages/Categorias/Artigos/artigo'
-import Jornais from './pages/Categorias/Jornais/jornais'
-import Banners from './pages/Categorias/Banners/banners'
-import Midias from './pages/Categorias/Midias/midias'
+import Artigos from './pages/Categorias/Artigos/Artigos'
+import Jornais from './pages/Categorias/Jornais/Jornais'
+import Banners from './pages/Categorias/Banners/Banners'
+import Midias from './pages/Categorias/Midias/Midias'
 
 /* SCROLL TO TOP */
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname } = useLocation()
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
 }
 
 /* HOME */
@@ -65,18 +65,23 @@ function App() {
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/sobre" element={<Sobre />} />
-          <Route path="/Comissao/comissao" element={<Comissao />} />
-          <Route path="/Contato/contato" element={<Contato />} />
-           {/* POLÍTICA DE PRIVACIDADE */}
-  <Route
-    path="/politica-de-privacidade"
-    element={<PoliticaPrivacidade />}
-  />
-          <Route path="/categorias/Artigos" element={<Artigos />} />
+          <Route path="/quem-somos" element={<QuemSomos />} />
+          <Route path="/comissao" element={<Comissao />} />
+          <Route path="/contato" element={<Contato />} />
+
+          {/* POLÍTICA DE PRIVACIDADE */}
+          <Route
+            path="/politica-de-privacidade"
+            element={<PoliticaPrivacidade />}
+          />
+
+          {/* CATEGORIAS */}
+          <Route path="/categorias/artigos" element={<Artigos />} />
           <Route path="/categorias/jornais" element={<Jornais />} />
-          <Route path="/categorias/Banners" element={<Banners />} />
-          <Route path="/categorias/Midias" element={<Midias />} />
+          <Route path="/categorias/banners" element={<Banners />} />
+          <Route path="/categorias/midias" element={<Midias />} />
+
+          {/* PATRIMÔNIOS */}
           <Route path="/patrimonios/material" element={<Material />} />
           <Route path="/patrimonios/imaterial" element={<Imaterial />} />
           <Route path="/patrimonios/natural" element={<Natural />} />
@@ -90,4 +95,4 @@ function App() {
   )
 }
 
-export default App   
+export default App

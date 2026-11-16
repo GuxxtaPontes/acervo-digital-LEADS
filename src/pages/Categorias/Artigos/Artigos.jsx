@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './artigo.css';
+import './artigos.css';
 
 // 1. Verifique se estes imports estão funcionando (3 níveis de pasta)
 import CapaA1 from '../../../assets/images/CapaArtigo/A1.png';
