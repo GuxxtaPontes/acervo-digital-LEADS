@@ -12,7 +12,7 @@ function Comissao() {
 
   <ul className="comissao-lista">
     <li>
-      <span>Prof.ª Maria Silva - </span>
+      <span>Prof.ª Ana Cecília Guedes</span>
 
       <a
         href="https://lattes.cnpq.br/1234567890123456"
@@ -24,7 +24,7 @@ function Comissao() {
     </li>
 
     <li>
-      <span>Prof. João Souza - </span>
+      <span>Prof. X </span>
 
       <a
         href="https://lattes.cnpq.br/9876543210987654"
@@ -42,7 +42,7 @@ function Comissao() {
 
   <ul className="comissao-lista">
     <li>
-      <span>Gustavo Gabriel Pontes - </span>
+      <span>Gustavo Gabriel Pontes</span>
 
       <a
         href="https://lattes.cnpq.br/1234567890123456"
@@ -54,7 +54,7 @@ function Comissao() {
     </li>
 
     <li>
-      <span>Henry Rodrigues D'Andrea - </span>
+      <span>Henry Rodrigues D'Andrea</span>
 
       <a
         href="https://lattes.cnpq.br/9876543210987654"
@@ -66,7 +66,7 @@ function Comissao() {
     </li>
 
     <li>
-      <span>Manuela Maia Cardoso - </span>
+      <span>Manuela Maia Cardoso</span>
 
       <a
         href="https://lattes.cnpq.br/9876543210987654"
