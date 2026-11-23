@@ -16,6 +16,7 @@ import Categorias from './components/Categorias/Categorias'
 import VisitorCount from './components/VisitorCount'
 import Parceiros from './components/Parceiros/Parceiros'
 import Footer from './components/Footer/Footer'
+import CookieConsent from './components/CookieConsent/CookieConsent';
 
 /* PÁGINAS */
 import Sobre from './pages/Sobre'
@@ -60,6 +61,7 @@ function Home() {
 function App() {
   return (
     <BrowserRouter>
+    <CookieConsent />
       <ScrollToTop />
       <Navbar />
       <main className="main-content">

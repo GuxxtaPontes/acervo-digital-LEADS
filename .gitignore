@@ -1,5 +1,55 @@
-# Logs
-logs
+# ========================================
+# DEPENDÊNCIAS
+# ========================================
+
+node_modules/
+
+
+# ========================================
+# BUILD E ARQUIVOS GERADOS
+# ========================================
+
+dist/
+dist-ssr/
+*.local
+
+
+# ========================================
+# VARIÁVEIS DE AMBIENTE
+# ========================================
+
+.env
+.env.*
+!.env.example
+
+server/.env
+server/.env.*
+
+
+# ========================================
+# BANCO DE DADOS
+# ========================================
+
+server/data/*.sqlite
+server/data/*.sqlite-shm
+server/data/*.sqlite-wal
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal
+
+
+# ========================================
+# BACKUPS
+# ========================================
+
+server/backups/
+
+
+# ========================================
+# LOGS
+# ========================================
+
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,18 +57,38 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
 
-# Editor directories and files
+# ========================================
+# EDITORES E IDEs
+# ========================================
+
 .vscode/*
 !.vscode/extensions.json
-.idea
+
+.idea/
 .DS_Store
+
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+
+# ========================================
+# SISTEMA OPERACIONAL
+# ========================================
+
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+
+# ========================================
+# ARQUIVOS TEMPORÁRIOS
+# ========================================
+
+*.tmp
+*.temp
+*.bak
+*.old

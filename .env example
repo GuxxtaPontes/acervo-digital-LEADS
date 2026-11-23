@@ -1,0 +1,4 @@
+PORT=3001
+NODE_ENV=development
+COOKIE_SECRET=
+DB_PATH=./data/acervo.sqlite
