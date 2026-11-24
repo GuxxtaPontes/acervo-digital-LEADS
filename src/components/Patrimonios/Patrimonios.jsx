@@ -9,20 +9,8 @@ import naturalImg from '../../assets/images/patrimonios/natural.jpg'
 function Patrimonios() {
 
   const patrimonios = [
-
     {
-      title: '1. PATRIMÔNIO MATERIAL',
-
-      description:
-        'Conjunto de bens físicos e históricos, como edificações, monumentos e objetos culturais preservados.',
-
-      image: materialImg,
-
-      link: '/patrimonios/material'
-    },
-
-    {
-      title: '2. PATRIMÔNIO IMATERIAL',
+      title: 'PATRIMÔNIO IMATERIAL',
 
       description:
         'Práticas culturais, tradições, conhecimentos e manifestações transmitidas entre gerações.',
@@ -31,9 +19,18 @@ function Patrimonios() {
 
       link: '/patrimonios/imaterial'
     },
-
     {
-      title: '3. PATRIMÔNIO NATURAL',
+      title: 'PATRIMÔNIO MATERIAL',
+
+      description:
+        'Conjunto de bens físicos e históricos, como edificações, monumentos e objetos culturais preservados.',
+
+      image: materialImg,
+
+      link: '/patrimonios/material'
+    },
+    {
+      title: 'PATRIMÔNIO NATURAL',
 
       description:
         'Florestas, paisagens, áreas naturais e ecossistemas importantes para a preservação ambiental.',
@@ -42,7 +39,6 @@ function Patrimonios() {
 
       link: '/patrimonios/natural'
     }
-
   ]
 
   return (

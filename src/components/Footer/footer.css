@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: space-between;
 
-  background-color: #f5f6fa;
+  background-color: #DFD3BE;
   box-sizing: border-box;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: center;
 
-  color: #14283b;
+  color: #000000;
   font-size: 23px;
   text-decoration: none;
 
@@ -32,7 +32,7 @@
 }
 
 .footer-redes a:hover {
-  color: #e53935;
+  color: #590907;
 }
 
 /* Links institucionais */
@@ -43,7 +43,7 @@
 }
 
 .footer-links a {
-  color: #293746;
+  color: #000000;
   font-size: 16px;
   font-weight: 400;
   text-decoration: none;
@@ -53,7 +53,7 @@
 }
 
 .footer-links a:hover {
-  color: #e53935;
+  color: #590907;
 }
 
 /* Tablets e celulares */

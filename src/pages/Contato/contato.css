@@ -1,69 +1,257 @@
+/* =====================================
+   PÁGINA CONTATO (RECUO DA NAVBAR FIXA)
+===================================== */
 .contato-container {
-  max-width: 1200px;
+  width: 100%;
+  min-height: 100vh;
+  padding: 140px 80px 80px; /* 90px da Navbar + 50px de respiro visual */
+  box-sizing: border-box;
+  color: #170404;
+}
+
+/* =====================================
+   CABEÇALHO E CANAIS OFICIAIS
+===================================== */
+.contato-secao {
+  max-width: 960px;
   margin: 0 auto;
-  padding: 140px 20px 60px;
+  text-align: center;
+}
+
+.contato-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8c241e;
+  margin-bottom: 10px;
 }
 
 .contato-titulo {
-  text-align: center;
-  font-size: 3rem;
-  color: #111;
-  margin-bottom: 60px;
+  margin: 0 0 16px;
+  font-size: 40px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #590907;
+  line-height: 1.15;
+}
+
+.contato-descricao {
+  max-width: 620px;
+  margin: 0 auto 32px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #3a2b2a;
 }
 
 .contato-links {
   display: flex;
-  flex-direction: column;
-  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
 }
 
 .contato-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 15px;
-
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1.5px solid #590907;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #590907;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
   text-decoration: none;
-
-  color: #111;
-
-  font-size: 1.4rem;
-
-  width: fit-content;
-
-  transition: 0.3s ease;
-
-  border-bottom: 2px solid transparent;
-
-  padding-bottom: 5px;
-}
-
-.contato-link svg {
-  font-size: 1.8rem;
-}
-
-.contato-link span {
-  text-decoration: underline;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(23, 4, 4, 0.06);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .contato-link:hover {
-  color: #c1121f;
-  border-bottom: 2px solid #c1121f;
+  background-color: #590907;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(89, 9, 7, 0.2);
 }
 
-.contato-link:hover svg {
-  color: #c1121f;
+.contato-link.copiado {
+  background-color: #98d9e7;
+  border-color: #98d9e7;
+  color: #ffffff;
 }
 
-@media (max-width: 768px) {
+/* =====================================
+   EQUIPE DE PROGRAMAÇÃO (BOLSISTAS 2026)
+===================================== */
+.contato-dev-secao {
+  max-width: 1120px;
+  margin: 64px auto 0;
+  padding-top: 44px;
+  border-top: 1px solid rgba(89, 9, 7, 0.18);
+  text-align: left;
+}
+
+.contato-dev-header {
+  max-width: 100%;
+  margin-bottom: 28px;
+}
+
+.contato-dev-header h2 {
+  margin: 0 0 10px;
+  font-size: 26px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #590907;
+}
+
+.contato-dev-header p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3a2b2a;
+}
+
+.contato-dev-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 20px;
+}
+
+.contato-dev-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(89, 9, 7, 0.15);
+  border-left: 4px solid #590907;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(23, 4, 4, 0.05);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.contato-dev-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(89, 9, 7, 0.38);
+  box-shadow: 0 8px 22px rgba(89, 9, 7, 0.12);
+}
+
+.contato-dev-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: rgba(89, 9, 7, 0.1);
+  color: #590907;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.contato-dev-card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #170404;
+}
+
+/* =====================================
+   LINHA DO E-MAIL + BOTÃO MINI COPIAR
+===================================== */
+.contato-dev-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px 8px 12px;
+  background-color: rgba(89, 9, 7, 0.04);
+  border: 1px solid rgba(89, 9, 7, 0.12);
+  border-radius: 8px;
+}
+
+.contato-dev-email-texto {
+  font-size: 13.5px;
+  color: #3a2b2a;
+  word-break: break-all;
+}
+
+.contato-copy-mini-btn {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 5px;
+  border: 1px solid #590907;
+  background-color: #590907;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.contato-copy-mini-btn:hover {
+  background-color: transparent;
+  color: #590907;
+}
+
+.contato-copy-mini-btn.copiado {
+  background-color: #98d9e7;
+  border-color: #98d9e7;
+  color: #000000;
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+@media (max-width: 1000px) {
+  .contato-container {
+    padding: 125px 30px 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contato-container {
+    padding: 145px 18px 50px;
+  }
+
   .contato-titulo {
-    font-size: 2rem;
+    font-size: 30px;
   }
 
-  .contato-link {
-    font-size: 1.1rem;
+  .contato-dev-secao {
+    margin-top: 44px;
+    padding-top: 32px;
   }
 
-  .contato-link svg {
-    font-size: 1.5rem;
+  .contato-dev-header h2 {
+    font-size: 21px;
+  }
+
+  .contato-dev-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contato-dev-card {
+    padding: 18px;
   }
 }

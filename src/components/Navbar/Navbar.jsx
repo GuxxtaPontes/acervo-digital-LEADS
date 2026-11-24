@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import './navbar.css'
@@ -8,34 +8,63 @@ function Navbar() {
   const location = useLocation()
   const navigate = useNavigate()
 
-  const [formularioAtivo, setFormularioAtivo] = useState(false)
-
-  // Identifica as páginas relacionadas ao menu SOBRE
-  const rotasSobre = [
-    '/sobre',
-    '/categorias/artigos',
-    '/categorias/jornais',
-    '/categorias/banners',
-    '/comissao/comissao',
-    '/contato/contato'
-  ]
+  const [acervoAberto, setAcervoAberto] = useState(false)
+  const dropdownRef = useRef(null)
 
   const caminhoAtual = location.pathname.toLowerCase()
 
-  const sobreAtivo =
-    rotasSobre.some((rota) => caminhoAtual.startsWith(rota)) ||
-    (caminhoAtual === '/' && location.hash === '#sobre')
+  // Destaque do botão ativo conforme a rota atual
+  const inicioAtivo = caminhoAtual === '/'
+  const quemSomosAtivo = caminhoAtual.startsWith('/quem-somos')
+  const acervoAtivo =
+    caminhoAtual.startsWith('/categorias') ||
+    caminhoAtual.startsWith('/patrimonios')
+  const contatoAtivo = caminhoAtual.startsWith('/contato')
 
-  const inicioAtivo = caminhoAtual === '/' && !sobreAtivo
-
-  // Atualiza o destaque quando a rota mudar
+  // Fecha o menu ao trocar de página
   useEffect(() => {
-    setFormularioAtivo(false)
+    setAcervoAberto(false)
   }, [location.pathname])
+
+  // Fecha o menu ao clicar fora dele ou pressionar Esc
+  useEffect(() => {
+    const handleClickFora = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setAcervoAberto(false)
+      }
+    }
+
+    const handleEsc = (event) => {
+      if (event.key === 'Escape') {
+        setAcervoAberto(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickFora)
+    document.addEventListener('keydown', handleEsc)
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickFora)
+      document.removeEventListener('keydown', handleEsc)
+    }
+  }, [])
+
+  // Abre/fecha ao passar ou tirar o mouse (apenas em desktop)
+  const handlePointerEnter = (e) => {
+    if (e.pointerType === 'mouse') {
+      setAcervoAberto(true)
+    }
+  }
+
+  const handlePointerLeave = (e) => {
+    if (e.pointerType === 'mouse') {
+      setAcervoAberto(false)
+    }
+  }
 
   // INÍCIO / LOGO: volta ao topo ou retorna à página principal
   const handleInicio = () => {
-    setFormularioAtivo(false)
+    setAcervoAberto(false)
 
     if (location.pathname === '/') {
       window.scrollTo({
@@ -56,7 +85,7 @@ function Navbar() {
 
   return (
     <nav className="navbar">
-{/* LOGO CLICÁVEL (IMAGEM À ESQUERDA + TEXTO À DIREITA) */}
+      {/* LOGO CLICÁVEL */}
       <button
         type="button"
         onClick={handleInicio}
@@ -72,7 +101,7 @@ function Navbar() {
 
       {/* LINKS PRINCIPAIS */}
       <ul className="nav-links">
-        {/* INÍCIO */}
+        {/* 1. INÍCIO */}
         <li>
           <button
             type="button"
@@ -84,61 +113,96 @@ function Navbar() {
           </button>
         </li>
 
-        {/* SOBRE E DROPDOWN */}
-        <li className="dropdown">
+        {/* 2. QUEM SOMOS */}
+        <li>
+          <Link
+            to="/quem-somos"
+            className={`nav-button ${quemSomosAtivo ? 'active' : ''}`}
+            aria-current={quemSomosAtivo ? 'page' : undefined}
+          >
+            QUEM SOMOS
+          </Link>
+        </li>
+
+        {/* 3. NOSSO ACERVO (Abre no hover e alterna no clique) */}
+        <li
+          ref={dropdownRef}
+          className={`dropdown ${acervoAberto ? 'open' : ''}`}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
+        >
           <button
             type="button"
-            className={`nav-button dropdown-btn ${sobreAtivo ? 'active' : ''}`}
+            onClick={() => setAcervoAberto((prev) => !prev)}
+            className={`nav-button dropdown-btn ${acervoAtivo ? 'active' : ''}`}
             aria-haspopup="true"
-            aria-expanded="false"
-            aria-current={sobreAtivo ? 'page' : undefined}
+            aria-expanded={acervoAberto}
+            aria-current={acervoAtivo ? 'page' : undefined}
           >
-            SOBRE
+            NOSSO ACERVO
             <span className="dropdown-arrow">▾</span>
           </button>
 
           <ul className="dropdown-menu">
             <li>
               <Link
-                to="/sobre"
-                className={caminhoAtual === '/sobre' ? 'dropdown-active' : ''}
+                to="/categorias/artigos"
+                onClick={() => setAcervoAberto(false)}
+                className={
+                  caminhoAtual === '/categorias/artigos' ? 'dropdown-active' : ''
+                }
               >
-                Sobre
+                Artigos
               </Link>
             </li>
 
             <li>
-              <Link to="/categorias/Artigos">Artigos</Link>
+              <Link
+                to="/categorias/banners"
+                onClick={() => setAcervoAberto(false)}
+                className={
+                  caminhoAtual === '/categorias/banners' ? 'dropdown-active' : ''
+                }
+              >
+                Banners
+              </Link>
             </li>
 
             <li>
-              <Link to="/categorias/Jornais">Jornais</Link>
+              <Link
+                to="/categorias/jornais"
+                onClick={() => setAcervoAberto(false)}
+                className={
+                  caminhoAtual === '/categorias/jornais' ? 'dropdown-active' : ''
+                }
+              >
+                Jornais
+              </Link>
             </li>
 
             <li>
-              <Link to="/categorias/Banners">Banners</Link>
-            </li>
-
-            <li>
-              <Link to="/Comissao/comissao">Comissão</Link>
-            </li>
-
-            <li>
-              <Link to="/Contato/contato">Contato</Link>
+              <Link
+                to="/categorias/midias"
+                onClick={() => setAcervoAberto(false)}
+                className={
+                  caminhoAtual === '/categorias/midias' ? 'dropdown-active' : ''
+                }
+              >
+                Mídias
+              </Link>
             </li>
           </ul>
         </li>
 
-        {/* FORMULÁRIO EXTERNO */}
+        {/* 4. CONTATO */}
         <li>
-          <a
-            href="https://tally.so/r/5BpVb6"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-button nav-form"
+          <Link
+            to="/contato"
+            className={`nav-button ${contatoAtivo ? 'active' : ''}`}
+            aria-current={contatoAtivo ? 'page' : undefined}
           >
-            FORMULÁRIO
-          </a>
+            CONTATO
+          </Link>
         </li>
       </ul>
     </nav>

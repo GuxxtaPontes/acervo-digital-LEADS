@@ -14,20 +14,18 @@ import leadsLogo from '../../assets/images/Parceiros/leads_recortada.png'
 ========================================================= */
 const SLIDES_DATA = [
   {
-    image: slide1,
-    title: 'Explorar Material',
-    link: '/patrimonios/material',
-    alt: 'Patrimônio cultural material',
-    /* Você pode aplicar um zoom e empurrar a foto para a direita (translateX) 
-       para revelar a capela sem estragar o recorte do site! */
-    estilo: { transform: 'scale(1) translateX(12%)' }
-  },
-  {
     image: slide2,
     title: 'Explorar Imaterial',
     link: '/patrimonios/imaterial',
     alt: 'Patrimônio cultural imaterial',
     estilo: {} // Deixe vazio para imagens que já estão boas
+  },
+    {
+    image: slide1,
+    title: 'Explorar Material',
+    link: '/patrimonios/material',
+    alt: 'Patrimônio cultural material',
+    estilo: { transform: 'scale(1) translateX(12%)' }
   },
   {
     image: slide3,
@@ -110,7 +108,13 @@ export default function Hero() {
             Explorar Patrimônios
             <span aria-hidden="true"> ↗</span>
           </a>
+         
+          <a href="#categorias" className="explore-button">
+            Explorar Categorias
+            <span aria-hidden="true"> ↗</span>
+          </a>
         </div>
+
       </div>
 
       {/* BOTÃO DA CATEGORIA ATUAL */}

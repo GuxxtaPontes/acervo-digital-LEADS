@@ -45,7 +45,7 @@
 
   position: relative;
 
-  background: #f5f6fa;
+  background: #e9e5dc;
 
   border-radius: 30px;
 
@@ -71,7 +71,7 @@
 
   box-sizing: border-box;
 
-  background: #f5f6fa;
+  background: #e9e5dc;
 
   border: 1px solid #ffffff;
   border-radius: 30px;
@@ -109,7 +109,7 @@
 /* HOVER */
 
 .parceiro-card:hover {
-  background: #ffffff;
+  background: #DFD3BE;
 
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 

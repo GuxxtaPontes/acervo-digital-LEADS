@@ -1,6 +1,6 @@
 .patrimonios-section {
   width: 100%;
-  background-color: #eae7df; /* Cor exata do Hero */
+  background-color: #ffffff; /* Cor exata do Hero */
   border-top: none;
   
   /* Puxa a seção 1 pixel para cima para esconder qualquer fresta */
@@ -13,7 +13,7 @@
 /* TÍTULO */
 .patrimonios-section h2 {
   font-size: clamp(30px, 4vw, 46px);
-  color: #1f1f1f;
+  color: #000000;
   margin-top: 0; /* Impede que a margem do título empurre a seção */
   margin-bottom: 50px;
   text-align: center;
@@ -30,7 +30,7 @@
 
 /* CARD */
 .patrimonio-card {
-  background-color: white;
+  background-color: #e9e5dc;
 
   border-radius: 10px;
 
@@ -52,8 +52,8 @@
 /* HOVER */
 .patrimonio-card:hover {
   transform: translateY(-8px);
-
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  background-color: #DFD3BE;
+  box-shadow: 0 30px 45px #98d9e7;
 }
 
 /* IMAGEM */
@@ -80,7 +80,7 @@
 .patrimonio-content h3 {
   font-size: clamp(22px, 2vw, 30px);
 
-  color: #16396b;
+  color: #000000;
 
   margin-bottom: 25px;
 
@@ -91,7 +91,7 @@
 .patrimonio-content p {
   font-size: clamp(15px, 1.2vw, 18px);
 
-  color: #555;
+  color: #000000;
 
   line-height: 1.7;
 
