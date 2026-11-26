@@ -132,11 +132,13 @@
 }
 
 /* =========================================
-   BOTÃO EXPLORAR CATEGORIAS
+   BOTÕES EXPLORAR (Patrimônios e Categorias)
 ========================================= */
 .hero-buttons {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px; /* <-- DISTÂNCIA VERTICAL ENTRE AS DUAS BARRAS */
 }
 
 .explore-button {
@@ -144,8 +146,12 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 46px;
-  padding: 13px 20px;
+
+  min-width: 250px;   /* <-- LARGURA (comprimento horizontal). Troque para width: 250px; se quiser tamanho fixo exato */
+  min-height: 46px;   /* <-- ALTURA (espessura vertical) */
+  padding: 13px 20px; /* <-- ESPAÇAMENTO INTERNO (13px cima/baixo, 20px esquerda/direita) */
+
+  box-sizing: border-box;
   border: 1px solid #222;
   border-radius: 3px;
   background: #590907;

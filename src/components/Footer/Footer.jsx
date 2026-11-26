@@ -34,7 +34,7 @@ function Footer() {
       </div>
 
       <nav className="footer-links" aria-label="Links institucionais">
-        <a href="/contato/contato">Suporte</a>
+        <a href="/contato">Suporte</a>
         <a href="/acessibilidade">Acessibilidade</a>
         <a href="/politica-de-privacidade">Política de Privacidade</a>
         <a href="/termos-e-condicoes">Termos e Condições</a>

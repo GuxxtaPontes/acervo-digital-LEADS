@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import './imaterial.css';
 
@@ -16,6 +16,19 @@ const listaFotos = [
 
 export default function Imaterial() {
   const [fotoAmpliada, setFotoAmpliada] = useState(null);
+  
+useEffect(() => {
+    if (!fotoAmpliada) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setFotoAmpliada(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [fotoAmpliada]);
   
   return (
     <div className="imaterial-page">

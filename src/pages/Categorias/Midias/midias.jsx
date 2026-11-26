@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import './midias.css';
 
@@ -127,6 +127,19 @@ export default function Midias() {
   // Estado para controlar a mídia ampliada (foto ou vídeo)
   const [midiaAmpliada, setMidiaAmpliada] = useState(null);
 
+useEffect(() => {
+    if (!midiaAmpliada) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMidiaAmpliada(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [midiaAmpliada]);
+
   const listaVideos = [
     { id: 1, titulo: "A vida na roça", ano: "2024", imagem: capavid1, arquivoVideo: vid1, tipo: "video", credito: "Acervo Municipal" },
     { id: 2, titulo: "Arte transformando jovens", ano: "2024", imagem: capavid2, arquivoVideo: vid2, tipo: "video", credito: "Acervo Municipal" },
@@ -174,7 +187,6 @@ export default function Midias() {
        { id: 35, titulo: "Cachoeiras do Salto do Rio da Prata", ano: "2024", imagem: img35, credito: "Bruno Matos Fernandes" },
        { id: 36, titulo: "Cachoeiras do Salto do Rio da Prata", ano: "2024", imagem: img36, credito: "Bruno Matos Fernandes" },
        { id: 37, titulo: "Cachoeiras do Salto do Rio da Prata", ano: "2024", imagem: img37, credito: "Bruno Matos Fernandes" },
-       { id: 38, titulo: "Banhista em uma das quedas do Salto do Rio da Prata", ano: "2024", imagem: img38, credito: "Bruno Matos Fernandes" },
        { id: 39, titulo: "Cachoeira no Salto do Rio da Prata", ano: "2024", imagem: img39, credito: "Bruno Matos Fernandes" },
        { id: 40, titulo: "Ponte no Salto do Rio da Prata", ano: "2024", imagem: img40, credito: "Bruno Matos Fernandes" },
        { id: 41, titulo: "Visitação no Salto do Rio da Prata", ano: "2024", imagem: img41, credito: "Bruno Matos Fernandes" },
@@ -196,12 +208,10 @@ export default function Midias() {
        { id: 57, titulo: "Cachoeira do Lago", ano: "2024", imagem: img57, credito: "Bruno Matos Fernandes" },
        { id: 58, titulo: "Cachoeira do Lago, primeira queda", ano: "2024", imagem: img58, credito: "Bruno Matos Fernandes" },
        { id: 59, titulo: "Cachoeira do Lago, segunda queda", ano: "2024", imagem: img59, credito: "Bruno Matos Fernandes" },
-       { id: 60, titulo: "Cachoeira do Lago com banhistas", ano: "2024", imagem: img60, credito: "Bruno Matos Fernandes" },
        { id: 61, titulo: "Primeira cachoeira em córrego afluente do Rio Piedade", ano: "2024", imagem: img61, credito: "Bruno Matos Fernandes" },
        { id: 62, titulo: "Segunda cachoeira em córrego afluente do Rio Piedade", ano: "2024", imagem: img62, credito: "Bruno Matos Fernandes" },
        { id: 63, titulo: "Terceira cachoeira em córrego afluente do Rio Piedade", ano: "2024", imagem: img63, credito: "Bruno Matos Fernandes" },
        { id: 64, titulo: "Terceira cachoeira em córrego afluente do Rio Piedade", ano: "2024", imagem: img64, credito: "Bruno Matos Fernandes" },
-       { id: 65, titulo: "Quarta cachoeira em córrego afluente do Rio Piedade", ano: "2024", imagem: img65, credito: "Bruno Matos Fernandes" },
        { id: 66, titulo: "Quarta cachoeira em córrego afluente do Rio Piedade", ano: "2024", imagem: img66, credito: "Bruno Matos Fernandes" },
        { id: 67, titulo: "Quinta cachoeira em córrego afluente do Rio Piedade", ano: "2024", imagem: img67, credito: "Bruno Matos Fernandes" },
        { id: 68, titulo: "Quinta cachoeira em córrego afluente do Rio Piedade", ano: "2024", imagem: img68, credito: "Bruno Matos Fernandes" },

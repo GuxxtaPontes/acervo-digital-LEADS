@@ -123,14 +123,14 @@
 }
 
 /* =====================================
-   BOTÃO ATIVO (Página atual)
+   BOTÃO ATIVO (Página atual - sem mouse em cima)
 ===================================== */
 .nav-links a.active,
 .nav-button.active {
-  background: rgba(89, 8, 7, 0.1); 
+  background-color: rgba(89, 9, 7, 0.2);
   color: #000000;
-  border-color: rgba(89, 8, 7, 0.4);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  border-color: #590907;
+  box-shadow: 0 3px 8px rgba(89, 9, 7, 0.25);
 }
 
 /* =====================================
@@ -138,27 +138,28 @@
 ===================================== */
 .nav-links > li > a:hover,
 .nav-button:hover {
-  background-color: rgba(152, 217, 231, 0.15);
-  color: #ffffff;
+  background-color: rgb(152, 217, 231, 0.2);
+  color: #000000;
 }
 
 .nav-links a.active:hover,
 .nav-button.active:hover {
-  background: rgba(152, 217, 231, 0.25);
-  color: #ffffff;
-  border-color: #98d9e7;
+  background-color: rgba(89, 9, 7, 0.2);
+  color: #000000;
+  border-color: #590907;
+  box-shadow: 0 3px 8px rgba(89, 9, 7, 0.25);
 }
 
 /* Foco por teclado */
 .nav-links a:focus-visible,
 .nav-button:focus-visible,
 .dropdown-menu a:focus-visible {
-  outline: 2px solid #98d9e7;
+  outline: 2px solid #590907;
   outline-offset: 3px;
 }
 
 /* =====================================
-   DROPDOWN SOBRE
+   DROPDOWN NOSSO ACERVO
 ===================================== */
 .dropdown {
   position: relative;
@@ -174,33 +175,34 @@
   transition: transform 0.25s ease;
 }
 
-.dropdown:hover .dropdown-arrow {
+.dropdown.open .dropdown-arrow {
   transform: rotate(180deg);
 }
 
-/* MENU SUSPENSO */
+/* MENU SUSPENSO CENTRALIZADO */
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 10px);
-  left: 0;
-  min-width: 220px;
+  left: 50%;
+  min-width: 210px;
   margin: 0;
   padding: 8px;
   box-sizing: border-box;
 
-  background: rgba(255, 255, 255);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(8px);
+  transform: translate(-50%, 8px);
   transition:
     opacity 0.2s ease,
     visibility 0.2s ease,
@@ -208,12 +210,22 @@
   z-index: 10000;
 }
 
-/* ABRIR MENU */
-.dropdown:hover .dropdown-menu,
-.dropdown:focus-within .dropdown-menu {
+/* Ponte invisível entre o botão e a caixa do menu */
+.dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: transparent;
+}
+
+/* ABRIR MENU (Via clique controlado pela classe .open) */
+.dropdown.open .dropdown-menu {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translate(-50%, 0);
 }
 
 /* LINKS DO DROPDOWN */
@@ -223,25 +235,40 @@
 
 .dropdown-menu a {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   width: 100%;
-  padding: 12px 14px;
+  padding: 11px 14px;
   box-sizing: border-box;
   border: none;
   border-radius: 8px;
   background: transparent;
 
   color: #000000;
-
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 500;
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.dropdown-menu a:hover,
+/* ITEM ATIVO DENTRO DO DROPDOWN (Sem mouse em cima) */
 .dropdown-menu a.dropdown-active {
-  background-color: rgba(152, 217, 231, 0.15);
+  background-color: #590907;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* HOVER NOS ITENS DO DROPDOWN */
+.dropdown-menu a:hover {
+  background-color: rgb(152, 217, 231, 0.2);
   color: #000000;
+}
+
+.dropdown-menu a.dropdown-active:hover {
+  background-color: #590907;
+  color: #ffffff;
+  font-weight: 600;
 }
 
 /* =====================================
@@ -324,8 +351,7 @@
     min-width: 190px;
     transform: translate(-50%, 8px);
   }
-  .dropdown:hover .dropdown-menu,
-  .dropdown:focus-within .dropdown-menu {
+  .dropdown.open .dropdown-menu {
     transform: translate(-50%, 0);
   }
 }

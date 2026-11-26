@@ -1,0 +1,338 @@
+/* =====================================
+   PÁGINA QUEM SOMOS
+===================================== */
+.quem-somos-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 135px 80px 80px;
+  box-sizing: border-box;
+  color: #000000;
+}
+
+.quem-somos-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* =====================================
+   CABEÇALHO E DESCRIÇÃO DO ACERVO
+===================================== */
+.quem-somos-header {
+  max-width: 100%;
+  margin-bottom: 56px;
+}
+
+.quem-somos-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8c241e;
+  margin-bottom: 10px;
+}
+
+.quem-somos-header h1 {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #590907;
+  line-height: 1.1;
+}
+
+.quem-somos-divider {
+  width: 72px;
+  height: 4px;
+  background: linear-gradient(90deg, #590907 0%, #b88342 100%);
+  border-radius: 2px;
+  margin: 18px 0 26px;
+}
+
+.quem-somos-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quem-somos-intro p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #000000;
+}
+
+.quem-somos-intro strong {
+  color: #590907;
+  font-weight: 700;
+}
+
+/* =====================================
+   SEÇÕES (COORDENAÇÃO E EQUIPE)
+===================================== */
+.quem-somos-bloco {
+  margin-top: 52px;
+}
+
+.quem-somos-subtitulo {
+  margin: 0 0 24px;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #590907;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(89, 9, 7, 0.18);
+}
+
+/* =====================================
+   GRID DA COORDENAÇÃO
+===================================== */
+.coordenacao-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.coordenacao-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(89, 9, 7, 0.2);
+  border-left: 5px solid #590907;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(23, 4, 4, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.coordenacao-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(152, 217, 231, 0.3);
+}
+
+.cargo-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: #590907;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.coordenacao-card h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #170404;
+}
+
+.coordenacao-bio {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #3a2b2a;
+}
+
+/* =====================================
+   GRID DA EQUIPE (BOLSISTAS)
+===================================== */
+.equipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.equipe-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(89, 9, 7, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(23, 4, 4, 0.04);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.equipe-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(152, 217, 231, 0.5);
+  box-shadow: 0 8px 22px rgba(152, 217, 231, 0.35);
+}
+
+.vinculo-badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.vinculo-badge.ativo {
+  background-color: rgba(89, 9, 7, 0.12);
+  color: #590907;
+  border: 1px solid rgba(89, 9, 7, 0.3);
+}
+
+.vinculo-badge.egresso {
+  background-color: rgb(152, 217, 231, 0.25);
+  color: #98d9e7;
+  border: 1px solid rgb(152, 217, 231, 0.3);
+}
+
+.equipe-card h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #170404;
+}
+
+.equipe-curso {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4f3f3e;
+}
+
+/* =====================================
+   BOTÃO / LINK DO CURRÍCULO LATTES
+===================================== */
+.lattes-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid #590907;
+  background-color: transparent;
+  color: #590907;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.lattes-link:hover {
+  background-color: #590907;
+  color: #ffffff;
+}
+
+/* =====================================
+   AGRADECIMENTO / APOIO INSTITUCIONAL
+===================================== */
+.quem-somos-agradecimento {
+  margin-top: 64px;
+  padding-top: 44px;
+  border-top: 1px solid rgba(89, 9, 7, 0.18);
+  text-align: center;
+}
+
+.quem-somos-agradecimento-titulo {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #590907;
+  text-align: center;
+}
+
+.quem-somos-agradecimento-divider {
+  width: 64px;
+  height: 3px;
+  background: linear-gradient(90deg, #590907 0%, #b88342 100%);
+  border-radius: 2px;
+  margin: 14px auto 26px;
+}
+
+.quem-somos-agradecimento-box {
+  padding: 32px 40px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(89, 9, 7, 0.15);
+  border-top: 4px solid #590907;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(23, 4, 4, 0.04);
+}
+
+.quem-somos-agradecimento-box p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #2b1d1c;
+  text-align: center;
+}
+
+.quem-somos-agradecimento-box strong {
+  color: #590907;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .quem-somos-agradecimento-titulo {
+    font-size: 20px;
+  }
+
+  .quem-somos-agradecimento-box {
+    padding: 22px 20px;
+  }
+
+  .quem-somos-agradecimento-box p {
+    font-size: 15px;
+  }
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+@media (max-width: 1000px) {
+  .quem-somos-page {
+    padding: 120px 30px 60px;
+  }
+
+  .coordenacao-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .quem-somos-page {
+    padding: 135px 18px 50px;
+  }
+
+  .quem-somos-header h1 {
+    font-size: 32px;
+  }
+
+  .quem-somos-intro p {
+    font-size: 15px;
+  }
+
+  .quem-somos-subtitulo {
+    font-size: 20px;
+  }
+
+  .coordenacao-card,
+  .equipe-card {
+    padding: 20px;
+  }
+}

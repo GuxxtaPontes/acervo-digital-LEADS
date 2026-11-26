@@ -10,14 +10,14 @@ function Categorias() {
       link: '/categorias/Artigos'
     },
 
-    {
-      title: 'JORNAIS',
-      link: '/categorias/Jornais'
+        {
+      title: 'BANNERS',
+      link: '/categorias/Banners'
     },
 
     {
-      title: 'BANNERS',
-      link: '/categorias/Banners'
+      title: 'JORNAIS',
+      link: '/categorias/Jornais'
     },
 
     {
