@@ -25,13 +25,13 @@ main {
 
 /* CABEÇALHO DA PÁGINA */
 .header-midias {
-  border-bottom: 1px solid #dee2e6;
+  border-bottom: 1px solid #5a1a1a;
   margin-bottom: 40px;
   padding-bottom: 20px;
 }
 
 .header-midias h1 {
-  color: #333 !important;
+  color: #5a1a1a !important;
   font-size: 2.2rem;
   margin: 0;
   text-transform: uppercase;
@@ -40,7 +40,7 @@ main {
 
 .filtros-midias {
   margin-top: 10px;
-  color: #6c757d;
+  color: #5a1a1a;
   font-size: 0.9rem;
 }
 
@@ -99,7 +99,7 @@ main {
 
 .legenda-foto h3 {
   font-size: 1.1rem;
-  color: #212529 !important;
+  color: #000000 !important;
   margin: 0 0 5px 0;
   font-weight: 600;
   line-height: 1.4;
@@ -160,7 +160,7 @@ main {
   position: relative;
   max-width: 90%;
   max-height: 90%;
-  background-color: #111;
+  background-color: #ffffff;
   padding: 15px;
   border-radius: 4px;
   display: flex;
@@ -180,7 +180,7 @@ main {
   position: absolute;
   top: -15px;
   right: -15px;
-  background-color: #e74c3c;
+  background-color: #590907;
   color: white;
   border: none;
   border-radius: 50%;
@@ -204,7 +204,7 @@ main {
 
 .modal-legenda h3 {
   margin: 0 0 5px 0;
-  color: #fff;
+  color: #000000;
   font-size: 20px;
 }
 

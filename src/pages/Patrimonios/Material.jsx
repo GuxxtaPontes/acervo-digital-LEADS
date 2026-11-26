@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import './material.css';
 
@@ -105,6 +105,19 @@ const listaFotos = [
 export default function Material() {
   const [fotoAmpliada, setFotoAmpliada] = useState(null);
   
+useEffect(() => {
+    if (!fotoAmpliada) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setFotoAmpliada(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [fotoAmpliada]);
+
   return (
     <div className="material-page">
       <div className="material-content">
