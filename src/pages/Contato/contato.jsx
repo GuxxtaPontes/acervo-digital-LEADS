@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './contato.css'
 import { FaEnvelope, FaInstagram, FaYoutube, FaCheck } from 'react-icons/fa'
 
-const EMAIL_INSTITUCIONAL = 'contato@exemplo.com' // Substitua pelo e-mail oficial do projeto
+const EMAIL_INSTITUCIONAL = 'leads.uemg@gmail.com' // Substitua pelo e-mail oficial do projeto
 
 const EQUIPE_PROGRAMACAO = [
   {
@@ -13,12 +13,12 @@ const EQUIPE_PROGRAMACAO = [
   {
     nome: 'Manuela Maia Cardoso',
     cargo: 'Bolsista 2026 • Engenharia da Computação',
-    email: 'manuela.email@exemplo.com' // Substitua pelo e-mail de contato
+    email: 'manulmaia@gmail.com' // Substitua pelo e-mail de contato
   },
   {
     nome: 'Henry Rodrigues D’Andrea',
     cargo: 'Bolsista 2026 • Engenharia da Computação',
-    email: 'henry.email@exemplo.com' // Substitua pelo e-mail de contato
+    email: 'henry.dandrea@hotmail.com' // Substitua pelo e-mail de contato
   }
 ]
 
