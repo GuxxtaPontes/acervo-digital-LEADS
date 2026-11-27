@@ -42,15 +42,6 @@ export default function Banners() {
   const listaDeBanners = [
     {
       id: 1,
-      titulo: "MEMÓRIA, TURISMO RURAL E DESENVOLVIMENTO TERRITORIAL: MAPEAMENTO CULTURAL EM ITUIUTABA (MG) E REGIÃO.",
-      autor: "Guedes, Ana Cecília.",
-      imagem: CapaAna,
-      descricao: "O projeto, tem como objetivo mapear e sistematizar práticas culturais, patrimônios naturais e potenciais turísticos em Ituiutaba e região, articulando memória, turismo rural e desenvolvimento territorial.",
-      // DICA: Comece com / e evite espaços se puder, mas o navegador costuma converter espaços em %20
-      linkPdf: "/banners/PDF/banner - ana cecilia.pdf" 
-    },
-    {
-      id: 2,
       titulo: "Mapeamento de potenciais empreendimentos rurais: Uma estratégia de empoderamento para as mulheres e incentivo de permanência de jovens do campo.",
       autor: "Medeiros, Julia Oliveira; Guedes, Ana Cecília.",
       imagem: CapaJulia, 
@@ -58,12 +49,21 @@ export default function Banners() {
       linkPdf: "/banners/PDF/Banner Julia patrimônio cultural 17.11.pdf"
     },
     {
-      id: 3,
+      id: 2,
       titulo: "Turismo rural e patrimônio cultural: Mapeamento de práticas e memórias em Ituiutaba-MG e região.",
       autor: "Fernades, Bruno Matos; Guedes, Ana Cecília.",
       imagem: CapaBruno,
       descricao: "Turismo rural como alternativa de desenvolvimento rural.",
       linkPdf: "/banners/PDF/banner bruno.pdf"
+    },
+    {
+      id: 3,
+      titulo: "MEMÓRIA, TURISMO RURAL E DESENVOLVIMENTO TERRITORIAL: MAPEAMENTO CULTURAL EM ITUIUTABA (MG) E REGIÃO.",
+      autor: "Guedes, Ana Cecília.",
+      imagem: CapaAna,
+      descricao: "O projeto, tem como objetivo mapear e sistematizar práticas culturais, patrimônios naturais e potenciais turísticos em Ituiutaba e região, articulando memória, turismo rural e desenvolvimento territorial.",
+      // DICA: Comece com / e evite espaços se puder, mas o navegador costuma converter espaços em %20
+      linkPdf: "/banners/PDF/banner - ana cecilia.pdf" 
     }
   ];
 
