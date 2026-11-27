@@ -12,19 +12,26 @@ function Acessibilidade() {
   });
 
   useEffect(() => {
-    document.documentElement.classList.toggle("alto-contraste", altoContraste);
+    document.documentElement.classList.toggle(
+      "alto-contraste",
+      altoContraste
+    );
     localStorage.setItem("altoContrasteAcervo", altoContraste);
   }, [altoContraste]);
 
   useEffect(() => {
+    document.documentElement.style.setProperty(
+      "--escala-fonte",
+      tamanhoFonte / 100
+    );
+
     document.documentElement.style.fontSize = `${tamanhoFonte}%`;
+
     localStorage.setItem("tamanhoFonteAcervo", tamanhoFonte);
   }, [tamanhoFonte]);
 
   return (
     <div className="acessibilidade">
-
-      {/* Alto contraste */}
       <button
         type="button"
         className={`botao-contraste ${altoContraste ? "ativo" : ""}`}
@@ -36,13 +43,13 @@ function Acessibilidade() {
         <span className="indicador-contraste"></span>
       </button>
 
-      {/* Controle de fonte */}
       <div className="controle-fonte">
-
         <button
           type="button"
           className="botao-fonte"
-          onClick={() => setTamanhoFonte((atual) => Math.max(90, atual - 10))}
+          onClick={() =>
+            setTamanhoFonte((atual) => Math.max(90, atual - 10))
+          }
           disabled={tamanhoFonte <= 90}
           title="Diminuir fonte"
           aria-label="Diminuir fonte"
@@ -63,14 +70,15 @@ function Acessibilidade() {
         <button
           type="button"
           className="botao-fonte"
-          onClick={() => setTamanhoFonte((atual) => Math.min(130, atual + 10))}
+          onClick={() =>
+            setTamanhoFonte((atual) => Math.min(130, atual + 10))
+          }
           disabled={tamanhoFonte >= 130}
           title="Aumentar fonte"
           aria-label="Aumentar fonte"
         >
           A+
         </button>
-
       </div>
     </div>
   );

@@ -1,10 +1,11 @@
+
 /* =====================================
    PÁGINA CONTATO (RECUO DA NAVBAR FIXA)
 ===================================== */
 .contato-container {
   width: 100%;
   min-height: 100vh;
-  padding: 140px 80px 80px; /* 90px da Navbar + 50px de respiro visual */
+  padding: 140px 80px 80px;
   box-sizing: border-box;
   color: #170404;
 }
@@ -20,7 +21,7 @@
 
 .contato-tag {
   display: inline-block;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -30,7 +31,7 @@
 
 .contato-titulo {
   margin: 0 0 16px;
-  font-size: 40px;
+  font-size: 2.5rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -41,7 +42,7 @@
 .contato-descricao {
   max-width: 620px;
   margin: 0 auto 32px;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.65;
   color: #3a2b2a;
 }
@@ -65,7 +66,7 @@
   background-color: rgba(255, 255, 255, 0.85);
   color: #590907;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -109,7 +110,7 @@
 
 .contato-dev-header h2 {
   margin: 0 0 10px;
-  font-size: 26px;
+  font-size: 1.625rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -118,7 +119,7 @@
 
 .contato-dev-header p {
   margin: 0;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: #3a2b2a;
 }
@@ -158,7 +159,7 @@
   border-radius: 999px;
   background-color: rgba(89, 9, 7, 0.1);
   color: #590907;
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -167,7 +168,7 @@
 
 .contato-dev-card h3 {
   margin: 0;
-  font-size: 19px;
+  font-size: 1.1875rem;
   font-weight: 700;
   color: #170404;
 }
@@ -187,7 +188,7 @@
 }
 
 .contato-dev-email-texto {
-  font-size: 13.5px;
+  font-size: 0.84375rem;
   color: #3a2b2a;
   word-break: break-all;
 }
@@ -200,7 +201,7 @@
   background-color: #590907;
   color: #ffffff;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
   transition:
@@ -235,7 +236,7 @@
   }
 
   .contato-titulo {
-    font-size: 30px;
+    font-size: 1.875rem;
   }
 
   .contato-dev-secao {
@@ -244,7 +245,7 @@
   }
 
   .contato-dev-header h2 {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
 
   .contato-dev-grid {

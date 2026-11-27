@@ -221,3 +221,39 @@ html.alto-contraste .hero-thumbnail-btn img {
 html.alto-contraste .hero-image-overlay {
     pointer-events: none !important;
 }
+
+/* ACESSIBILIDADE - ESCALA GLOBAL DE FONTES */
+
+html {
+  font-size: 100%;
+}
+
+/* Elementos que devem acompanhar o aumento ou diminuição */
+body,
+body p,
+body li,
+body label,
+body input,
+body textarea,
+body select,
+body td,
+body th {
+  font-size: calc(1em * var(--escala-fonte, 1));
+}
+
+/* Títulos */
+body h1 {
+  font-size: calc(2em * var(--escala-fonte, 1));
+}
+
+body h2 {
+  font-size: calc(1.5em * var(--escala-fonte, 1));
+}
+
+body h3 {
+  font-size: calc(1.17em * var(--escala-fonte, 1));
+}
+
+body h4 {
+  font-size: calc(1em * var(--escala-fonte, 1));
+}
