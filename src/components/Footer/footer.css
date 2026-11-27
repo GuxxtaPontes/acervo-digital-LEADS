@@ -1,3 +1,8 @@
+
+/* =====================================
+   FOOTER
+===================================== */
+
 .footer {
   width: 100%;
   min-height: 64px;
@@ -13,6 +18,7 @@
 }
 
 /* Ícones das redes sociais */
+
 .footer-redes {
   display: flex;
   align-items: center;
@@ -25,7 +31,7 @@
   justify-content: center;
 
   color: #000000;
-  font-size: 23px;
+  font-size: 1.4375rem;
   text-decoration: none;
 
   transition: color 0.2s ease;
@@ -36,6 +42,7 @@
 }
 
 /* Links institucionais */
+
 .footer-links {
   display: flex;
   align-items: center;
@@ -44,7 +51,7 @@
 
 .footer-links a {
   color: #000000;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   text-decoration: none;
   white-space: nowrap;
@@ -57,6 +64,7 @@
 }
 
 /* Tablets e celulares */
+
 @media (max-width: 768px) {
   .footer {
     flex-direction: column;
@@ -75,7 +83,7 @@
   }
 
   .footer-links a {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 }
 
