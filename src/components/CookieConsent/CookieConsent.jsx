@@ -5,25 +5,17 @@ import './CookieConsent.css';
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [initialized, setInitialized] = useState(false);
   const [error, setError] = useState('');
-
-  async function registerVisit() {
-    const response = await fetch('/api/visits', {
-      method: 'POST',
-      credentials: 'include',
-    });
-
-    if (!response.ok) {
-      throw new Error('Não foi possível registrar a visita.');
-    }
-
-    window.dispatchEvent(new Event('visitsUpdated'));
-  }
 
   async function checkConsent() {
     try {
       const response = await fetch('/api/consent', {
+        method: 'GET',
         credentials: 'include',
+        headers: {
+          Accept: 'application/json',
+        },
       });
 
       if (!response.ok) {
@@ -32,18 +24,22 @@ export default function CookieConsent() {
 
       const data = await response.json();
 
-      if (data.preference === 'accepted') {
-        await registerVisit();
-        setVisible(false);
-      } else if (data.preference === 'rejected') {
+      // Compatibilidade com os dois nomes de resposta.
+      const preference = data.preference ?? data.consent;
+
+      if (preference === 'accepted' || preference === 'rejected') {
         setVisible(false);
       } else {
         setVisible(true);
       }
+
+      setError('');
     } catch (error) {
-      console.error(error);
+      console.error('Erro ao consultar consentimento:', error);
       setVisible(true);
       setError('Não foi possível consultar suas preferências.');
+    } finally {
+      setInitialized(true);
     }
   }
 
@@ -57,6 +53,7 @@ export default function CookieConsent() {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
         body: JSON.stringify({ preference }),
       });
@@ -65,13 +62,12 @@ export default function CookieConsent() {
         throw new Error('Não foi possível salvar sua preferência.');
       }
 
-      if (preference === 'accepted') {
-        await registerVisit();
-      }
-
       setVisible(false);
+
+      // Informa ao VisitTracker que a escolha foi alterada.
+      window.dispatchEvent(new Event('consentUpdated'));
     } catch (error) {
-      console.error(error);
+      console.error('Erro ao salvar consentimento:', error);
       setError(error.message);
     } finally {
       setLoading(false);
@@ -82,11 +78,19 @@ export default function CookieConsent() {
     checkConsent();
   }, []);
 
+  if (!initialized) {
+    return null;
+  }
+
   if (!visible) {
     return (
       <button
+        type="button"
         className="cookie-preferences-button"
-        onClick={() => setVisible(true)}
+        onClick={() => {
+          setError('');
+          setVisible(true);
+        }}
       >
         Preferências de cookies
       </button>
@@ -94,11 +98,16 @@ export default function CookieConsent() {
   }
 
   return (
-    <div className="cookie-banner">
+    <div
+      className="cookie-banner"
+      role="dialog"
+      aria-labelledby="cookie-title"
+      aria-describedby="cookie-description"
+    >
       <div className="cookie-content">
-        <h2>Privacidade e Cookies</h2>
+        <h2 id="cookie-title">Privacidade e Cookies</h2>
 
-        <p>
+        <p id="cookie-description">
           Este site utiliza cookies necessários para armazenar
           suas preferências. Com sua autorização, também utiliza
           um identificador para contabilizar visitantes.
@@ -110,11 +119,14 @@ export default function CookieConsent() {
         </a>
 
         {error && (
-          <p className="cookie-error">{error}</p>
+          <p className="cookie-error" role="alert">
+            {error}
+          </p>
         )}
 
         <div className="cookie-actions">
           <button
+            type="button"
             onClick={() => chooseConsent('rejected')}
             disabled={loading}
             className="cookie-reject"
@@ -123,6 +135,7 @@ export default function CookieConsent() {
           </button>
 
           <button
+            type="button"
             onClick={() => chooseConsent('accepted')}
             disabled={loading}
             className="cookie-accept"
