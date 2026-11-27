@@ -1,0 +1,111 @@
+
+.termos-container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 40px;
+  background: #ffffff;
+  color: #333333;
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+
+.termos-header {
+  text-align: center;
+  margin-bottom: 45px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #dddddd;
+}
+.termos-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #590907;
+  margin-bottom: 10px;
+}
+
+.termos-header h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: #590907;
+  margin-bottom: 15px;
+}
+
+.termos-header p {
+  font-size: 14px;
+  color: #777777;
+}
+
+.termos-container section {
+  margin-bottom: 35px;
+}
+
+.termos-container section h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #590907;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.termos-container p {
+  font-size: 15px;
+  text-align: justify;
+  margin-bottom: 15px;
+}
+
+.termos-container ul {
+  padding-left: 25px;
+  margin-bottom: 15px;
+}
+
+.termos-container li {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.termos-container a {
+  color: #245c3b;
+  text-decoration: underline;
+}
+
+.termos-footer {
+  margin-top: 50px;
+  padding-top: 25px;
+  border-top: 1px solid #dddddd;
+  text-align: center;
+}
+
+.termos-footer h3 {
+  color: #000000;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.termos-footer p {
+  text-align: center;
+  color: #666666;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .termos-container {
+    margin: 20px auto;
+    padding: 22px;
+  }
+
+  .termos-header h1 {
+    font-size: 22px;
+  }
+
+  .termos-header h2 {
+    font-size: 16px;
+  }
+
+  .termos-container section h2 {
+    font-size: 16px;
+  }
+
+  .termos-container p,
+  .termos-container li {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,70 @@
+
+.acessibilidade {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0;
+  font-size: 12px;
+}
+
+/* Botão circular de contraste */
+.botao-contraste {
+  width: 17px;
+  height: 17px;
+  padding: 0;
+  border: 1px solid #245c3b;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.indicador-contraste {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(
+    to right,
+    #000000 50%,
+    #ffffff 50%
+  );
+}
+
+.botao-contraste:hover {
+  transform: scale(1.12);
+}
+
+/* Botões de fonte */
+.controle-fonte {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.botao-fonte {
+  border: none;
+  background: transparent;
+  color: #333333;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 4px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.botao-fonte:hover {
+  background: #e8e2dc;
+}
+
+.botao-fonte:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.acessibilidade button:focus-visible {
+  outline: 2px solid #8a2929;
+  outline-offset: 3px;
+}

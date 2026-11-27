@@ -23,6 +23,7 @@ import QuemSomos from './pages/QuemSomos/QuemSomos'
 import Comissao from './pages/Comissao/Comissao'
 import Contato from './pages/Contato/Contato'
 import PoliticaPrivacidade from './pages/PoliticaPrivacidade'
+import TermosCondicoes from "./pages/TermosCondicoes";
 
 /* PATRIMÔNIOS */
 import Material from './pages/Patrimonios/Material'
@@ -75,6 +76,10 @@ function App() {
           <Route
             path="/politica-de-privacidade"
             element={<PoliticaPrivacidade />}
+          />
+          <Route
+            path="/termos-e-condicoes"
+            element={<TermosCondicoes />}
           />
 
           {/* CATEGORIAS */}

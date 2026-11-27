@@ -1,3 +1,4 @@
+import Acessibilidade from "../Acessibilidade";
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 
@@ -205,6 +206,10 @@ function Navbar() {
           </Link>
         </li>
       </ul>
+      <div className="nav-accessibility">
+        <Acessibilidade />
+      </div>
+
     </nav>
   )
 }
