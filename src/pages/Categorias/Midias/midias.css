@@ -1,36 +1,26 @@
 /* ===================================================
-   FORÇAR FUNDO BRANCO GLOBAL NESTA PÁGINA
+   CONTAINER PRINCIPAL DA PÁGINA
    =================================================== */
-html, 
-body, 
-#root,
-.App,
-main {
-  background-color: #ffffff !important;
-  background: #ffffff !important;
-  color: #212529;
-}
-
-/* CONTAINER PRINCIPAL DA PÁGINA */
 .page-midias-wrapper {
   width: 100%;
   min-height: 100vh;
   background-color: #ffffff !important;
   background: #ffffff !important;
-  padding: 130px 8% 40px 8%; /* Espaçamento superior para não sumir sob a Navbar fixa */
+  color: #212529;
+  padding: 130px 8% 40px 8%;
   box-sizing: border-box;
   position: relative;
   z-index: 1;
 }
 
 /* CABEÇALHO DA PÁGINA */
-.header-midias {
+.page-midias-wrapper .header-midias {
   border-bottom: 1px solid #5a1a1a;
   margin-bottom: 40px;
   padding-bottom: 20px;
 }
 
-.header-midias h1 {
+.page-midias-wrapper .header-midias h1 {
   color: #5a1a1a !important;
   font-size: 2.2rem;
   margin: 0;
@@ -38,7 +28,7 @@ main {
   letter-spacing: 2px;
 }
 
-.filtros-midias {
+.page-midias-wrapper .filtros-midias {
   margin-top: 10px;
   color: #5a1a1a;
   font-size: 0.9rem;
@@ -47,76 +37,83 @@ main {
 /* ===================================================
    ESTILIZAÇÃO DOS CARDS E LINKS (GRID ESTILO MUSEU)
    =================================================== */
-.grid-fotos {
+.page-midias-wrapper .grid-fotos {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 40px;
   align-items: start;
 }
 
-/* Remove estilos padrões de links de internet para os cards */
-.card-foto-link {
+.page-midias-wrapper .card-foto-link {
   text-decoration: none !important;
   color: inherit !important;
   display: block;
 }
 
-.card-foto {
+.page-midias-wrapper .card-foto {
   background: #ffffff;
+  border: 1px solid #eaeaea;
+  padding: 15px;
   transition: all 0.3s ease;
 }
 
-.card-foto-link:hover .card-foto {
+.page-midias-wrapper .card-foto-link:hover .card-foto {
   transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
 
-.container-imagem-foto {
-  background-color: #f1f1f1; /* Fundo cinza suave simulando paspartu */
+.page-midias-wrapper .container-imagem-foto {
+  background-color: #f1f1f1;
   border: 1px solid #eee;
   padding: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
   display: flex;
   justify-content: center;
   align-items: center;
-  position: relative; /* Essencial para centralizar o botão de play */
+  position: relative;
 }
 
-.container-imagem-foto img {
+.page-midias-wrapper .container-imagem-foto img {
   width: 100%;
   height: auto;
   display: block;
-  filter: grayscale(20%); /* Remove levemente a saturação para efeito de acervo */
+  filter: grayscale(20%);
   transition: filter 0.3s ease;
 }
 
-.card-foto-link:hover img {
-  filter: grayscale(0%); /* Restaura a cor original no hover */
+.page-midias-wrapper .card-foto-link:hover img {
+  filter: grayscale(0%);
 }
 
-.legenda-foto {
-  padding: 15px 5px;
+.page-midias-wrapper .legenda-foto {
+  padding: 15px 0 0 0;
 }
 
-.legenda-foto h3 {
+.page-midias-wrapper .legenda-foto h3 {
   font-size: 1.1rem;
   color: #000000 !important;
-  margin: 0 0 5px 0;
+  margin: 0 0 6px 0;
   font-weight: 600;
   line-height: 1.4;
 }
 
-.meta-foto {
+.page-midias-wrapper .meta-foto {
   font-size: 0.85rem;
   color: #adb5bd;
   margin: 0;
+  line-height: 1.3;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.page-midias-wrapper .legenda-foto p.cidade-foto {
+  margin-top: 6px !important;
 }
 
 /* ===================================================
    ELEMENTOS EXCLUSIVOS PARA O FORMATO DE VÍDEO
    =================================================== */
-.icone-play-sobreposto {
+.page-midias-wrapper .icone-play-sobreposto {
   position: absolute;
   font-size: 2.2rem;
   color: #ffffff;
@@ -129,12 +126,11 @@ main {
   border-radius: 50%;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
-  pointer-events: none; /* O clique passa direto para o link do card */
-  padding-left: 4px; /* Ajuste óptico para centralizar o triângulo */
+  pointer-events: none;
+  padding-left: 4px;
 }
 
-/* Destaca o botão de play quando o usuário passa o mouse sobre o vídeo */
-.card-foto-link:hover .icone-play-sobreposto {
+.page-midias-wrapper .card-foto-link:hover .icone-play-sobreposto {
   background-color: rgba(0, 0, 0, 0.85);
   transform: scale(1.1);
 }
@@ -142,13 +138,13 @@ main {
 /* ==================================================== */
 /* ESTILOS DO MODAL (MÍDIA AMPLIADA EM DESTAQUE)        */
 /* ==================================================== */
-.modal-overlay {
+.midias-modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.9); /* Fundo muito escuro para destacar a mídia */
+  background-color: rgba(0, 0, 0, 0.9);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -156,7 +152,7 @@ main {
   cursor: pointer;
 }
 
-.modal-content {
+.midias-modal-content {
   position: relative;
   max-width: 90%;
   max-height: 90%;
@@ -168,15 +164,16 @@ main {
   cursor: default;
 }
 
-/* Controla tanto a tag <img> quanto a <video> no Modal */
-.modal-media {
-  max-width: 100%;
-  max-height: 75vh;
+.midias-modal-media {
+  height: 76vh; /* Aumente ou diminua este valor se quiser ajustar o tamanho no desktop */
+  width: auto;
+  max-width: 85vw;
+  max-height: 76vh;
   object-fit: contain;
-  outline: none; /* Tira a borda azul padrão do navegador ao clicar no vídeo */
+  outline: none;
 }
 
-.fechar-modal {
+.midias-fechar-modal {
   position: absolute;
   top: -15px;
   right: -15px;
@@ -193,25 +190,30 @@ main {
   align-items: center;
 }
 
-.fechar-modal:hover {
+.midias-fechar-modal:hover {
   background-color: #c0392b;
 }
 
-.modal-legenda {
+.midias-modal-legenda {
   margin-top: 15px;
   text-align: center;
 }
 
-.modal-legenda h3 {
-  margin: 0 0 5px 0;
+.midias-modal-legenda h3 {
+  margin: 0 0 6px 0;
   color: #000000;
   font-size: 20px;
 }
 
-.modal-legenda p {
+.midias-modal-legenda p {
   margin: 0;
   color: #aaa;
   font-size: 14px;
+  text-transform: uppercase;
+}
+
+.midias-modal-legenda p.midias-modal-cidade {
+  margin-top: 6px !important;
 }
 
 /* ===================================================
@@ -219,27 +221,33 @@ main {
    =================================================== */
 @media (max-width: 900px) {
   .page-midias-wrapper {
-    padding: 110px 4% 40px 4%; /* Ajusta o espaçamento do topo em telas menores */
+    padding: 110px 4% 40px 4%;
   }
 
-  .grid-fotos {
+  .page-midias-wrapper .grid-fotos {
     gap: 30px;
   }
 }
 
 @media (max-width: 600px) {
-  .header-midias h1 {
+  .page-midias-wrapper .header-midias h1 {
     font-size: 1.8rem;
   }
 
-  .grid-fotos {
-    grid-template-columns: 1fr; /* Força uma única coluna em celulares */
+  .page-midias-wrapper .grid-fotos {
+    grid-template-columns: 1fr;
     gap: 25px;
   }
   
-  .icone-play-sobreposto {
+  .page-midias-wrapper .icone-play-sobreposto {
     width: 45px;
     height: 45px;
     font-size: 1.8rem;
+  }
+
+  .midias-modal-media {
+    width: 85vw;
+    height: auto;
+    max-height: 72vh;
   }
 }
