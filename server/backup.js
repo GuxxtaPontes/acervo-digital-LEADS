@@ -378,6 +378,14 @@ export function criarBackup() {
         );
       }
 
+      registrarVerificacao({
+        arquivo: path.basename(backupPath),
+        dataVerificacao: new Date().toISOString(),
+        resultado: verificacao.resultado,
+        tamanhoBytes,
+        erro: null,
+      });
+
       registrarHistorico({
         data: new Date().toISOString(),
         status: 'sucesso',
