@@ -61,8 +61,9 @@ function Home() {
 function App() {
   return (
     <BrowserRouter>
-    <CookieConsent />
+    
       <ScrollToTop />
+      <CookieConsent />
       <Navbar />
       <main className="main-content">
         <Routes>

@@ -75,20 +75,6 @@ export default function Hero() {
       {/* CONTEÚDO À ESQUERDA */}
       <div className="hero-left">
 
-        {/* LOGO + TEXTO LATERAL */}
-        <div className="hero-leads-container">
-          <img 
-            src={leadsLogo} 
-            alt="Logo LEADS" 
-            className="hero-leads-icon" 
-          />
-          <div className="hero-leads-text">
-            Laboratório de Estudos em<br />
-            Agricultura, Desenvolvimento<br />
-            e Sustentabilidade
-          </div>
-        </div>
-
         <h1>
           BEM-VINDO
           <br />

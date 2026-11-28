@@ -2,41 +2,46 @@
   width: 100%;
   min-height: 100vh;
   background-color: #ffffff !important;
-  padding: 40px 10%;
+  margin: 0;
+  padding: 60px 10% 40px 10%;
   box-sizing: border-box;
+  display: block !important;
+  color: #000000 !important;
 }
 
 .header-jornais {
+  margin-bottom: 50px;
+  text-align: left;
   border-bottom: 2px solid #5a1a1a;
-  margin-bottom: 40px;
-  padding: 60px 10px 10px 10px;
+  padding: 60px 10px 15px 10px;
 }
 
-.tabs-jornais {
-  display: flex;
-  gap: 40px;
+.header-jornais h1 {
+  font-size: 3.5rem;
+  margin: 0;
+  color: #5a1a1a !important;
   font-weight: bold;
-  color: #888;
+  text-transform: uppercase;
 }
 
-.tab-active {
-  color: #5a1a1a;
-  border-bottom: 3px solid #5a1a1a;
-  padding-bottom: 10px;
-  margin-bottom: -2px;
+.header-jornais p {
+  font-size: 1.2rem;
+  color: #000000 !important;
+  margin: 10px 0 0 0;
+  line-height: 1.5;
 }
 
 /* O GRID: Aqui definimos quantas colunas aparecem */
 .grid-jornais {
   display: grid;
-  /* Cria colunas de no mínimo 180px que se ajustam sozinhas */
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 30px;
 }
 
 .card-jornal {
   text-decoration: none;
-  transition: transform 0.2s;
+  transition: transform 0.2s ease;
+  display: block;
 }
 
 .card-jornal:hover {
@@ -44,10 +49,10 @@
 }
 
 .capa-jornal-container {
-  background-color: #fff;
+  background-color: #ffffff;
   border: 1px solid #ddd;
   padding: 5px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
   border-radius: 4px;
   aspect-ratio: 2 / 3; /* Mantém o formato de folha de jornal */
   display: flex;
@@ -72,10 +77,30 @@
   color: #5a1a1a;
   font-weight: bold;
   font-size: 0.95rem;
+  line-height: 1.35;
 }
 
 .pagina-jornal {
-  margin: 2px 0 0 0;
+  margin: 4px 0 0 0;
   color: #444;
   font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .page-jornais-wrapper {
+    padding: 50px 5% 40px 5%;
+  }
+
+  .header-jornais h1 {
+    font-size: 2.4rem;
+  }
+
+  .header-jornais p {
+    font-size: 1.05rem;
+  }
+
+  .grid-jornais {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+  }
 }

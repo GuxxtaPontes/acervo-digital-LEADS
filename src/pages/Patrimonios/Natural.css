@@ -29,10 +29,10 @@
 }
 
 .natural-page .header-midias p {
-  margin: 10px 0 0 0;
+  margin: 12px 0 0 0;
   color: #5a1a1a;
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .natural-page .filtros-midias {
@@ -165,7 +165,7 @@
   border-radius: 50%;
   width: 35px;
   height: 35px;
-  font-size: 24px;
+  font-size: 1.5rem;
   cursor: pointer;
   display: flex;
   justify-content: center;
@@ -184,13 +184,13 @@
 .natural-modal-legenda h3 {
   margin: 0 0 6px 0;
   color: #000000;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .natural-modal-legenda p {
   margin: 0;
   color: #aaa;
-  font-size: 14px;
+  font-size: 0.875rem;
   text-transform: uppercase;
 }
 
@@ -221,9 +221,23 @@
     gap: 25px;
   }
 
+  .natural-modal-content {
+    max-width: 92%;
+    padding: 12px;
+  }
+
   .natural-modal-media {
-    width: 85vw;
+    width: 100%;
+    max-width: 100%;
     height: auto;
-    max-height: 72vh;
+    max-height: 70vh;
+  }
+
+  .natural-fechar-modal {
+    top: -12px;
+    right: -8px;
+    width: 32px;
+    height: 32px;
+    font-size: 1.3rem;
   }
 }
