@@ -1,4 +1,4 @@
-import './categorias.css'
+import "./Categorias.css";
 import { Link } from 'react-router-dom'
 
 function Categorias() {

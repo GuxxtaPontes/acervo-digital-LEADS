@@ -1,4 +1,4 @@
-import './Comissao.css'
+import "./comissao.css";
 
 function Comissao() {
   return (
