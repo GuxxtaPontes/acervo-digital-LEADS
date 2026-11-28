@@ -35,7 +35,7 @@ export default function Imaterial() {
       <div className="imaterial-content">
         <header className="header-midias">
           <h1>PATRIMÔNIO IMATERIAL</h1>
-          <p>Página destinada aos conteúdos relacionados ao patrimônio imaterial.</p>
+          <p>Compreende os saberes, as celebrações, as formas de expressão e as práticas culturais transmitidas de geração em geração — como festas religiosas, folias de reis, procissões e manifestações populares que preservam a identidade e a memória coletiva da região.</p>
           <div className="filtros-midias">  
             <span>{listaFotos.length} itens encontrados</span>
           </div>

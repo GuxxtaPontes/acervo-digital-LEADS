@@ -1,7 +1,7 @@
 .page-banners-wrapper {
   width: 100%;
   min-height: 100vh;
-  background-color: #ffffff !important; /* Fundo branco conforme pedido */
+  background-color: #ffffff !important;
   margin: 0;
   padding: 60px 10% 40px 10%;
   box-sizing: border-box;
@@ -13,19 +13,22 @@
   margin-bottom: 50px;
   text-align: left;
   border-bottom: 2px solid #5a1a1a;
-  padding: 60px 10px 10px 10px;
+  padding: 60px 10px 15px 10px;
 }
 
 .header-banners h1 {
   font-size: 3.5rem;
   margin: 0;
-  color: #5a1a1a !important; 
+  color: #5a1a1a !important;
   font-weight: bold;
+  text-transform: uppercase;
 }
 
 .header-banners p {
   font-size: 1.2rem;
   color: #000000 !important;
+  margin: 10px 0 0 0;
+  line-height: 1.5;
 }
 
 .lista-banners-grid {
@@ -37,7 +40,7 @@
 
 .card-banner-container {
   display: flex !important;
-  background-color: #ffffff !important; 
+  background-color: #ffffff !important;
   border: 1px solid #d1d1d1;
   border-radius: 4px;
   overflow: hidden;
@@ -46,11 +49,11 @@
 }
 
 .card-banner-container:hover {
-  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
 }
 
 .capa-banner {
-  flex: 0 0 220px; 
+  flex: 0 0 220px;
   background-color: #f9f9f9;
   padding: 20px;
   display: flex;
@@ -62,7 +65,7 @@
 .capa-banner img {
   width: 100%;
   height: auto;
-  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .conteudo-banner {
@@ -71,7 +74,7 @@
 }
 
 .tag-banner {
-  background-color: #5a1a1a; /* Cor distintiva para banners */
+  background-color: #5a1a1a;
   color: #ffffff;
   padding: 4px 12px;
   font-size: 11px;
@@ -81,10 +84,17 @@
 }
 
 .titulo-banner {
-  color: #5a1a1a !important; 
+  color: #5a1a1a !important;
   font-size: 1.6rem;
   margin: 15px 0 8px 0;
   font-weight: 700;
+  line-height: 1.35;
+}
+
+.autor-banner {
+  font-size: 0.95rem;
+  color: #495057 !important;
+  margin: 0 0 12px 0;
 }
 
 .btn-mostrar-banner {
@@ -98,6 +108,10 @@
   font-size: 1rem;
 }
 
+.btn-mostrar-banner::-webkit-details-marker {
+  display: none;
+}
+
 .btn-mostrar-banner:hover {
   text-decoration: underline;
 }
@@ -107,6 +121,11 @@
   border-top: 1px dashed #cccccc;
   padding-top: 15px;
   color: #000000 !important;
+  line-height: 1.6;
+}
+
+.detalhes-banner p {
+  margin: 0;
 }
 
 .btn-acessar-banner {
@@ -118,8 +137,45 @@
   text-decoration: none;
   font-weight: bold;
   border-radius: 4px;
+  transition: background-color 0.2s ease;
 }
 
 .btn-acessar-banner:hover {
-  background-color: #98d9e7;
+  background-color: #7a2424;
+}
+
+@media (max-width: 768px) {
+  .page-banners-wrapper {
+    padding: 50px 5% 40px 5%;
+  }
+
+  .header-banners h1 {
+    font-size: 2.4rem;
+  }
+
+  .header-banners p {
+    font-size: 1.05rem;
+  }
+
+  .card-banner-container {
+    flex-direction: column;
+  }
+
+  .capa-banner {
+    flex: none;
+    border-right: none;
+    border-bottom: 1px solid #d1d1d1;
+  }
+
+  .capa-banner img {
+    max-width: 240px;
+  }
+
+  .conteudo-banner {
+    padding: 20px;
+  }
+
+  .titulo-banner {
+    font-size: 1.3rem;
+  }
 }

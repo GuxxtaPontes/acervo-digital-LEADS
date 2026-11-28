@@ -202,13 +202,13 @@
 .midias-modal-legenda h3 {
   margin: 0 0 6px 0;
   color: #000000;
-  font-size: 20px;
+  font-size: 1.25rem;
 }
 
 .midias-modal-legenda p {
   margin: 0;
   color: #aaa;
-  font-size: 14px;
+  font-size: 0.875rem;
   text-transform: uppercase;
 }
 
@@ -238,16 +238,30 @@
     grid-template-columns: 1fr;
     gap: 25px;
   }
-  
+
   .page-midias-wrapper .icone-play-sobreposto {
     width: 45px;
     height: 45px;
     font-size: 1.8rem;
   }
 
+  .midias-modal-content {
+    max-width: 92%;
+    padding: 12px;
+  }
+
   .midias-modal-media {
-    width: 85vw;
+    width: 100%;
+    max-width: 100%;
     height: auto;
-    max-height: 72vh;
+    max-height: 70vh;
+  }
+
+  .midias-fechar-modal {
+    top: -12px;
+    right: -8px;
+    width: 32px;
+    height: 32px;
+    font-size: 1.3rem;
   }
 }

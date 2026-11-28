@@ -185,7 +185,7 @@ export default function Natural() {
       <div className="natural-content">
         <header className="header-midias">
           <h1>PATRIMÔNIO NATURAL</h1>
-          <p>Página destinada aos conteúdos relacionados ao patrimônio natural.</p>
+          <p>Abrange as formações geológicas, paisagens, recursos hídricos e ecossistemas de importância ambiental, cênica e científica, como serras, cachoeiras, ribeirões e áreas de preservação que compõem a biodiversidade e o potencial turístico regional.</p>
           <div className="filtros-midias">
             <span>{listaFotos.length} itens encontrados</span>
           </div>
