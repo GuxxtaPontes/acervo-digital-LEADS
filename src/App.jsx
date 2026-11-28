@@ -14,7 +14,6 @@ import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import Patrimonios from './components/Patrimonios/Patrimonios';
 import Categorias from './components/Categorias/Categorias';
-import VisitorCount from './components/VisitorCount/VisitorCount';
 import Parceiros from './components/Parceiros/Parceiros';
 import Footer from './components/Footer/Footer';
 import CookieConsent from './components/CookieConsent/CookieConsent';
@@ -177,10 +176,6 @@ function App() {
         </Routes>
       </main>
 
-      {/* CONTADOR DE VISITANTES */}
-      <footer>
-        <VisitorCount />
-      </footer>
     </BrowserRouter>
   );
 }
