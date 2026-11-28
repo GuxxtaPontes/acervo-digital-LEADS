@@ -387,4 +387,26 @@
   .dropdown-menu {
     transition: none;
   }
+  
+/* Posicionamento da acessibilidade */
+.navbar {
+  position: relative;
+}
+
+.nav-accessibility {
+  position: absolute;
+  top: 8px;
+  right: 7%;
+  z-index: 20;
+}
+
+@media (max-width: 768px) {
+  .nav-accessibility {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    padding: 5px 15px;
+  }
+}
+
 }

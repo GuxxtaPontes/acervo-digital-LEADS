@@ -117,3 +117,143 @@
     font-size: 15px;
   }
 }
+
+/* MODO DE ALTO CONTRASTE*/
+
+html.alto-contraste,
+html.alto-contraste body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Aplicar contraste aos elementos, preservando imagens e SVGs */
+html.alto-contraste body *:not(img):not(svg):not(svg *) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* PRESERVAR LOGO */
+html.alto-contraste .logo img {
+  background: transparent !important;
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  border: none !important;
+}
+
+/* PRESERVAR FOTOGRAFIAS DO CARROSSEL */
+html.alto-contraste img {
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+
+/* LINKS */
+html.alto-contraste a {
+  color: #ffffff !important;
+  text-decoration: underline !important;
+}
+
+/* BOTÕES */
+html.alto-contraste button {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+}
+
+/* CONTROLES DE FORMULÁRIO */
+html.alto-contraste input,
+html.alto-contraste textarea,
+html.alto-contraste select {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+}
+
+/* ELEMENTOS DESABILITADOS */
+html.alto-contraste button:disabled {
+  color: #cccccc !important;
+  border-color: #cccccc !important;
+}
+
+/* SELEÇÃO DE TEXTO */
+html.alto-contraste *::selection {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.alto-contraste .hero-container,
+html.alto-contraste .hero-image-wrapper,
+html.alto-contraste .hero-background,
+html.alto-contraste .hero-image-overlay {
+    background-color: transparent !important;
+}
+
+html.alto-contraste .hero-image {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+}
+
+html.alto-contraste .hero-thumbnails-container {
+    background: transparent !important;
+}
+
+html.alto-contraste .hero-thumbnail-btn {
+    background: transparent !important;
+    overflow: hidden !important;
+}
+
+html.alto-contraste .hero-thumbnail-btn img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    filter: none !important;
+    mix-blend-mode: normal !important;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+html.alto-contraste .hero-image-overlay {
+    pointer-events: none !important;
+}
+
+/* ACESSIBILIDADE - ESCALA GLOBAL DE FONTES */
+
+html {
+  font-size: 100%;
+}
+
+/* Elementos que devem acompanhar o aumento ou diminuição */
+body,
+body p,
+body li,
+body label,
+body input,
+body textarea,
+body select,
+body td,
+body th {
+  font-size: calc(1em * var(--escala-fonte, 1));
+}
+
+/* Títulos */
+body h1 {
+  font-size: calc(2em * var(--escala-fonte, 1));
+}
+
+body h2 {
+  font-size: calc(1.5em * var(--escala-fonte, 1));
+}
+
+body h3 {
+  font-size: calc(1.17em * var(--escala-fonte, 1));
+}
+
+body h4 {
+  font-size: calc(1em * var(--escala-fonte, 1));
+}

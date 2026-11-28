@@ -17,16 +17,16 @@
 
 .politica-header h1 {
   text-align: center;
-  color: #173b54;
-  font-size: 32px;
+  color: #590907;
+  font-size: 2rem;
   font-weight: 700;
   margin-bottom: 12px;
 }
 
 .politica-header h3 {
   text-align: center;
-  color: #244d65;
-  font-size: 20px;
+  color: #590907;
+  font-size: 1.25rem;
   margin-bottom: 20px;
 }
 
@@ -35,13 +35,14 @@
 }
 
 .politica-container h2 {
-  color: #000000;
-  font-size: 20px;
+  color: #590907;
+  font-size: 1.25rem;
   font-weight: 700;
   margin-bottom: 12px;
 }
+
 .politica-container p {
-  font-size: 16px;
+  font-size: 1rem;
   text-align: justify;
   margin-bottom: 12px;
 }
@@ -52,7 +53,7 @@
 }
 
 .politica-container li {
-  font-size: 16px;
+  font-size: 1rem;
   margin-bottom: 8px;
 }
 
@@ -66,7 +67,7 @@
   padding-top: 20px;
   border-top: 1px solid #dddddd;
   color: #777777;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .politica-final {
@@ -90,20 +91,19 @@
   }
 
   .politica-header h1 {
-    font-size: 25px;
+    font-size: 1.5625rem;
   }
 
- .politica-header h3 {
-  color: #000000;
-}
+  .politica-header h3 {
+    color: #000000;
+  }
+
   .politica-container h2 {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 
   .politica-container p,
   .politica-container li {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 }
-
-
