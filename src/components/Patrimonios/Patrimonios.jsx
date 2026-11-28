@@ -1,4 +1,4 @@
-import './patrimonios.css'
+import './Patrimonios.css'
 import { Link } from 'react-router-dom'
 
 /* IMAGENS */

@@ -19,7 +19,7 @@ import Footer from './components/Footer/Footer'
 import CookieConsent from './components/CookieConsent/CookieConsent';
 
 /* PÁGINAS */
-import QuemSomos from "./pages/QuemSomos/QuemSomos.jsx";
+import QuemSomos from './pages/QuemSomos/quemSomos.jsx'
 import Comissao from './pages/Comissao/comissao'
 import Contato from './pages/Contato/contato'
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade/PoliticaPrivacidade.jsx";
@@ -30,7 +30,7 @@ import Imaterial from './pages/Patrimonios/Imaterial'
 import Natural from './pages/Patrimonios/Natural'
 
 /* CATEGORIAS */
-import Artigos from "./pages/Categorias/Artigos/Artigos.jsx";
+import Artigos from './pages/Categorias/Artigos/artigos.jsx'
 import Jornais from './pages/Categorias/Jornais/jornais'
 import Banners from './pages/Categorias/Banners/banners'
 import Midias from './pages/Categorias/Midias/midias'

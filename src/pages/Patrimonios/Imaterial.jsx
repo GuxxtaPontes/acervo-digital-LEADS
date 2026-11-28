@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import './imaterial.css';
+import './Imaterial.css'
 
 import img15 from '../../assets/images/mídias/Imagem15.jpg';
 import img16 from '../../assets/images/mídias/Imagem16.jpg';

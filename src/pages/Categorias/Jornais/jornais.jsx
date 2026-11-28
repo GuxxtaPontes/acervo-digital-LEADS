@@ -43,7 +43,7 @@ import PraçaContadaDança from '../../../assets/images/Jornais/reportagem 40.jp
 import ChurrascoFlorentino from '../../../assets/images/Jornais/reportagem 41.jpg';
 import CachoeiraDouradaTurístico from '../../../assets/images/Jornais/reportagem 42.jpg';
 import CarnavalTurismoCachoeiraDourada from '../../../assets/images/Jornais/reportagem 43.jpg';
-import PousadaDaIlha from '../../../assets/images/Jornais/Reportagem 44.jpg';
+import PousadaDaIlha from '../../../assets/images/Jornais/reportagem 44.jpg'
 import PousadaDaIlhaTuristas from '../../../assets/images/Jornais/reportagem 45.jpg';
 import ICLançaCartão from '../../../assets/images/Jornais/reportagem 46.jpg';
 import CachoeiraDouradaRecursosTurismo from '../../../assets/images/Jornais/reportagem 47.jpg';
