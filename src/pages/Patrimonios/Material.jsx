@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import './material.css';
+import "./Material.css";
 
 import img4 from '../../assets/images/mídias/Imagem4.jpg';
 import img7 from '../../assets/images/mídias/Imagem7.jpg';

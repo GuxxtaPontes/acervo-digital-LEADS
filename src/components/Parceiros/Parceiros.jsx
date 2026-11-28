@@ -1,9 +1,9 @@
 import './Parceiros.css'
 
-import logo1 from '../../assets/images/parceiros/leads.png'
-import logo2 from '../../assets/images/parceiros/uemg.png'
+import logo1 from '../../assets/images/Parceiros/leads.png'
+import logo2 from '../../assets/images/Parceiros/uemg.png'
 // Importe aqui as novas logos quando quiser adicioná-las:
-// import logoCepdomp from '../../assets/images/parceiros/cepdomp.png'
+// import logoCepdomp from '../../assets/images/Parceiros/cepdomp.png'
 
 function Parceiros() {
   const parceiros = [
