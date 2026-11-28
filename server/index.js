@@ -13,11 +13,6 @@ import authRouter from './routes/auth.js';
 import adminRouter from './routes/admin.js';
 import { localizarIP } from './services/geolocation.js';
 
-import {
-  iniciarBackupAutomatico,
-  pararBackupAutomatico,
-} from './backup.js';
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 dotenv.config({
@@ -29,6 +24,8 @@ dotenv.config({
 ======================================== */
 
 const app = express();
+
+app.set('trust proxy', 1);
 
 const PORT = process.env.PORT || 3001;
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
@@ -78,92 +75,112 @@ const visitorCookieOptions = {
    CRIAÇÃO E MIGRAÇÃO DAS TABELAS
 ======================================== */
 
-db.exec(`
-  CREATE TABLE IF NOT EXISTS visitors (
-    id TEXT PRIMARY KEY,
-    first_visit TEXT NOT NULL,
-    last_visit TEXT NOT NULL,
-    city TEXT,
-    region TEXT,
-    country TEXT
+async function inicializarBanco() {
+  await db.batch([
+    {
+      sql: `
+        CREATE TABLE IF NOT EXISTS visitors (
+          id TEXT PRIMARY KEY,
+          first_visit TEXT NOT NULL,
+          last_visit TEXT NOT NULL,
+          city TEXT,
+          region TEXT,
+          country TEXT
+        )
+      `,
+      args: [],
+    },
+    {
+      sql: `
+        CREATE TABLE IF NOT EXISTS statistics (
+          id INTEGER PRIMARY KEY CHECK (id = 1),
+          total_visitors INTEGER NOT NULL DEFAULT 0,
+          total_unique_visitors INTEGER NOT NULL DEFAULT 0
+        )
+      `,
+      args: [],
+    },
+    {
+      sql: `
+        INSERT OR IGNORE INTO statistics (
+          id,
+          total_visitors,
+          total_unique_visitors
+        )
+        VALUES (1, 0, 0)
+      `,
+      args: [],
+    },
+    {
+      sql: `
+        CREATE TABLE IF NOT EXISTS visits (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          visitor_id TEXT,
+          visited_at TEXT NOT NULL,
+          page TEXT NOT NULL,
+          city TEXT,
+          region TEXT,
+          country TEXT
+        )
+      `,
+      args: [],
+    },
+  ], 'write');
+
+  // Consultar colunas da tabela visitors.
+  const visitorColumns = await db.execute(
+    'PRAGMA table_info(visitors)'
   );
 
-  CREATE TABLE IF NOT EXISTS statistics (
-    id INTEGER PRIMARY KEY CHECK (id = 1),
-    total_visitors INTEGER NOT NULL DEFAULT 0
+  const visitorColumnNames = visitorColumns.rows.map(
+    column => column.name
   );
 
-  INSERT OR IGNORE INTO statistics (id, total_visitors)
-  VALUES (1, 0);
-`);
+  for (const column of ['city', 'region', 'country']) {
+    if (!visitorColumnNames.includes(column)) {
+      await db.execute(`
+        ALTER TABLE visitors
+        ADD COLUMN ${column} TEXT
+      `);
+    }
+  }
 
-// Verificar colunas da tabela visitors.
-const visitorColumns = db.prepare(
-  'PRAGMA table_info(visitors)'
-).all().map(column => column.name);
+  // Consultar colunas da tabela statistics.
+  const statisticsColumns = await db.execute(
+    'PRAGMA table_info(statistics)'
+  );
 
-// Adicionar campos de localização em bancos antigos.
-for (const column of ['city', 'region', 'country']) {
-  if (!visitorColumns.includes(column)) {
-    db.exec(`
-      ALTER TABLE visitors
-      ADD COLUMN ${column} TEXT
+  const statisticsColumnNames = statisticsColumns.rows.map(
+    column => column.name
+  );
+
+  if (!statisticsColumnNames.includes('total_unique_visitors')) {
+    await db.execute(`
+      ALTER TABLE statistics
+      ADD COLUMN total_unique_visitors INTEGER NOT NULL DEFAULT 0
     `);
   }
-}
 
-// Verificar colunas da tabela statistics.
-const statisticsColumns = db.prepare(
-  'PRAGMA table_info(statistics)'
-).all().map(column => column.name);
-
-// Adicionar métrica histórica sem apagar dados anteriores.
-if (!statisticsColumns.includes('total_unique_visitors')) {
-  db.exec(`
-    ALTER TABLE statistics
-    ADD COLUMN total_unique_visitors INTEGER NOT NULL DEFAULT 0
+  // Garantir a existência da métrica histórica.
+  await db.execute(`
+    UPDATE statistics
+    SET total_unique_visitors = MAX(
+      total_unique_visitors,
+      total_visitors,
+      (SELECT COUNT(*) FROM visitors)
+    )
+    WHERE id = 1
   `);
-}
 
-// Preservar o maior total conhecido na migração.
-db.exec(`
-  UPDATE statistics
-  SET total_unique_visitors = MAX(
-    total_unique_visitors,
-    total_visitors,
-    (SELECT COUNT(*) FROM visitors)
-  )
-  WHERE id = 1;
-`);
-
-/* ========================================
-   CRIAÇÃO E MIGRAÇÃO DA TABELA VISITS
-======================================== */
-
-const visitsExists = db.prepare(`
-  SELECT name
-  FROM sqlite_master
-  WHERE type = 'table' AND name = 'visits'
-`).get();
-
-if (!visitsExists) {
-  db.exec(`
-    CREATE TABLE visits (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      visitor_id TEXT,
-      visited_at TEXT NOT NULL,
-      page TEXT NOT NULL,
-      city TEXT,
-      region TEXT,
-      country TEXT
-    );
-  `);
-} else {
-  const visitsColumns = db.prepare(
+  // Consultar colunas da tabela visits.
+  const visitsColumns = await db.execute(
     'PRAGMA table_info(visits)'
-  ).all().map(column => column.name);
+  );
 
-  // Adicionar campos sem apagar registros existentes.
+  const visitsColumnNames = visitsColumns.rows.map(
+    column => column.name
+  );
+
   const requiredColumns = {
     visitor_id: 'TEXT',
     city: 'TEXT',
@@ -172,65 +189,77 @@ if (!visitsExists) {
   };
 
   for (const [column, type] of Object.entries(requiredColumns)) {
-    if (!visitsColumns.includes(column)) {
-      db.exec(`
+    if (!visitsColumnNames.includes(column)) {
+      await db.execute(`
         ALTER TABLE visits
         ADD COLUMN ${column} ${type}
       `);
     }
   }
 
-  // Consultar novamente as colunas após as migrações.
-  const updatedVisitsColumns = db.prepare(
-    'PRAGMA table_info(visits)'
-  ).all().map(column => column.name);
+  // Recuperar localização de registros antigos.
+  await db.execute(`
+    UPDATE visits
+    SET
+      city = COALESCE(
+        city,
+        (SELECT city FROM visitors
+         WHERE visitors.id = visits.visitor_id)
+      ),
+      region = COALESCE(
+        region,
+        (SELECT region FROM visitors
+         WHERE visitors.id = visits.visitor_id)
+      ),
+      country = COALESCE(
+        country,
+        (SELECT country FROM visitors
+         WHERE visitors.id = visits.visitor_id)
+      )
+    WHERE visitor_id IS NOT NULL
+  `);
 
-  // Recuperar localização dos registros antigos
-  // quando existe associação com visitor_id.
-  if (updatedVisitsColumns.includes('visitor_id')) {
-    db.exec(`
-      UPDATE visits
-      SET
-        city = COALESCE(
-          city,
-          (SELECT city FROM visitors
-           WHERE visitors.id = visits.visitor_id)
-        ),
-        region = COALESCE(
-          region,
-          (SELECT region FROM visitors
-           WHERE visitors.id = visits.visitor_id)
-        ),
-        country = COALESCE(
-          country,
-          (SELECT country FROM visitors
-           WHERE visitors.id = visits.visitor_id)
-        )
-      WHERE visitor_id IS NOT NULL;
-    `);
-  }
+  // Criar índices.
+  await db.batch([
+    {
+      sql: `
+        CREATE INDEX IF NOT EXISTS idx_visitors_last_visit
+        ON visitors(last_visit)
+      `,
+      args: [],
+    },
+    {
+      sql: `
+        CREATE INDEX IF NOT EXISTS idx_visits_date
+        ON visits(visited_at)
+      `,
+      args: [],
+    },
+    {
+      sql: `
+        CREATE INDEX IF NOT EXISTS idx_visits_page
+        ON visits(page)
+      `,
+      args: [],
+    },
+    {
+      sql: `
+        CREATE INDEX IF NOT EXISTS idx_visits_city
+        ON visits(city)
+      `,
+      args: [],
+    },
+    {
+      sql: `
+        CREATE INDEX IF NOT EXISTS idx_visits_visitor
+        ON visits(visitor_id)
+      `,
+      args: [],
+    },
+  ], 'write');
+
+  console.log('Estrutura do banco Turso inicializada.');
 }
-
-/* ========================================
-   ÍNDICES DO BANCO DE DADOS
-======================================== */
-
-db.exec(`
-  CREATE INDEX IF NOT EXISTS idx_visitors_last_visit
-  ON visitors(last_visit);
-
-  CREATE INDEX IF NOT EXISTS idx_visits_date
-  ON visits(visited_at);
-
-  CREATE INDEX IF NOT EXISTS idx_visits_page
-  ON visits(page);
-
-  CREATE INDEX IF NOT EXISTS idx_visits_city
-  ON visits(city);
-
-  CREATE INDEX IF NOT EXISTS idx_visits_visitor
-  ON visits(visitor_id);
-`);
 
 /* ========================================
    EXPRESS E SEGURANÇA
@@ -357,144 +386,192 @@ const actionLimiter = rateLimit({
 app.use('/api', generalLimiter);
 
 /* ========================================
-   CONSULTAS SQLITE
+   CONSULTAS TURSO
 ======================================== */
 
 // Total histórico de visitantes únicos.
-const getLifetimeVisitors = db.prepare(`
-  SELECT total_unique_visitors AS total
-  FROM statistics
-  WHERE id = 1
-`);
+async function getLifetimeVisitors() {
+  const result = await db.execute(`
+    SELECT total_unique_visitors AS total
+    FROM statistics
+    WHERE id = 1
+  `);
+
+  return Number(result.rows[0]?.total || 0);
+}
 
 // Visitantes identificados nos últimos 30 dias.
-const getRecentVisitors = db.prepare(`
-  SELECT COUNT(*) AS total
-  FROM visitors
-  WHERE last_visit >= ?
-`);
+async function getRecentVisitors(cutoff) {
+  const result = await db.execute({
+    sql: `
+      SELECT COUNT(*) AS total
+      FROM visitors
+      WHERE last_visit >= ?
+    `,
+    args: [cutoff],
+  });
+
+  return Number(result.rows[0]?.total || 0);
+}
 
 // Total histórico de visualizações.
-const getTotalPageViews = db.prepare(`
-  SELECT COUNT(*) AS total
-  FROM visits
-`);
+async function getTotalPageViews() {
+  const result = await db.execute(`
+    SELECT COUNT(*) AS total
+    FROM visits
+  `);
+
+  return Number(result.rows[0]?.total || 0);
+}
 
 // Visualizações nos últimos 30 dias.
-const getRecentPageViews = db.prepare(`
-  SELECT COUNT(*) AS total
-  FROM visits
-  WHERE visited_at >= ?
-`);
+async function getRecentPageViews(cutoff) {
+  const result = await db.execute({
+    sql: `
+      SELECT COUNT(*) AS total
+      FROM visits
+      WHERE visited_at >= ?
+    `,
+    args: [cutoff],
+  });
 
-const getVisitor = db.prepare(`
-  SELECT id
-  FROM visitors
-  WHERE id = ?
-`);
+  return Number(result.rows[0]?.total || 0);
+}
 
-const insertVisitor = db.prepare(`
-  INSERT INTO visitors (
-    id,
-    first_visit,
-    last_visit,
-    city,
-    region,
-    country
-  )
-  VALUES (?, ?, ?, ?, ?, ?)
-`);
+// Excluir visitante.
+async function deleteVisitor(visitorId) {
+  return db.execute({
+    sql: `
+      DELETE FROM visitors
+      WHERE id = ?
+    `,
+    args: [visitorId],
+  });
+}
 
-const updateVisitor = db.prepare(`
-  UPDATE visitors
-  SET
-    last_visit = ?,
-    city = COALESCE(?, city),
-    region = COALESCE(?, region),
-    country = COALESCE(?, country)
-  WHERE id = ?
-`);
-
-const incrementLifetimeVisitors = db.prepare(`
-  UPDATE statistics
-  SET total_unique_visitors = total_unique_visitors + 1
-  WHERE id = 1
-`);
-
-// Registrar cada visualização independentemente.
-const insertPageView = db.prepare(`
-  INSERT INTO visits (
-    visitor_id,
-    visited_at,
-    page,
-    city,
-    region,
-    country
-  )
-  VALUES (?, ?, ?, ?, ?, ?)
-`);
-
-const deleteVisitor = db.prepare(`
-  DELETE FROM visitors
-  WHERE id = ?
-`);
-
-const clearVisitorVisitData = db.prepare(`
-  UPDATE visits
-  SET
-    visitor_id = NULL,
-    city = NULL,
-    region = NULL,
-    country = NULL
-  WHERE visitor_id = ?
-`);
+// Anonimizar visualizações de um visitante.
+async function clearVisitorVisitData(visitorId) {
+  return db.execute({
+    sql: `
+      UPDATE visits
+      SET
+        visitor_id = NULL,
+        city = NULL,
+        region = NULL,
+        country = NULL
+      WHERE visitor_id = ?
+    `,
+    args: [visitorId],
+  });
+}
 
 /* ========================================
    REGISTRO DE VISITAS
 ======================================== */
 
-const registerVisit = db.transaction(
-  (visitorId, page, location) => {
-    const now = new Date().toISOString();
+async function registerVisit(visitorId, page, location) {
+  const now = new Date().toISOString();
 
+  const tx = await db.transaction('write');
+
+  try {
     // Verificar se o visitante já existe.
-    const existingVisitor = getVisitor.get(visitorId);
+    const existingVisitor = await tx.execute({
+      sql: `
+        SELECT id
+        FROM visitors
+        WHERE id = ?
+      `,
+      args: [visitorId],
+    });
 
-    if (!existingVisitor) {
-      insertVisitor.run(
-        visitorId,
-        now,
-        now,
-        location?.city || null,
-        location?.region || null,
-        location?.country || null
-      );
+    const isNew = existingVisitor.rows.length === 0;
 
-      incrementLifetimeVisitors.run();
+    if (isNew) {
+      await tx.execute({
+        sql: `
+          INSERT INTO visitors (
+            id,
+            first_visit,
+            last_visit,
+            city,
+            region,
+            country
+          )
+          VALUES (?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          visitorId,
+          now,
+          now,
+          location?.city || null,
+          location?.region || null,
+          location?.country || null,
+        ],
+      });
+
+      await tx.execute(`
+        UPDATE statistics
+        SET total_unique_visitors = total_unique_visitors + 1
+        WHERE id = 1
+      `);
 
     } else {
-      updateVisitor.run(
+      await tx.execute({
+        sql: `
+          UPDATE visitors
+          SET
+            last_visit = ?,
+            city = COALESCE(?, city),
+            region = COALESCE(?, region),
+            country = COALESCE(?, country)
+          WHERE id = ?
+        `,
+        args: [
+          now,
+          location?.city || null,
+          location?.region || null,
+          location?.country || null,
+          visitorId,
+        ],
+      });
+    }
+
+    // Registrar visualização.
+    await tx.execute({
+      sql: `
+        INSERT INTO visits (
+          visitor_id,
+          visited_at,
+          page,
+          city,
+          region,
+          country
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
+      `,
+      args: [
+        visitorId,
         now,
+        page,
         location?.city || null,
         location?.region || null,
         location?.country || null,
-        visitorId
-      );
-    }
+      ],
+    });
 
-    // Registrar visualização com localização.
-    insertPageView.run(
-      visitorId,
-      now,
-      page,
-      location?.city || null,
-      location?.region || null,
-      location?.country || null
-    );
+    await tx.commit();
 
-    return !existingVisitor;
+    return isNew;
+
+  } catch (error) {
+    await tx.rollback();
+    throw error;
+
+  } finally {
+    tx.close();
   }
-);
+}
 
 /* ========================================
    CONSENTIMENTO DE COOKIES
@@ -527,38 +604,42 @@ app.get('/api/consent', (req, res) => {
 });
 
 // Salvar preferência.
-app.post('/api/consent', actionLimiter, (req, res) => {
-  const { preference } = req.body;
+app.post('/api/consent', actionLimiter, async (req, res, next) => {
+  try {
+    const { preference } = req.body;
 
-  if (!['accepted', 'rejected'].includes(preference)) {
-    return res.status(400).json({
-      error: 'Preferência de cookies inválida.',
-    });
-  }
-
-  res.cookie(CONSENT_COOKIE, preference, {
-    ...consentCookieOptions,
-    signed: true,
-  });
-
-  if (preference === 'rejected') {
-    const visitorId = req.signedCookies[VISITOR_COOKIE];
-
-    if (visitorId) {
-      // Desvincular e limpar a localização dos acessos.
-      clearVisitorVisitData.run(visitorId);
-
-      // Remover cadastro individual do visitante.
-      deleteVisitor.run(visitorId);
+    if (!['accepted', 'rejected'].includes(preference)) {
+      return res.status(400).json({
+        error: 'Preferência de cookies inválida.',
+      });
     }
 
-    res.clearCookie(VISITOR_COOKIE, cookieOptions);
-  }
+    const visitorId = req.signedCookies[VISITOR_COOKIE];
 
-  return res.json({
-    success: true,
-    preference,
-  });
+    if (preference === 'rejected' && visitorId) {
+      // Anonimizar os registros antes de remover o visitante.
+      await clearVisitorVisitData(visitorId);
+
+      await deleteVisitor(visitorId);
+    }
+
+    res.cookie(CONSENT_COOKIE, preference, {
+      ...consentCookieOptions,
+      signed: true,
+    });
+
+    if (preference === 'rejected') {
+      res.clearCookie(VISITOR_COOKIE, cookieOptions);
+    }
+
+    return res.json({
+      success: true,
+      preference,
+    });
+
+  } catch (error) {
+    next(error);
+  }
 });
 
 /* ========================================
@@ -566,6 +647,7 @@ app.post('/api/consent', actionLimiter, (req, res) => {
 ======================================== */
 
 app.post('/api/visits', actionLimiter, async (req, res) => {
+  console.log('IP identificado pelo Express:', req.ip);
   try {
     const preference = req.signedCookies[CONSENT_COOKIE];
 
@@ -603,11 +685,15 @@ app.post('/api/visits', actionLimiter, async (req, res) => {
       }
     }
 
-    const isNew = registerVisit(
+    // Registrar a visita no Turso.
+    const isNew = await registerVisit(
       visitorId,
       page,
       location
     );
+
+    // Consultar total histórico atualizado.
+    const total = await getLifetimeVisitors();
 
     res.cookie(VISITOR_COOKIE, visitorId, {
       ...visitorCookieOptions,
@@ -617,7 +703,7 @@ app.post('/api/visits', actionLimiter, async (req, res) => {
     return res.json({
       success: true,
       isNew,
-      total: getLifetimeVisitors.get().total,
+      total,
     });
 
   } catch (error) {
@@ -633,33 +719,38 @@ app.post('/api/visits', actionLimiter, async (req, res) => {
    ESTATÍSTICAS
 ======================================== */
 
-app.get('/api/stats', (req, res) => {
-  const cutoff = new Date(
-    Date.now() - THIRTY_DAYS
-  ).toISOString();
+app.get('/api/stats', async (req, res, next) => {
+  try {
+    const cutoff = new Date(
+      Date.now() - THIRTY_DAYS
+    ).toISOString();
 
-  const lifetimeVisitors =
-    getLifetimeVisitors.get().total;
+    const [
+      lifetimeVisitors,
+      recentVisitors,
+      totalPageViews,
+      recentPageViews,
+    ] = await Promise.all([
+      getLifetimeVisitors(),
+      getRecentVisitors(cutoff),
+      getTotalPageViews(),
+      getRecentPageViews(cutoff),
+    ]);
 
-  const recentVisitors =
-    getRecentVisitors.get(cutoff).total;
+    return res.json({
+      // Compatibilidade com o VisitorCount antigo.
+      total: lifetimeVisitors,
 
-  const totalPageViews =
-    getTotalPageViews.get().total;
+      lifetimeUniqueVisitors: lifetimeVisitors,
+      uniqueVisitorsLast30Days: recentVisitors,
 
-  const recentPageViews =
-    getRecentPageViews.get(cutoff).total;
+      totalPageViews,
+      pageViewsLast30Days: recentPageViews,
+    });
 
-  return res.json({
-    // Compatibilidade com o VisitorCount antigo.
-    total: lifetimeVisitors,
-
-    lifetimeUniqueVisitors: lifetimeVisitors,
-    uniqueVisitorsLast30Days: recentVisitors,
-
-    totalPageViews,
-    pageViewsLast30Days: recentPageViews,
-  });
+  } catch (error) {
+    next(error);
+  }
 });
 
 /* ========================================
@@ -731,56 +822,80 @@ app.use((err, req, res, next) => {
    INICIALIZAÇÃO
 ======================================== */
 
-const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Back-End ativo em http://localhost:${PORT}`);
+let server;
+let shuttingDown = false;
+let shutdownTimeout;
 
-  // Iniciar sistema de backup automático.
-  iniciarBackupAutomatico();
-});
+async function iniciarServidor() {
+  try {
+    await inicializarBanco();
+
+    server = app.listen(PORT, '0.0.0.0', () => {
+      console.log(`Back-End ativo em http://localhost:${PORT}`);
+    });
+
+  } catch (error) {
+    console.error('Erro ao inicializar o servidor:', error);
+
+    try {
+      db.close();
+    } catch (closeError) {
+      console.error('Erro ao fechar conexão com Turso:', closeError);
+    }
+
+    process.exit(1);
+  }
+}
 
 /* ========================================
    ENCERRAMENTO ORGANIZADO
 ======================================== */
 
-let shuttingDown = false;
-
-function encerrarServidor() {
+async function encerrarServidor() {
   if (shuttingDown) return;
 
   shuttingDown = true;
 
   console.log('\nEncerrando servidor...');
 
-  // Parar novos backups e aguardar o atual.
-  const backupFinalizacao = pararBackupAutomatico();
-
-  // Parar de aceitar novas conexões.
-  server.close(async () => {
-    try {
-      await backupFinalizacao;
-
-      db.close();
-
-      console.log('Banco de dados fechado com segurança.');
-
-      clearTimeout(shutdownTimeout);
-
-      process.exit(0);
-
-    } catch (error) {
-      console.error('Erro durante o encerramento:', error);
-      process.exit(1);
-    }
-  });
-
-  // Limite de segurança para o encerramento.
-  const shutdownTimeout = setTimeout(() => {
+  shutdownTimeout = setTimeout(() => {
     console.error('Tempo limite de encerramento excedido.');
     process.exit(1);
   }, 60000);
 
   shutdownTimeout.unref();
+
+  try {
+    // Parar de aceitar novas conexões.
+    if (server) {
+      await new Promise((resolve, reject) => {
+        server.close(error => {
+          if (error) reject(error);
+          else resolve();
+        });
+      });
+    }
+
+    // Fechar conexão com Turso.
+    await db.close();
+
+    console.log('Conexão com Turso encerrada com segurança.');
+
+    clearTimeout(shutdownTimeout);
+
+    process.exit(0);
+
+  } catch (error) {
+    console.error('Erro durante o encerramento:', error);
+
+    clearTimeout(shutdownTimeout);
+
+    process.exit(1);
+  }
 }
 
 process.on('SIGINT', encerrarServidor);
 process.on('SIGTERM', encerrarServidor);
+
+// Iniciar aplicação.
+iniciarServidor();

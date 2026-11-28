@@ -33,9 +33,9 @@ const BACKUP_VERIFICATION_FILE = path.join(
    HISTÓRICO DE ACESSOS
 ======================================== */
 
-router.get('/visits', (req, res) => {
+router.get('/visits', async (req, res) => {
   try {
-    const visits = db.prepare(`
+    const result = await db.execute(`
       SELECT
         id,
         visited_at,
@@ -46,9 +46,9 @@ router.get('/visits', (req, res) => {
       FROM visits
       ORDER BY visited_at DESC
       LIMIT 100
-    `).all();
+    `);
 
-    return res.json(visits);
+    return res.json(result.rows);
 
   } catch (error) {
     console.error('Erro no histórico:', error);
@@ -63,66 +63,83 @@ router.get('/visits', (req, res) => {
    ESTATÍSTICAS
 ======================================== */
 
-router.get('/stats', (req, res) => {
+router.get('/stats', async (req, res) => {
   try {
-    const result = db.prepare(`
-      SELECT
-        (
-          SELECT total_unique_visitors
-          FROM statistics
-          WHERE id = 1
-        ) AS lifetime_unique_visitors,
+    const cutoff = new Date(
+      Date.now() - 30 * 24 * 60 * 60 * 1000
+    ).toISOString();
 
-        (
-          SELECT COUNT(*)
-          FROM visitors
-          WHERE last_visit >= datetime('now', '-30 days')
-        ) AS unique_visitors_last_30_days,
+    // Data de hoje no fuso horário de Brasília.
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Sao_Paulo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
 
-        (
-          SELECT COUNT(*)
-          FROM visits
-        ) AS total_page_views,
+    const result = await db.execute({
+      sql: `
+        SELECT
+          (
+            SELECT total_unique_visitors
+            FROM statistics
+            WHERE id = 1
+          ) AS lifetime_unique_visitors,
 
-        (
-          SELECT COUNT(*)
-          FROM visits
-          WHERE datetime(visited_at) >= datetime('now', '-30 days')
-        ) AS page_views_last_30_days,
+          (
+            SELECT COUNT(*)
+            FROM visitors
+            WHERE last_visit >= ?
+          ) AS unique_visitors_last_30_days,
 
-        (
-          SELECT COUNT(*)
-          FROM visits
-          WHERE date(visited_at) = date('now', '-3 hours')
-        ) AS views_today,
+          (
+            SELECT COUNT(*)
+            FROM visits
+          ) AS total_page_views,
 
-        (
-          SELECT COUNT(DISTINCT city)
-          FROM visits
-          WHERE city IS NOT NULL
-          AND TRIM(city) != ''
-        ) AS total_cities
-    `).get();
+          (
+            SELECT COUNT(*)
+            FROM visits
+            WHERE visited_at >= ?
+          ) AS page_views_last_30_days,
+
+          (
+            SELECT COUNT(*)
+            FROM visits
+            WHERE date(visited_at, '-3 hours') = ?
+          ) AS views_today,
+
+          (
+            SELECT COUNT(DISTINCT city)
+            FROM visits
+            WHERE city IS NOT NULL
+            AND TRIM(city) != ''
+          ) AS total_cities
+      `,
+      args: [cutoff, cutoff, today],
+    });
+
+    const stats = result.rows[0];
 
     return res.json({
-      totalVisitors: Number(result.lifetime_unique_visitors),
+      totalVisitors: Number(stats.lifetime_unique_visitors),
 
       lifetimeUniqueVisitors:
-        Number(result.lifetime_unique_visitors),
+        Number(stats.lifetime_unique_visitors),
 
       uniqueVisitorsLast30Days:
-        Number(result.unique_visitors_last_30_days),
+        Number(stats.unique_visitors_last_30_days),
 
-      totalViews: Number(result.total_page_views),
+      totalViews: Number(stats.total_page_views),
 
-      totalPageViews: Number(result.total_page_views),
+      totalPageViews: Number(stats.total_page_views),
 
       pageViewsLast30Days:
-        Number(result.page_views_last_30_days),
+        Number(stats.page_views_last_30_days),
 
-      viewsToday: Number(result.views_today),
+      viewsToday: Number(stats.views_today),
 
-      totalCities: Number(result.total_cities),
+      totalCities: Number(stats.total_cities),
     });
 
   } catch (error) {
