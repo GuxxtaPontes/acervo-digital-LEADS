@@ -1,7 +1,7 @@
 {
   "name": "acervo-digital",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,9 +9,11 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "backend": "node server/index.js",
+    "start": "node server/index.js",
     "backup": "node server/backup.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",
     "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",

@@ -1,8 +1,10 @@
+
 # ========================================
 # DEPENDÊNCIAS
 # ========================================
 
 node_modules/
+**/node_modules/
 
 
 # ========================================
@@ -11,6 +13,8 @@ node_modules/
 
 dist/
 dist-ssr/
+build/
+coverage/
 *.local
 
 
@@ -27,7 +31,7 @@ server/.env.*
 
 
 # ========================================
-# BANCO DE DADOS
+# BANCO DE DADOS SQLITE
 # ========================================
 
 server/data/*.sqlite
@@ -37,12 +41,21 @@ server/data/*.db
 server/data/*.db-shm
 server/data/*.db-wal
 
+# Outros arquivos de banco
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+
 
 # ========================================
 # BACKUPS
 # ========================================
 
 server/backups/
+backups/
 
 
 # ========================================
@@ -92,3 +105,24 @@ $RECYCLE.BIN/
 *.temp
 *.bak
 *.old
+*.orig
+
+
+# ========================================
+# CACHE
+# ========================================
+
+.cache/
+.parcel-cache/
+.eslintcache/
+.vite/
+
+
+# ========================================
+# RELATÓRIOS E DEPURAÇÃO
+# ========================================
+
+*.pid
+*.seed
+*.pid.lock
+report.*.json
