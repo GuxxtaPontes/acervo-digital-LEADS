@@ -19,9 +19,9 @@ import Footer from './components/Footer/Footer'
 import CookieConsent from './components/CookieConsent/CookieConsent';
 
 /* PÁGINAS */
-import QuemSomos from './pages/QuemSomos/QuemSomos'
-import Comissao from './pages/Comissao/Comissao'
-import Contato from './pages/Contato/Contato'
+import QuemSomos from './pages/QuemSomos/quemSomos'
+import Comissao from './pages/Comissao/comissao'
+import Contato from './pages/Contato/contato'
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade/PoliticaPrivacidade.jsx";
 
 /* PATRIMÔNIOS */
