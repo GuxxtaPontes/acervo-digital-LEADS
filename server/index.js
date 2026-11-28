@@ -731,7 +731,7 @@ app.use((err, req, res, next) => {
    INICIALIZAÇÃO
 ======================================== */
 
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`Back-End ativo em http://localhost:${PORT}`);
 
   // Iniciar sistema de backup automático.
