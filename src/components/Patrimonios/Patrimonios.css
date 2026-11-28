@@ -53,7 +53,7 @@
 .patrimonio-card:hover {
   transform: translateY(-8px);
   background-color: #DFD3BE;
-  box-shadow: 0 30px 45px #98d9e7;
+  box-shadow: 0 30px 45px rgb(152, 217, 231, 0.4);
 }
 
 /* IMAGEM */

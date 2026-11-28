@@ -11,8 +11,7 @@ const BannerCard = ({ dados }) => {
   return (
     <article className="card-banner-container">
       <div className="capa-banner">
-        {/* Agora o src recebe a variável importada */}
-        <img src={dados.imagem} alt="Miniatura do Banner" />
+        <img src={dados.imagem} alt={`Miniatura do banner: ${dados.titulo}`} />
       </div>
 
       <div className="conteudo-banner">
@@ -27,7 +26,6 @@ const BannerCard = ({ dados }) => {
           
           <div className="detalhes-banner">
             <p>{dados.descricao}</p>
-            {/* O link agora está limpo para o navegador ler */}
             <a href={dados.linkPdf} target="_blank" rel="noopener noreferrer" className="btn-acessar-banner">
               Visualizar Banner (PDF)
             </a>
@@ -51,18 +49,17 @@ export default function Banners() {
     {
       id: 2,
       titulo: "Turismo rural e patrimônio cultural: Mapeamento de práticas e memórias em Ituiutaba-MG e região.",
-      autor: "Fernades, Bruno Matos; Guedes, Ana Cecília.",
+      autor: "Fernandes, Bruno Matos; Guedes, Ana Cecília.",
       imagem: CapaBruno,
       descricao: "Turismo rural como alternativa de desenvolvimento rural.",
       linkPdf: "/banners/PDF/banner bruno.pdf"
     },
     {
       id: 3,
-      titulo: "MEMÓRIA, TURISMO RURAL E DESENVOLVIMENTO TERRITORIAL: MAPEAMENTO CULTURAL EM ITUIUTABA (MG) E REGIÃO.",
+      titulo: "Memória, turismo rural e desenvolvimento territorial: Mapeamento cultural em Ituiutaba (MG) e região.",
       autor: "Guedes, Ana Cecília.",
       imagem: CapaAna,
-      descricao: "O projeto, tem como objetivo mapear e sistematizar práticas culturais, patrimônios naturais e potenciais turísticos em Ituiutaba e região, articulando memória, turismo rural e desenvolvimento territorial.",
-      // DICA: Comece com / e evite espaços se puder, mas o navegador costuma converter espaços em %20
+      descricao: "O projeto tem como objetivo mapear e sistematizar práticas culturais, patrimônios naturais e potenciais turísticos em Ituiutaba e região, articulando memória, turismo rural e desenvolvimento territorial.",
       linkPdf: "/banners/PDF/banner - ana cecilia.pdf" 
     }
   ];

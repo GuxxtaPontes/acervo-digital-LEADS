@@ -135,7 +135,7 @@ export default function Material() {
       <div className="material-content">
         <header className="header-midias">
           <h1>PATRIMÔNIO MATERIAL</h1>
-          <p>Página destinada aos conteúdos relacionados ao patrimônio material.</p>
+          <p>Reúne os bens culturais concretos, móveis e imóveis, de relevância histórica, arquitetônica e afetiva, incluindo capelas, igrejas, casarões e monumentos que testemunham a formação social e cultural de Ituiutaba e municípios vizinhos.</p>
           <div className="filtros-midias">  
             <span>{listaFotos.length} itens encontrados</span>
           </div>
