@@ -4,7 +4,7 @@ import './Admin.css';
 
 
 // Usa o proxy do Vite quando VITE_API_URL não estiver configurada.
-const API = import.meta.env.VITE_API_URL || 'https://acervo-digital-leads-api.onrender.com';
+const API = import.meta.env.VITE_API_URL || 'https://acervo-digital-leads-api.onrender.com/';
 
 function Admin() {
   const [authenticated, setAuthenticated] = useState(false);

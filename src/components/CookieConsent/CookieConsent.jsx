@@ -4,7 +4,7 @@ import './CookieConsent.css';
 
 const API_URL =
   import.meta.env.VITE_API_URL ||
-  'https://acervo-digital-leads-api.onrender.com';
+  'https://acervo-digital-leads-api.onrender.com/';
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
