@@ -318,3 +318,55 @@
     padding: 25px;
   }
 }
+
+/* ========================================
+   RESULTADO DO BACKUP NO GOOGLE DRIVE
+======================================== */
+
+.backup-drive-actions {
+  margin: 20px 0;
+}
+
+.backup-drive-actions button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #245b38;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.backup-drive-actions button:hover {
+  background: #19452a;
+}
+
+.backup-drive-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.backup-drive-success,
+.backup-drive-error {
+  margin: 16px 0 24px;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.backup-drive-success {
+  color: #187443;
+  background: #e2f5e9;
+  border: 1px solid #b8e4c8;
+}
+
+.backup-drive-error {
+  color: #b42318;
+  background: #fde8e7;
+  border: 1px solid #f5c2c0;
+}
+
+.backup-drive-success p,
+.backup-drive-error p {
+  margin: 5px 0;
+}

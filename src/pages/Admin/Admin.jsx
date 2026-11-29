@@ -325,11 +325,14 @@ async function executarBackupDrive() {
     }
 
     setBackupDriveResult({
-      sucesso: true,
-      mensagem: data.mensagem,
-      arquivo: data.googleDrive.arquivo,
-      registros: data.registros,
-    });
+  sucesso: true,
+  mensagem: data.mensagem || 'Backup concluído com sucesso.',
+  arquivo:
+    data.googleDrive?.arquivo ||
+    data.arquivo ||
+    'Arquivo enviado ao Google Drive.',
+  registros: data.registros,
+});
 
   } catch (error) {
     setBackupDriveResult({
