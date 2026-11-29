@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react';
 import './CookieConsent.css';
 
-const API_URL =
+const API_URL = (
   import.meta.env.VITE_API_URL ||
-  'https://acervo-digital-leads-api.onrender.com/';
+  'https://acervo-digital-leads-api.onrender.com'
+).replace(/\/+$/, '');
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
