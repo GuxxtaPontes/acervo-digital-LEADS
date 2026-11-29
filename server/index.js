@@ -291,10 +291,16 @@ const allowedOrigins = new Set([
   FRONTEND_URL,
 ]);
 
+if (!IS_PRODUCTION) {
+  allowedOrigins.add('http://localhost:5173');
+  allowedOrigins.add('http://localhost:5174');
+}
+
 app.use((req, res, next) => {
   const origin = req.headers.origin;
+
   console.log('Origem recebida:', origin);
-console.log('Origem permitida:', FRONTEND_URL);
+  console.log('Origem permitida:', FRONTEND_URL);
 
   // Bloquear origens não autorizadas.
   if (origin && !allowedOrigins.has(origin)) {
@@ -309,6 +315,7 @@ console.log('Origem permitida:', FRONTEND_URL);
     res.setHeader('Vary', 'Origin');
   }
 
+  // Responder às requisições de preflight.
   if (req.method === 'OPTIONS') {
     res.setHeader(
       'Access-Control-Allow-Methods',
@@ -333,26 +340,20 @@ console.log('Origem permitida:', FRONTEND_URL);
 
   if (methodsThatChangeState.includes(req.method)) {
     const fetchSite = req.headers['sec-fetch-site'];
+
     console.log('Fetch-Site recebido:', fetchSite);
 
-    if (
-      fetchSite === 'cross-site' ||
-      (origin && !allowedOrigins.has(origin))
-    ) {
+    console.log('DIAGNÓSTICO CSRF:', {
+  method: req.method,
+  origin,
+  allowedOrigins: [...allowedOrigins],
+  fetchSite: req.headers['sec-fetch-site'],
+});
+
+    // Exigir uma origem identificada e autorizada.
+    if (!origin || !allowedOrigins.has(origin)) {
       return res.status(403).json({
         error: 'Requisição de origem não autorizada.',
-      });
-    }
-
-    // Requisições de navegador com cookie devem informar
-    // uma origem autorizada.
-    if (
-      req.cookies?.adminToken &&
-      !origin &&
-      fetchSite !== 'same-origin'
-    ) {
-      return res.status(403).json({
-        error: 'Origem da requisição não identificada.',
       });
     }
   }
