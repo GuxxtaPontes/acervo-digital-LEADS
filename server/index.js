@@ -329,6 +329,7 @@ console.log('Origem permitida:', FRONTEND_URL);
 
   if (methodsThatChangeState.includes(req.method)) {
     const fetchSite = req.headers['sec-fetch-site'];
+    console.log('Fetch-Site recebido:', fetchSite);
 
     if (
       fetchSite === 'cross-site' ||
