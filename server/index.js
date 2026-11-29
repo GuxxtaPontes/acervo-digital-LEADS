@@ -319,41 +319,35 @@ console.log('Origem permitida:', FRONTEND_URL);
     return res.sendStatus(204);
   }
 
-  // Validar origem das operações que alteram estado.
-  const methodsThatChangeState = [
-    'POST',
-    'PUT',
-    'PATCH',
-    'DELETE',
-  ];
+  /// Validar origem das operações que alteram estado.
+const methodsThatChangeState = [
+  'POST',
+  'PUT',
+  'PATCH',
+  'DELETE',
+];
 
-  if (methodsThatChangeState.includes(req.method)) {
-    const fetchSite = req.headers['sec-fetch-site'];
-    console.log('Fetch-Site recebido:', fetchSite);
+if (methodsThatChangeState.includes(req.method)) {
+  const fetchSite = req.headers['sec-fetch-site'];
 
-    if (
-      fetchSite === 'cross-site' ||
-      (origin && !allowedOrigins.has(origin))
-    ) {
-      return res.status(403).json({
-        error: 'Requisição de origem não autorizada.',
-      });
-    }
+  console.log('Fetch-Site recebido:', fetchSite);
 
-    // Requisições de navegador com cookie devem informar
-    // uma origem autorizada.
-    if (
-      req.cookies?.adminToken &&
-      !origin &&
-      fetchSite !== 'same-origin'
-    ) {
-      return res.status(403).json({
-        error: 'Origem da requisição não identificada.',
-      });
-    }
+  // Bloquear origens não autorizadas.
+  if (!origin || !allowedOrigins.has(origin)) {
+    return res.status(403).json({
+      error: 'Requisição de origem não autorizada.',
+    });
   }
 
-  next();
+  // Bloquear requisições de origem cruzada não identificada.
+  if (!fetchSite && !origin) {
+    return res.status(403).json({
+      error: 'Origem da requisição não identificada.',
+    });
+  }
+}
+
+next();
 });
 
 /* ========================================
