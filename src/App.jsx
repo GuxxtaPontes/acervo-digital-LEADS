@@ -13,7 +13,6 @@ import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import Patrimonios from './components/Patrimonios/Patrimonios'
 import Categorias from './components/Categorias/Categorias'
-import VisitorCount from "./components/VisitorCount/VisitorCount.jsx";
 import Parceiros from './components/Parceiros/Parceiros'
 import Footer from './components/Footer/Footer'
 import CookieConsent from './components/CookieConsent/CookieConsent';
@@ -23,6 +22,8 @@ import QuemSomos from "./pages/QuemSomos/QuemSomos.jsx";
 import Comissao from './pages/Comissao/comissao'
 import Contato from './pages/Contato/contato'
 import PoliticaPrivacidade from "./pages/PoliticaPrivacidade/PoliticaPrivacidade.jsx";
+import Admin from "./pages/Admin/Admin.jsx";
+
 
 /* PATRIMÔNIOS */
 import Material from './pages/Patrimonios/Material'
@@ -70,6 +71,7 @@ function App() {
           <Route path="/quem-somos" element={<QuemSomos />} />
           <Route path="/comissao" element={<Comissao />} />
           <Route path="/contato" element={<Contato />} />
+          <Route path="/admin" element={<Admin />} />
 
           {/* POLÍTICA DE PRIVACIDADE */}
           <Route
@@ -91,7 +93,6 @@ function App() {
       </main>
 
       <footer>
-        <VisitorCount />
       </footer>
     </BrowserRouter>
   )

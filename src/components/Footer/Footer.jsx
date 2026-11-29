@@ -1,6 +1,5 @@
 import './footer.css';
 import { FaInstagram } from 'react-icons/fa';
-import VisitorCount from '../VisitorCount/VisitorCount';
 
 function Footer() {
   return (
@@ -15,8 +14,6 @@ function Footer() {
           <FaInstagram />
         </a>
       </div>
-
-      <VisitorCount />
 
       <nav className="footer-links" aria-label="Links institucionais">
         <a href="/contato">Suporte</a>
