@@ -14,6 +14,7 @@ import adminRouter from './routes/admin.js';
 import { localizarIP } from './services/geolocation.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const frontendDistPath = path.resolve(__dirname, '../dist');
 
 dotenv.config({
   path: path.join(__dirname, '.env'),
@@ -278,6 +279,8 @@ app.use(express.json({
 }));
 
 app.use(cookieParser(COOKIE_SECRET));
+
+app.use(express.static(frontendDistPath));
 
 /* ========================================
    CORS
@@ -818,6 +821,15 @@ app.use('/api', (req, res) => {
   return res.status(404).json({
     error: 'Rota da API não encontrada.',
   });
+});
+
+app.get(/.*/, (req, res, next) => {
+  res.sendFile(
+    path.join(frontendDistPath, 'index.html'),
+    (error) => {
+      if (error) next(error);
+    }
+  );
 });
 
 /* ========================================
