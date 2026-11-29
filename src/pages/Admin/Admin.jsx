@@ -208,7 +208,7 @@ function Admin() {
             cache: 'no-store',
           }),
 
-          fetch(`${API}/api/admin/stats`, {
+          fetch(`${API}/api/stats`, {
             credentials: 'include',
             cache: 'no-store',
           }),

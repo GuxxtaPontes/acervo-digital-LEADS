@@ -446,6 +446,31 @@ async function getRecentPageViews(cutoff) {
   return Number(result.rows[0]?.total || 0);
 }
 
+// Visualizações realizadas hoje.
+async function getTodayPageViews() {
+  const result = await db.execute({
+    sql: `
+      SELECT COUNT(*) AS total
+      FROM visits
+      WHERE date(visited_at) = date('now')
+    `,
+  });
+
+  return Number(result.rows[0]?.total || 0);
+}
+
+// Total de cidades distintas registradas.
+async function getTotalCities() {
+  const result = await db.execute(`
+    SELECT COUNT(DISTINCT city) AS total
+    FROM visits
+    WHERE city IS NOT NULL
+      AND TRIM(city) != ''
+  `);
+
+  return Number(result.rows[0]?.total || 0);
+}
+
 // Excluir visitante.
 async function deleteVisitor(visitorId) {
   return db.execute({
@@ -738,11 +763,15 @@ app.get('/api/stats', async (req, res, next) => {
       recentVisitors,
       totalPageViews,
       recentPageViews,
+      todayPageViews,
+      totalCities,
     ] = await Promise.all([
       getLifetimeVisitors(),
       getRecentVisitors(cutoff),
       getTotalPageViews(),
       getRecentPageViews(cutoff),
+      getTodayPageViews(),
+      getTotalCities(),
     ]);
 
     return res.json({
@@ -754,6 +783,9 @@ app.get('/api/stats', async (req, res, next) => {
 
       totalPageViews,
       pageViewsLast30Days: recentPageViews,
+
+      viewsToday: todayPageViews,
+      totalCities,
     });
 
   } catch (error) {
