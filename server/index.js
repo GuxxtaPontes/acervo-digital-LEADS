@@ -289,6 +289,8 @@ const allowedOrigins = new Set([
 
 app.use((req, res, next) => {
   const origin = req.headers.origin;
+  console.log('Origem recebida:', origin);
+console.log('Origem permitida:', FRONTEND_URL);
 
   // Bloquear origens não autorizadas.
   if (origin && !allowedOrigins.has(origin)) {
