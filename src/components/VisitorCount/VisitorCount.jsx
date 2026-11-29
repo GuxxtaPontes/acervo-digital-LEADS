@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import './VisitorCount.css';
 
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  'https://acervo-digital-leads-api.onrender.com';
+
 export default function VisitorCount() {
   const [stats, setStats] = useState(null);
 
