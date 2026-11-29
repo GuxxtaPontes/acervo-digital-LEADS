@@ -1,5 +1,10 @@
+
 import { useEffect, useState } from 'react';
 import './CookieConsent.css';
+
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  'https://acervo-digital-leads-api.onrender.com';
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -9,7 +14,7 @@ export default function CookieConsent() {
 
   async function checkConsent() {
     try {
-      const response = await fetch('/api/consent', {
+      const response = await fetch(`${API_URL}/api/consent`, {
         method: 'GET',
         credentials: 'include',
         headers: {
@@ -47,7 +52,7 @@ export default function CookieConsent() {
     setError('');
 
     try {
-      const response = await fetch('/api/consent', {
+      const response = await fetch(`${API_URL}/api/consent`, {
         method: 'POST',
         credentials: 'include',
         headers: {
