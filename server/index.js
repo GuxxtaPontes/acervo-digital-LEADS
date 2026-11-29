@@ -63,11 +63,15 @@ const cookieOptions = {
 
 const consentCookieOptions = {
   ...cookieOptions,
+  sameSite: IS_PRODUCTION ? 'none' : 'lax',
+  secure: IS_PRODUCTION,
   maxAge: 180 * 24 * 60 * 60 * 1000,
 };
 
 const visitorCookieOptions = {
   ...cookieOptions,
+  sameSite: IS_PRODUCTION ? 'none' : 'lax',
+  secure: IS_PRODUCTION,
   maxAge: 365 * 24 * 60 * 60 * 1000,
 };
 
@@ -319,35 +323,41 @@ console.log('Origem permitida:', FRONTEND_URL);
     return res.sendStatus(204);
   }
 
-  /// Validar origem das operações que alteram estado.
-const methodsThatChangeState = [
-  'POST',
-  'PUT',
-  'PATCH',
-  'DELETE',
-];
+  // Validar origem das operações que alteram estado.
+  const methodsThatChangeState = [
+    'POST',
+    'PUT',
+    'PATCH',
+    'DELETE',
+  ];
 
-if (methodsThatChangeState.includes(req.method)) {
-  const fetchSite = req.headers['sec-fetch-site'];
+  if (methodsThatChangeState.includes(req.method)) {
+    const fetchSite = req.headers['sec-fetch-site'];
+    console.log('Fetch-Site recebido:', fetchSite);
 
-  console.log('Fetch-Site recebido:', fetchSite);
+    if (
+      fetchSite === 'cross-site' ||
+      (origin && !allowedOrigins.has(origin))
+    ) {
+      return res.status(403).json({
+        error: 'Requisição de origem não autorizada.',
+      });
+    }
 
-  // Bloquear origens não autorizadas.
-  if (!origin || !allowedOrigins.has(origin)) {
-    return res.status(403).json({
-      error: 'Requisição de origem não autorizada.',
-    });
+    // Requisições de navegador com cookie devem informar
+    // uma origem autorizada.
+    if (
+      req.cookies?.adminToken &&
+      !origin &&
+      fetchSite !== 'same-origin'
+    ) {
+      return res.status(403).json({
+        error: 'Origem da requisição não identificada.',
+      });
+    }
   }
 
-  // Bloquear requisições de origem cruzada não identificada.
-  if (!fetchSite && !origin) {
-    return res.status(403).json({
-      error: 'Origem da requisição não identificada.',
-    });
-  }
-}
-
-next();
+  next();
 });
 
 /* ========================================
