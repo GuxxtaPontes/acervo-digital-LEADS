@@ -9,12 +9,12 @@ import capavid4 from '../../../assets/images/CapaVideo/capavid4.png';
 import capavid5 from '../../../assets/images/CapaVideo/capavid5.png';
 import capavid6 from '../../../assets/images/CapaVideo/capavid6.png';
 
-import vid1 from '../../../assets/videos/A_Vida_Na_Roça.mp4';
-import vid2 from '../../../assets/videos/Arte_Transformando_Jovens.mp4';
-import vid3 from '../../../assets/videos/Benzimento_Plantas_Medicinais.mp4';
-import vid4 from '../../../assets/videos/Caminhos da Fé.mp4.publer.com.mp4';
-import vid5 from '../../../assets/videos/Cannabis.mp4';
-import vid6 from '../../../assets/videos/folia de reis.mp4';
+const vid1 = '/videos/A_Vida_Na_Roça.mp4';
+const vid2 = '/videos/Arte_Transformando_Jovens.mp4';
+const vid3 = '/videos/Benzimento_Plantas_Medicinais.mp4';
+const vid4 = '/videos/Caminhos da Fé.mp4.publer.com.mp4';
+const vid5 = '/videos/Cannabis.mp4';
+const vid6 = '/videos/folia de reis.mp4';
 
 import img1 from "../../../assets/images/mídias/Imagem1.jpg";
 import img2 from '../../../assets/images/mídias/Imagem2.jpg';

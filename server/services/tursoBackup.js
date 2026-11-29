@@ -17,6 +17,7 @@ const BACKUP_TABLES = [
   'teste_conexao',
   'visitors',
   'visits',
+  'anonymous_visits',
 ];
 
 /* ========================================

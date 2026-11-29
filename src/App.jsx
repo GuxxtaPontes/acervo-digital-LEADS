@@ -1,48 +1,51 @@
-import React, { useEffect } from 'react'
+import React, { useEffect } from 'react';
 import {
   BrowserRouter,
   Routes,
   Route,
   useLocation
-} from 'react-router-dom'
+} from 'react-router-dom';
 
-import './App.css'
+import './App.css';
 
 /* COMPONENTES */
-import Navbar from './components/Navbar/Navbar'
-import Hero from './components/Hero/Hero'
-import Patrimonios from './components/Patrimonios/Patrimonios'
-import Categorias from './components/Categorias/Categorias'
-import Parceiros from './components/Parceiros/Parceiros'
-import Footer from './components/Footer/Footer'
+import Navbar from './components/Navbar/Navbar';
+import Hero from './components/Hero/Hero';
+import Patrimonios from './components/Patrimonios/Patrimonios';
+import Categorias from './components/Categorias/Categorias';
+import Parceiros from './components/Parceiros/Parceiros';
+import Footer from './components/Footer/Footer';
 import CookieConsent from './components/CookieConsent/CookieConsent';
+import VisitTracker from './components/VisitTracker/VisitTracker';
 
 /* PÁGINAS */
-import QuemSomos from "./pages/QuemSomos/QuemSomos.jsx";
-import Comissao from './pages/Comissao/comissao'
-import Contato from './pages/Contato/contato'
-import PoliticaPrivacidade from "./pages/PoliticaPrivacidade/PoliticaPrivacidade.jsx";
-import Admin from "./pages/Admin/Admin.jsx";
-
+import QuemSomos from './pages/QuemSomos/QuemSomos.jsx';
+import Comissao from './pages/Comissao/comissao';
+import Contato from './pages/Contato/contato';
+import PoliticaPrivacidade from './pages/PoliticaPrivacidade/PoliticaPrivacidade.jsx';
+import TermosCondicoes from './pages/TermosCondicoes/TermosCondicoes.jsx';
+import Admin from './pages/Admin/Admin.jsx';
 
 /* PATRIMÔNIOS */
-import Material from './pages/Patrimonios/Material'
-import Imaterial from './pages/Patrimonios/Imaterial'
-import Natural from './pages/Patrimonios/Natural'
+import Material from './pages/Patrimonios/Material';
+import Imaterial from './pages/Patrimonios/Imaterial';
+import Natural from './pages/Patrimonios/Natural';
 
 /* CATEGORIAS */
-import Artigos from "./pages/Categorias/Artigos/Artigos.jsx";
-import Jornais from './pages/Categorias/Jornais/jornais'
-import Banners from './pages/Categorias/Banners/banners'
-import Midias from './pages/Categorias/Midias/midias'
+import Artigos from './pages/Categorias/Artigos/Artigos.jsx';
+import Jornais from './pages/Categorias/Jornais/jornais';
+import Banners from './pages/Categorias/Banners/banners';
+import Midias from './pages/Categorias/Midias/midias';
 
 /* SCROLL TO TOP */
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname } = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-  return null
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
 }
 
 /* HOME */
@@ -55,16 +58,19 @@ function Home() {
       <Parceiros />
       <Footer />
     </>
-  )
+  );
 }
 
 /* APP */
 function App() {
   return (
     <BrowserRouter>
-    <CookieConsent />
+      <CookieConsent />
+      <VisitTracker />
       <ScrollToTop />
+
       <Navbar />
+
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -77,6 +83,12 @@ function App() {
           <Route
             path="/politica-de-privacidade"
             element={<PoliticaPrivacidade />}
+          />
+
+          {/* TERMOS E CONDIÇÕES */}
+          <Route
+            path="/termos-e-condicoes"
+            element={<TermosCondicoes />}
           />
 
           {/* CATEGORIAS */}
@@ -92,10 +104,9 @@ function App() {
         </Routes>
       </main>
 
-      <footer>
-      </footer>
+      <footer />
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;

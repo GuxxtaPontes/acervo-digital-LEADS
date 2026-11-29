@@ -95,17 +95,29 @@ router.get('/stats', async (req, res) => {
           (
             SELECT COUNT(*)
             FROM visits
-          ) AS total_page_views,
+          ) + COALESCE((
+            SELECT anonymous_page_views
+            FROM statistics
+            WHERE id = 1
+          ), 0) AS total_page_views,
 
           (
             SELECT COUNT(*)
             FROM visits
+            WHERE visited_at >= ?
+          ) + (
+            SELECT COUNT(*)
+            FROM anonymous_visits
             WHERE visited_at >= ?
           ) AS page_views_last_30_days,
 
           (
             SELECT COUNT(*)
             FROM visits
+            WHERE date(visited_at, '-3 hours') = ?
+          ) + (
+            SELECT COUNT(*)
+            FROM anonymous_visits
             WHERE date(visited_at, '-3 hours') = ?
           ) AS views_today,
 
@@ -116,7 +128,13 @@ router.get('/stats', async (req, res) => {
             AND TRIM(city) != ''
           ) AS total_cities
       `,
-      args: [cutoff, cutoff, today],
+      args: [
+        cutoff,
+        cutoff,
+        cutoff,
+        today,
+        today,
+      ],
     });
 
     const stats = result.rows[0];

@@ -84,6 +84,15 @@ const visitorCookieOptions = {
 async function inicializarBanco() {
   await db.batch([
     {
+  sql: `
+    CREATE TABLE IF NOT EXISTS anonymous_visits (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      visited_at TEXT NOT NULL
+    )
+  `,
+  args: [],
+},
+    {
       sql: `
         CREATE TABLE IF NOT EXISTS visitors (
           id TEXT PRIMARY KEY,
@@ -160,12 +169,12 @@ async function inicializarBanco() {
     column => column.name
   );
 
-  if (!statisticsColumnNames.includes('total_unique_visitors')) {
-    await db.execute(`
-      ALTER TABLE statistics
-      ADD COLUMN total_unique_visitors INTEGER NOT NULL DEFAULT 0
-    `);
-  }
+ if (!statisticsColumnNames.includes('anonymous_page_views')) {
+  await db.execute(`
+    ALTER TABLE statistics
+    ADD COLUMN anonymous_page_views INTEGER NOT NULL DEFAULT 0
+  `);
+}
 
   // Garantir a existência da métrica histórica.
   await db.execute(`
@@ -505,6 +514,27 @@ async function clearVisitorVisitData(visitorId) {
 /* ========================================
    REGISTRO DE VISITAS
 ======================================== */
+async function registerAnonymousVisit() {
+  const now = new Date().toISOString();
+
+  await db.batch([
+    {
+      sql: `
+        INSERT INTO anonymous_visits (visited_at)
+        VALUES (?)
+      `,
+      args: [now],
+    },
+    {
+      sql: `
+        UPDATE statistics
+        SET anonymous_page_views = anonymous_page_views + 1
+        WHERE id = 1
+      `,
+      args: [],
+    },
+  ], 'write');
+}
 
 async function registerVisit(visitorId, page, location) {
   const now = new Date().toISOString();
@@ -684,13 +714,23 @@ app.post('/api/consent', actionLimiter, async (req, res, next) => {
 ======================================== */
 
 app.post('/api/visits', actionLimiter, async (req, res) => {
-  console.log('IP identificado pelo Express:', req.ip);
   try {
     const preference = req.signedCookies[CONSENT_COOKIE];
 
+    // Visitante que recusou: contabilização anônima.
+    if (preference === 'rejected') {
+      await registerAnonymousVisit();
+
+      return res.json({
+        success: true,
+        anonymous: true,
+      });
+    }
+
+    // Sem preferência registrada, não contabilizar.
     if (preference !== 'accepted') {
       return res.status(403).json({
-        error: 'É necessário aceitar a medição de visitantes.',
+        error: 'Preferência de medição não registrada.',
       });
     }
 
@@ -722,14 +762,12 @@ app.post('/api/visits', actionLimiter, async (req, res) => {
       }
     }
 
-    // Registrar a visita no Turso.
     const isNew = await registerVisit(
       visitorId,
       page,
       location
     );
 
-    // Consultar total histórico atualizado.
     const total = await getLifetimeVisitors();
 
     res.cookie(VISITOR_COOKIE, visitorId, {
