@@ -6,7 +6,7 @@ export default function VisitorCount() {
 
   const loadStats = useCallback(async (signal) => {
     try {
-      const response = await fetch('/api/stats', {
+      const response = await fetch(`${API_URL}/api/stats`, {
         credentials: 'include',
         headers: {
           Accept: 'application/json',
