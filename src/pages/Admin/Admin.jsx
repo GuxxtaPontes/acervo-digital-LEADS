@@ -20,9 +20,12 @@ function Admin() {
 
   const [visits, setVisits] = useState([]);
   const [stats, setStats] = useState(null);
-  const [backupHistory, setBackupHistory] = useState([]);
+const [backupHistory, setBackupHistory] = useState([]);
 
-  const [error, setError] = useState('');
+const [backupDriveLoading, setBackupDriveLoading] = useState(false);
+const [backupDriveResult, setBackupDriveResult] = useState(null);
+
+const [error, setError] = useState('');
 
   // Formatar data e horário.
   function formatarData(data) {
@@ -299,6 +302,46 @@ function Admin() {
     };
   }, [authenticated]);
 
+  // Criar e enviar backup do Turso ao Google Drive.
+async function executarBackupDrive() {
+  setBackupDriveLoading(true);
+  setBackupDriveResult(null);
+
+  try {
+    const response = await fetch(
+      `${API}/api/backup/google/backup`,
+      {
+        method: 'POST',
+        credentials: 'include',
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.sucesso) {
+      throw new Error(
+        data.mensagem || 'Não foi possível realizar o backup.'
+      );
+    }
+
+    setBackupDriveResult({
+      sucesso: true,
+      mensagem: data.mensagem,
+      arquivo: data.googleDrive.arquivo,
+      registros: data.registros,
+    });
+
+  } catch (error) {
+    setBackupDriveResult({
+      sucesso: false,
+      mensagem: error.message || 'Erro ao enviar backup.',
+    });
+
+  } finally {
+    setBackupDriveLoading(false);
+  }
+}
+  
   // Encerrar sessão.
   async function logout() {
     try {
@@ -446,7 +489,43 @@ function Admin() {
 
       <section className="admin-history admin-backups">
 
-        <h2>Monitoramento de backups</h2>
+  <h2>Monitoramento de backups</h2>
+
+  <div className="backup-drive-actions">
+    <button
+      type="button"
+      onClick={executarBackupDrive}
+      disabled={backupDriveLoading}
+    >
+      {backupDriveLoading
+        ? 'Enviando backup...'
+        : 'Criar backup no Google Drive'}
+    </button>
+  </div>
+
+  {backupDriveResult && (
+    <div
+      className={
+        backupDriveResult.sucesso
+          ? 'backup-drive-success'
+          : 'backup-drive-error'
+      }
+    >
+      <p>{backupDriveResult.mensagem}</p>
+
+      {backupDriveResult.arquivo && (
+        <p>
+          Arquivo: {backupDriveResult.arquivo}
+        </p>
+      )}
+
+      {backupDriveResult.registros !== undefined && (
+        <p>
+          Registros exportados: {backupDriveResult.registros}
+        </p>
+      )}
+    </div>
+  )}
 
         {ultimoBackup ? (
           <>

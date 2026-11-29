@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import authRouter from './routes/auth.js';
 import adminRouter from './routes/admin.js';
 import { localizarIP } from './services/geolocation.js';
+import googleDriveRouter from './routes/googleDrive.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const frontendDistPath = path.resolve(__dirname, '../dist');
@@ -802,6 +803,7 @@ app.get('/api/stats', async (req, res, next) => {
 
 app.use('/api/auth', authRouter);
 app.use('/api/admin', adminRouter);
+app.use('/api/backup/google', googleDriveRouter);
 
 /* ========================================
    SAÚDE DO SERVIDOR
