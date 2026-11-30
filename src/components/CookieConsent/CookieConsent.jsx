@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import './CookieConsent.css';
 
@@ -7,6 +6,33 @@ const API_URL = (
   'https://acervo-digital-leads-api.onrender.com'
 ).replace(/\/+$/, '');
 
+const CONSENT_STORAGE_KEY = 'acervo_cookie_consent';
+const VISITOR_STORAGE_KEY = 'acervo_visitor_id';
+
+function lerStorage(chave) {
+  try {
+    return window.localStorage.getItem(chave);
+  } catch {
+    return null;
+  }
+}
+
+function salvarStorage(chave, valor) {
+  try {
+    window.localStorage.setItem(chave, valor);
+  } catch {
+    // Ignora caso o navegador restrinja o armazenamento local.
+  }
+}
+
+function removerStorage(chave) {
+  try {
+    window.localStorage.removeItem(chave);
+  } catch {
+    // Ignora caso o navegador restrinja o armazenamento local.
+  }
+}
+
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -14,6 +40,8 @@ export default function CookieConsent() {
   const [error, setError] = useState('');
 
   async function checkConsent() {
+    const localPreference = lerStorage(CONSENT_STORAGE_KEY);
+
     try {
       const response = await fetch(`${API_URL}/api/consent`, {
         method: 'GET',
@@ -28,21 +56,33 @@ export default function CookieConsent() {
       }
 
       const data = await response.json();
+      const serverPreference = data.preference ?? data.consent;
+      const effectivePreference =
+        serverPreference === 'accepted' || serverPreference === 'rejected'
+          ? serverPreference
+          : localPreference;
 
-      // Compatibilidade com os dois nomes de resposta.
-      const preference = data.preference ?? data.consent;
-
-      if (preference === 'accepted' || preference === 'rejected') {
+      if (
+        effectivePreference === 'accepted' ||
+        effectivePreference === 'rejected'
+      ) {
+        salvarStorage(CONSENT_STORAGE_KEY, effectivePreference);
         setVisible(false);
       } else {
         setVisible(true);
       }
 
       setError('');
-    } catch (error) {
-      console.error('Erro ao consultar consentimento:', error);
-      setVisible(true);
-      setError('Não foi possível consultar suas preferências.');
+    } catch (err) {
+      console.error('Erro ao consultar consentimento:', err);
+
+      if (localPreference === 'accepted' || localPreference === 'rejected') {
+        setVisible(false);
+        setError('');
+      } else {
+        setVisible(true);
+        setError('Não foi possível consultar suas preferências.');
+      }
     } finally {
       setInitialized(true);
     }
@@ -53,6 +93,8 @@ export default function CookieConsent() {
     setError('');
 
     try {
+      const existingVisitorId = lerStorage(VISITOR_STORAGE_KEY);
+
       const response = await fetch(`${API_URL}/api/consent`, {
         method: 'POST',
         credentials: 'include',
@@ -60,20 +102,33 @@ export default function CookieConsent() {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({ preference }),
+        body: JSON.stringify({
+          preference,
+          visitorId: existingVisitorId,
+        }),
       });
 
       if (!response.ok) {
         throw new Error('Não foi possível salvar sua preferência.');
       }
 
+      const data = await response.json();
+
+      salvarStorage(CONSENT_STORAGE_KEY, preference);
+
+      if (preference === 'accepted' && data.visitorId) {
+        salvarStorage(VISITOR_STORAGE_KEY, data.visitorId);
+      } else if (preference === 'rejected') {
+        removerStorage(VISITOR_STORAGE_KEY);
+      }
+
       setVisible(false);
 
       // Informa ao VisitTracker que a escolha foi alterada.
       window.dispatchEvent(new Event('consentUpdated'));
-    } catch (error) {
-      console.error('Erro ao salvar consentimento:', error);
-      setError(error.message);
+    } catch (err) {
+      console.error('Erro ao salvar consentimento:', err);
+      setError(err.message);
     } finally {
       setLoading(false);
     }

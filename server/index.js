@@ -396,6 +396,17 @@ const actionLimiter = rateLimit({
   },
 });
 
+// Limite para registro de navegação entre páginas.
+const visitLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 150,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: {
+    error: 'Limite de visualizações atingido. Tente novamente mais tarde.',
+  },
+});
+
 app.use('/api', generalLimiter);
 
 /* ========================================
@@ -637,6 +648,15 @@ async function registerVisit(visitorId, page, location) {
    CONSENTIMENTO DE COOKIES
 ======================================== */
 
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+function validarUUID(id) {
+  return typeof id === 'string' && UUID_REGEX.test(id.trim())
+    ? id.trim()
+    : null;
+}
+
 // Consultar preferência.
 app.get('/api/consent', (req, res) => {
   const preference = req.signedCookies[CONSENT_COOKIE];
@@ -674,13 +694,15 @@ app.post('/api/consent', actionLimiter, async (req, res, next) => {
       });
     }
 
-    const visitorId = req.signedCookies[VISITOR_COOKIE];
+    const existingVisitorId =
+      validarUUID(req.signedCookies[VISITOR_COOKIE]) ||
+      validarUUID(req.body?.visitorId);
 
-    if (preference === 'rejected' && visitorId) {
+    if (preference === 'rejected' && existingVisitorId) {
       // Anonimizar os registros antes de remover o visitante.
-      await clearVisitorVisitData(visitorId);
+      await clearVisitorVisitData(existingVisitorId);
 
-      await deleteVisitor(visitorId);
+      await deleteVisitor(existingVisitorId);
     }
 
     res.cookie(CONSENT_COOKIE, preference, {
@@ -690,11 +712,25 @@ app.post('/api/consent', actionLimiter, async (req, res, next) => {
 
     if (preference === 'rejected') {
       res.clearCookie(VISITOR_COOKIE, cookieOptions);
+
+      return res.json({
+        success: true,
+        preference,
+        visitorId: null,
+      });
     }
+
+    const activeVisitorId = existingVisitorId || randomUUID();
+
+    res.cookie(VISITOR_COOKIE, activeVisitorId, {
+      ...visitorCookieOptions,
+      signed: true,
+    });
 
     return res.json({
       success: true,
       preference,
+      visitorId: activeVisitorId,
     });
 
   } catch (error) {
@@ -736,7 +772,7 @@ function extrairIPReal(req) {
   return req.ip;
 }
 
-app.post('/api/visits', actionLimiter, async (req, res) => {
+app.post('/api/visits', visitLimiter, async (req, res) => {
   try {
     let page = req.body?.page;
 
@@ -759,7 +795,14 @@ app.post('/api/visits', actionLimiter, async (req, res) => {
       });
     }
 
-    const preference = req.signedCookies[CONSENT_COOKIE];
+    const cookiePreference = req.signedCookies[CONSENT_COOKIE];
+    const bodyPreference = ['accepted', 'rejected'].includes(
+      req.body?.consent
+    )
+      ? req.body.consent
+      : null;
+
+    const preference = cookiePreference || bodyPreference;
 
     // Visitante que recusou: contabilização anônima.
     if (preference === 'rejected') {
@@ -778,7 +821,9 @@ app.post('/api/visits', actionLimiter, async (req, res) => {
       });
     }
 
-    let visitorId = req.signedCookies[VISITOR_COOKIE];
+    let visitorId =
+      validarUUID(req.signedCookies[VISITOR_COOKIE]) ||
+      validarUUID(req.body?.visitorId);
 
     if (!visitorId) {
       visitorId = randomUUID();
@@ -812,6 +857,7 @@ app.post('/api/visits', actionLimiter, async (req, res) => {
       success: true,
       isNew,
       total,
+      visitorId,
     });
 
   } catch (error) {

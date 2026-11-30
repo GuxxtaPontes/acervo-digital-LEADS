@@ -6,15 +6,38 @@ const API_URL = (
   'https://acervo-digital-leads-api.onrender.com'
 ).replace(/\/+$/, '');
 
+const CONSENT_STORAGE_KEY = 'acervo_cookie_consent';
+const VISITOR_STORAGE_KEY = 'acervo_visitor_id';
+
+function lerStorage(chave) {
+  try {
+    return window.localStorage.getItem(chave);
+  } catch {
+    return null;
+  }
+}
+
+function salvarStorage(chave, valor) {
+  try {
+    window.localStorage.setItem(chave, valor);
+  } catch {
+    // Ignora caso o navegador restrinja o armazenamento local.
+  }
+}
+
 export default function VisitTracker() {
   const { pathname } = useLocation();
-  const [consent, setConsent] = useState(null);
+  const [consent, setConsent] = useState(() =>
+    lerStorage(CONSENT_STORAGE_KEY)
+  );
   const lastVisitKeyRef = useRef(null);
 
   useEffect(() => {
     let active = true;
 
     async function loadConsent() {
+      const localPreference = lerStorage(CONSENT_STORAGE_KEY);
+
       try {
         const response = await fetch(`${API_URL}/api/consent`, {
           method: 'GET',
@@ -29,15 +52,27 @@ export default function VisitTracker() {
         }
 
         const data = await response.json();
+        const serverPreference = data.preference ?? data.consent;
+        const effectivePreference =
+          serverPreference === 'accepted' || serverPreference === 'rejected'
+            ? serverPreference
+            : localPreference;
+
+        if (
+          effectivePreference === 'accepted' ||
+          effectivePreference === 'rejected'
+        ) {
+          salvarStorage(CONSENT_STORAGE_KEY, effectivePreference);
+        }
 
         if (active) {
-          setConsent(data.preference ?? data.consent ?? null);
+          setConsent(effectivePreference ?? null);
         }
       } catch (error) {
         console.error('Erro ao consultar consentimento:', error);
 
         if (active) {
-          setConsent(null);
+          setConsent(localPreference ?? null);
         }
       }
     }
@@ -57,6 +92,10 @@ export default function VisitTracker() {
       return;
     }
 
+    if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+      return;
+    }
+
     const visitKey = `${consent}:${pathname}`;
 
     if (lastVisitKeyRef.current === visitKey) {
@@ -69,6 +108,9 @@ export default function VisitTracker() {
 
     async function registerVisit() {
       try {
+        const visitorId =
+          consent === 'accepted' ? lerStorage(VISITOR_STORAGE_KEY) : null;
+
         const response = await fetch(`${API_URL}/api/visits`, {
           method: 'POST',
           credentials: 'include',
@@ -78,6 +120,8 @@ export default function VisitTracker() {
           },
           body: JSON.stringify({
             page: pathname,
+            consent,
+            visitorId,
           }),
         });
 
@@ -86,6 +130,10 @@ export default function VisitTracker() {
         }
 
         const data = await response.json();
+
+        if (consent === 'accepted' && data.visitorId) {
+          salvarStorage(VISITOR_STORAGE_KEY, data.visitorId);
+        }
 
         console.log(
           data.anonymous
