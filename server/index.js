@@ -84,14 +84,14 @@ const visitorCookieOptions = {
 async function inicializarBanco() {
   await db.batch([
     {
-  sql: `
-    CREATE TABLE IF NOT EXISTS anonymous_visits (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      visited_at TEXT NOT NULL
-    )
-  `,
-  args: [],
-},
+      sql: `
+        CREATE TABLE IF NOT EXISTS anonymous_visits (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          visited_at TEXT NOT NULL
+        )
+      `,
+      args: [],
+    },
     {
       sql: `
         CREATE TABLE IF NOT EXISTS visitors (
@@ -169,12 +169,12 @@ async function inicializarBanco() {
     column => column.name
   );
 
- if (!statisticsColumnNames.includes('anonymous_page_views')) {
-  await db.execute(`
-    ALTER TABLE statistics
-    ADD COLUMN anonymous_page_views INTEGER NOT NULL DEFAULT 0
-  `);
-}
+  if (!statisticsColumnNames.includes('anonymous_page_views')) {
+    await db.execute(`
+      ALTER TABLE statistics
+      ADD COLUMN anonymous_page_views INTEGER NOT NULL DEFAULT 0
+    `);
+  }
 
   // Garantir a existência da métrica histórica.
   await db.execute(`
@@ -293,10 +293,6 @@ app.use(cookieParser(COOKIE_SECRET));
 app.use(express.static(frontendDistPath));
 
 /* ========================================
-   CORS
-======================================== */
-
-/* ========================================
    CORS E PROTEÇÃO CONTRA CSRF
 ======================================== */
 
@@ -357,11 +353,11 @@ app.use((req, res, next) => {
     console.log('Fetch-Site recebido:', fetchSite);
 
     console.log('DIAGNÓSTICO CSRF:', {
-  method: req.method,
-  origin,
-  allowedOrigins: [...allowedOrigins],
-  fetchSite: req.headers['sec-fetch-site'],
-});
+      method: req.method,
+      origin,
+      allowedOrigins: [...allowedOrigins],
+      fetchSite: req.headers['sec-fetch-site'],
+    });
 
     // Exigir uma origem identificada e autorizada.
     if (!origin || !allowedOrigins.has(origin)) {
@@ -373,10 +369,6 @@ app.use((req, res, next) => {
 
   next();
 });
-
-/* ========================================
-   RATE LIMIT
-======================================== */
 
 /* ========================================
    RATE LIMIT
@@ -514,6 +506,7 @@ async function clearVisitorVisitData(visitorId) {
 /* ========================================
    REGISTRO DE VISITAS
 ======================================== */
+
 async function registerAnonymousVisit() {
   const now = new Date().toISOString();
 
@@ -713,8 +706,59 @@ app.post('/api/consent', actionLimiter, async (req, res, next) => {
    REGISTRAR VISUALIZAÇÃO
 ======================================== */
 
+function extrairIPReal(req) {
+  const cfIp = req.headers['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim()) {
+    return cfIp.trim();
+  }
+
+  const forwardedFor = req.headers['x-forwarded-for'];
+  if (typeof forwardedFor === 'string' && forwardedFor.trim()) {
+    const ips = forwardedFor
+      .split(',')
+      .map(ip => ip.replace(/^::ffff:/i, '').trim())
+      .filter(Boolean);
+
+    const publicIp = ips.find(
+      ip =>
+        !ip.startsWith('10.') &&
+        !ip.startsWith('192.168.') &&
+        !ip.startsWith('127.') &&
+        !/^172\.(1[6-9]|2\d|3[0-1])\./.test(ip) &&
+        ip !== '::1'
+    );
+
+    if (publicIp) {
+      return publicIp;
+    }
+  }
+
+  return req.ip;
+}
+
 app.post('/api/visits', actionLimiter, async (req, res) => {
   try {
+    let page = req.body?.page;
+
+    if (
+      typeof page !== 'string' ||
+      !page.startsWith('/') ||
+      page.startsWith('//')
+    ) {
+      page = '/';
+    }
+
+    page = page.slice(0, 255);
+
+    // Ignorar acessos à área administrativa.
+    if (page === '/admin' || page.startsWith('/admin/')) {
+      return res.json({
+        success: true,
+        isNew: false,
+        ignored: true,
+      });
+    }
+
     const preference = req.signedCookies[CONSENT_COOKIE];
 
     // Visitante que recusou: contabilização anônima.
@@ -740,23 +784,12 @@ app.post('/api/visits', actionLimiter, async (req, res) => {
       visitorId = randomUUID();
     }
 
-    let page = req.body?.page;
-
-    if (
-      typeof page !== 'string' ||
-      !page.startsWith('/') ||
-      page.startsWith('//')
-    ) {
-      page = '/';
-    }
-
-    page = page.slice(0, 255);
-
+    const clientIp = extrairIPReal(req);
     let location = null;
 
     if (process.env.GEOLOCATION_ENABLED === 'true') {
       try {
-        location = await localizarIP(req.ip);
+        location = await localizarIP(clientIp);
       } catch (error) {
         console.error('Erro na geolocalização:', error);
       }
